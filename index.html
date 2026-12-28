@@ -1,4 +1,1468 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JMI — Tableau de Bord Coach &amp; Suivi Dynamique</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1c82f2">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="icon-512.png">
+<style>
+:root{
+  --bg:#081321;
+  --panel:#0e1f33;
+  --panel-2:#132842;
+  --border:#284260;
+  --blue:#1c82f2;
+  --blue-soft:#67b4ff;
+  --green:#24c878;
+  --amber:#f3c84b;
+  --red:#e5484d;
+  --ink:#edf5ff;
+  --muted:#9fb4cd;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:radial-gradient(ellipse at top,#172d47,#081321 65%);
+  color:var(--ink);
+  font:14.5px/1.45 'Inter',system-ui,-apple-system,sans-serif;
+  min-height:100vh;
+}
+main{max-width:1280px;margin:auto;padding:22px 16px 46px}
+
+/* En-tête */
+.topbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  gap:16px;
+  flex-wrap:wrap;
+  margin-bottom:18px;
+}
+.title-group h1{
+  margin:0 0 5px;
+  font-size:clamp(22px,3.5vw,34px);
+  letter-spacing:-.03em;
+  line-height:1.08;
+}
+.title-group p{margin:0;color:var(--muted);font-size:13.5px}
+.top-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pill{
+  border:1px solid #335478;
+  background:rgba(19,40,66,.8);
+  border-radius:999px;
+  padding:6px 12px;
+  font-size:11.5px;
+  font-weight:700;
+  color:#b9d8ff;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+}
+
+/* Boutons */
+.btn{
+  border:1px solid #36577b;
+  background:#152c46;
+  color:#eaf4ff;
+  padding:9px 13px;
+  border-radius:10px;
+  font:inherit;
+  font-size:13px;
+  font-weight:700;
+  cursor:pointer;
+  transition:.18s ease;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+}
+.btn:hover{border-color:#74b9ff;transform:translateY(-1px)}
+.btn.primary{background:linear-gradient(135deg,#2188ff,#0759c5);border-color:#5ba8ff;color:#fff}
+.btn.success{background:linear-gradient(135deg,#1fa968,#127547);border-color:#49d893;color:#fff}
+.btn.danger{background:#3a1922;border-color:#78333e;color:#ffc4c8}
+.btn.sm{padding:6px 10px;font-size:12px;border-radius:8px}
+
+/* Cartes KPI globales */
+.kpi-grid{
+  display:grid;
+  grid-template-columns:repeat(6,1fr);
+  gap:12px;
+  margin-bottom:18px;
+}
+.kpi{
+  background:linear-gradient(180deg,rgba(21,41,65,.95),rgba(12,27,44,.95));
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:13px 14px;
+  box-shadow:0 10px 28px #0004;
+}
+.kpi .lbl{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.kpi .val{font-size:24px;font-weight:900;letter-spacing:-.03em;margin:4px 0 2px;color:#fff}
+.kpi .sub{font-size:11.5px;color:#b8cde6}
+.kpi.accent{border-color:#3d7bc2;background:linear-gradient(145deg,rgba(28,113,216,.26),rgba(13,30,50,.96))}
+
+/* Navigation par onglets */
+.nav-tabs{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-bottom:18px;
+  border-bottom:1px solid var(--border);
+  padding-bottom:12px;
+}
+.nav-tab{
+  background:#102237;
+  border:1px solid #294566;
+  color:#b6cbe2;
+  padding:9px 15px;
+  border-radius:11px;
+  font:inherit;
+  font-size:13.5px;
+  font-weight:750;
+  cursor:pointer;
+  transition:.18s;
+}
+.nav-tab:hover{border-color:#68b2ff;color:#fff}
+.nav-tab[aria-selected="true"]{
+  background:linear-gradient(135deg,#1d75de,#0c4a9e);
+  border-color:#74b9ff;
+  color:#fff;
+  box-shadow:0 6px 18px rgba(24,119,232,.28);
+}
+.view{display:none}
+.view.active{display:block}
+
+/* Panneaux génériques */
+.panel{
+  background:linear-gradient(180deg,rgba(20,39,60,.96),rgba(12,27,43,.96));
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:18px;
+  box-shadow:0 18px 45px #0005;
+}
+.panel-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:14px;
+}
+.panel-head h2{margin:0;font-size:17px;letter-spacing:-.01em}
+.panel-head small{color:var(--muted);font-size:12px}
+
+.grid-2{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;margin-bottom:16px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:16px}
+
+/* Graphiques SVG maison */
+.chart-box{
+  background:#0a1829;
+  border:1px solid #223b58;
+  border-radius:13px;
+  padding:12px;
+}
+.chart-svg{width:100%;height:190px;display:block;overflow:visible}
+
+/* Podiums / Leaders */
+.leader-card{
+  background:#0b1b2e;
+  border:1px solid #243e5c;
+  border-radius:14px;
+  padding:13px;
+}
+.leader-card h3{margin:0 0 10px;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:#8ec5ff}
+.leader-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:7px 8px;
+  border-radius:8px;
+  margin-bottom:5px;
+  background:rgba(21,42,68,.55);
+  font-size:13px;
+}
+.leader-row:last-child{margin-bottom:0}
+.rank-badge{
+  width:21px;height:21px;border-radius:6px;
+  display:inline-grid;place-items:center;
+  font-size:11px;font-weight:900;margin-right:8px;
+  background:#1c3b60;color:#cbe4ff;
+}
+.rank-1{background:var(--amber);color:#172233}
+.rank-2{background:#c5d3e3;color:#172233}
+.rank-3{background:#cd8c5c;color:#172233}
+
+/* Cartes de matchs */
+.match-list{display:grid;gap:12px}
+.match-card{
+  background:#0b1b2e;
+  border:1px solid #264160;
+  border-radius:14px;
+  padding:14px 16px;
+  display:grid;
+  grid-template-columns:130px 1fr auto;
+  gap:14px;
+  align-items:center;
+}
+.match-meta{font-size:12px;color:var(--muted)}
+.match-meta strong{display:block;color:#fff;font-size:13.5px}
+.score-line{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.team-name{font-weight:800;font-size:15px}
+.score-pill{
+  padding:4px 12px;
+  border-radius:9px;
+  font-weight:900;
+  font-size:16px;
+  letter-spacing:.04em;
+  background:#172e49;
+  border:1px solid #355880;
+}
+.res-V{background:rgba(36,200,120,.18);border-color:#24c878;color:#7ff2b5}
+.res-N{background:rgba(243,200,75,.18);border-color:#f3c84b;color:#ffe28a}
+.res-D{background:rgba(229,72,77,.18);border-color:#e5484d;color:#ff9ea1}
+.res-A{background:rgba(103,180,255,.14);border-color:#4981bd;color:#9fd0ff}
+
+.match-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.mini-tag{
+  font-size:11px;
+  padding:2px 8px;
+  border-radius:6px;
+  background:#132842;
+  color:#bfd5ee;
+  border:1px solid #284466;
+}
+
+/* Badges Groupe & Dispo */
+.grp-badge{
+  display:inline-block;
+  padding:3px 9px;
+  border-radius:999px;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.02em;
+}
+.grp-g5{background:rgba(28,130,242,.22);color:#93c5fd;border:1px solid rgba(59,130,246,.5)}
+.grp-hors{background:rgba(243,200,75,.18);color:#fde68a;border:1px solid rgba(243,200,75,.45)}
+
+.dispo-badge{
+  display:inline-block;
+  padding:3px 8px;
+  border-radius:7px;
+  font-size:11px;
+  font-weight:800;
+}
+.dispo-ok{background:rgba(36,200,120,.18);color:#86efac;border:1px solid rgba(36,200,120,.4)}
+.dispo-susp{background:rgba(229,72,77,.2);color:#fca5a5;border:1px solid rgba(229,72,77,.45)}
+
+.num-pill{
+  display:inline-grid;
+  place-items:center;
+  min-width:24px;
+  height:22px;
+  padding:0 6px;
+  border-radius:6px;
+  background:#172e49;
+  border:1px solid #355880;
+  font-weight:800;
+  font-size:12px;
+  color:#e0f2fe;
+}
+
+/* Tableau des joueurs & classement */
+.table-wrap{overflow-x:auto;border-radius:12px;border:1px solid #253f5e}
+table{width:100%;border-collapse:collapse;background:#0a1829;font-size:13px}
+th,td{padding:10px 11px;text-align:left;border-bottom:1px solid #1b314b;white-space:nowrap}
+th{
+  background:#10233a;
+  color:#9fc7f3;
+  font-size:11px;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:.05em;
+  cursor:pointer;
+  user-select:none;
+}
+th:hover{color:#fff}
+th[data-order="asc"]::after{content:" ▲";color:#67b4ff}
+th[data-order="desc"]::after{content:" ▼";color:#67b4ff}
+tr:hover td{background:rgba(28,113,216,.1)}
+tr.highlight-us td{background:rgba(28,130,242,.18);font-weight:700}
+tr.zone-top3 td{background:rgba(36,200,120,.08)}
+tr.zone-top3 td:first-child{border-left:3.5px solid #24c878;color:#7ff2b5;font-weight:900}
+tr.zone-bottom3 td{background:rgba(229,72,77,.08)}
+tr.zone-bottom3 td:first-child{border-left:3.5px solid #e5484d;color:#ff9ea1;font-weight:900}
+.team-cell{display:flex;align-items:center;gap:9px}
+.club-badge{
+  width:28px;
+  height:28px;
+  flex-shrink:0;
+  border-radius:50%;
+  display:inline-grid;
+  place-items:center;
+  background:radial-gradient(circle at 30% 30%,#1b3554,#091626);
+  border:1px solid rgba(255,255,255,.16);
+  padding:2px;
+  box-shadow:0 3px 8px rgba(0,0,0,.45);
+  overflow:hidden;
+}
+.club-badge svg{width:100%;height:100%;display:block}
+.prog-up{color:#24c878;font-weight:800;font-size:12px}
+.prog-down{color:#e5484d;font-weight:800;font-size:12px}
+.form-dots{display:inline-flex;align-items:center;gap:5px}
+.f-dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+.f-dot.V{background:#18a957;box-shadow:0 0 0 1px rgba(24,169,87,.35)}
+.f-dot.N{background:#8b95a5;box-shadow:0 0 0 1px rgba(139,149,165,.35)}
+.f-dot.D{background:#e5484d;box-shadow:0 0 0 1px rgba(229,72,77,.35)}
+.note-badge{
+  display:inline-block;
+  padding:3px 8px;
+  border-radius:7px;
+  font-weight:800;
+  font-size:12px;
+}
+.note-high{background:rgba(36,200,120,.2);color:#7cf2b4;border:1px solid rgba(36,200,120,.45)}
+.note-mid{background:rgba(243,200,75,.18);color:#ffe082;border:1px solid rgba(243,200,75,.4)}
+.note-low{background:rgba(229,72,77,.18);color:#ff9fa2;border:1px solid rgba(229,72,77,.4)}
+
+/* Cartes comparatif trêve */
+.treve-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.treve-card{
+  background:#0a1829;
+  border:1px solid #254162;
+  border-radius:14px;
+  padding:16px;
+}
+.treve-card h3{margin:0 0 12px;font-size:15px;color:#8ec5ff}
+.treve-stat-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:8px 0;border-bottom:1px solid #1a314c;font-size:13.5px;
+}
+.treve-stat-row:last-child{border-bottom:0}
+
+/* Formulaire de saisie / édition de match */
+.form-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-bottom:14px}
+.field{display:flex;flex-direction:column;gap:4px}
+.field label{font-size:11.5px;font-weight:700;color:#b5cae3}
+input,select,textarea{
+  background:#0a1829;
+  border:1px solid #2e4d70;
+  color:#fff;
+  border-radius:9px;
+  padding:8px 10px;
+  font:inherit;
+  font-size:13px;
+}
+input:focus,select:focus,textarea:focus{outline:2px solid #59a8ff;border-color:#59a8ff}
+
+.sheet-table input[type="number"]{width:58px;padding:5px 6px;text-align:center}
+.sheet-table select{padding:5px 7px;font-size:12px}
+
+/* Fiche individuelle joueur */
+.player-detail{
+  background:#0b1b2e;
+  border:1px solid #2a486b;
+  border-radius:14px;
+  padding:16px;
+  margin-top:16px;
+}
+.history-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.h-chip{
+  background:#132842;
+  border:1px solid #2c4c70;
+  border-radius:10px;
+  padding:7px 10px;
+  font-size:12px;
+}
+
+/* Terrain tactique / Compo */
+.tactic-layout{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;align-items:start}
+.pitch-wrap{
+  position:relative;
+  background:linear-gradient(180deg,#0f4c2f 0%,#145c39 50%,#0f4c2f 100%);
+  border:2px solid rgba(255,255,255,.35);
+  border-radius:16px;
+  aspect-ratio:68/95;
+  max-height:600px;
+  width:100%;
+  overflow:hidden;
+  box-shadow:0 16px 40px #0006;
+}
+.pitch-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.pitch-node{
+  position:absolute;
+  transform:translate(-50%,-50%);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:3px;
+  transition:left .45s cubic-bezier(.22,1,.36,1),top .45s cubic-bezier(.22,1,.36,1);
+  z-index:2;
+}
+.pitch-dot{
+  width:36px;height:36px;
+  border-radius:50%;
+  background:linear-gradient(145deg,#1c82f2,#0a4da2);
+  border:2px solid #fff;
+  color:#fff;
+  font-weight:900;
+  font-size:12px;
+  display:grid;
+  place-items:center;
+  box-shadow:0 4px 12px rgba(0,0,0,.55);
+}
+.pitch-node.is-gk .pitch-dot{background:linear-gradient(145deg,#f59e0b,#b45309)}
+.pitch-lbl{
+  background:rgba(8,19,33,.88);
+  color:#edf5ff;
+  border:1px solid rgba(103,180,255,.45);
+  border-radius:6px;
+  padding:2px 6px;
+  font-size:10.5px;
+  font-weight:700;
+  white-space:nowrap;
+  max-width:110px;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.compo-row{
+  display:grid;
+  grid-template-columns:86px 46px 1fr;
+  gap:8px;
+  align-items:center;
+  padding:6px 8px;
+  border-bottom:1px solid #1b314b;
+}
+.compo-row:last-child{border-bottom:0}
+
+/* Toast */
+.toast{
+  position:fixed;
+  bottom:18px;
+  right:18px;
+  background:#112944;
+  border:1px solid #4da3ff;
+  color:#fff;
+  padding:11px 16px;
+  border-radius:12px;
+  font-weight:700;
+  font-size:13px;
+  box-shadow:0 12px 30px #0008;
+  z-index:99;
+  opacity:0;
+  transform:translateY(10px);
+  pointer-events:none;
+  transition:.25s;
+}
+.toast.show{opacity:1;transform:translateY(0)}
+
+@media(max-width:1024px){
+  .kpi-grid{grid-template-columns:repeat(3,1fr)}
+  .grid-2,.grid-3,.treve-grid,.tactic-layout{grid-template-columns:1fr}
+  .form-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:640px){
+  .kpi-grid{grid-template-columns:repeat(2,1fr)}
+  .match-card{grid-template-columns:1fr;gap:8px}
+  .form-grid{grid-template-columns:1fr}
+  .nav-tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:8px;-webkit-overflow-scrolling:touch}
+  .nav-tab{white-space:nowrap;flex-shrink:0;padding:8px 12px;font-size:12.5px}
+  .top-actions{width:100%}
+  .top-actions .btn{flex:1 1 auto;justify-content:center;font-size:12px;padding:8px 10px}
+}
+body.readonly-mode #openNewMatchBtn,
+body.readonly-mode #resetDemoBtn,
+body.readonly-mode #importJsonBtn,
+body.readonly-mode #addPlayerBtn,
+body.readonly-mode #addStandingsTeamBtn,
+body.readonly-mode #quickPasteMyFFFBtn,
+body.readonly-mode #newMatchFromListBtn,
+body.readonly-mode .nav-tab[data-view="editor"],
+body.readonly-mode .edit-only-btn{
+  display:none !important;
+}
+.readonly-banner{
+  display:none;
+  background:rgba(28,130,242,.18);
+  border:1px solid #4da3ff;
+  color:#d9ecff;
+  border-radius:11px;
+  padding:8px 13px;
+  font-size:12.5px;
+  font-weight:700;
+  margin-bottom:14px;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+}
+body.readonly-mode .readonly-banner{display:flex}
+.cmp-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+.cmp-card{background:#0b1b2e;border:1px solid #284466;border-radius:12px;padding:13px}
+.cmp-row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #1b314b;font-size:13px}
+.cmp-row:last-child{border-bottom:0}
+.cmp-win{color:#7ff2b5;font-weight:800}
+@media(max-width:640px){.cmp-grid{grid-template-columns:1fr}}
+
+/* Gestion Multi-Saisons & Modales */
+.season-control{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  background:rgba(19,40,66,.9);
+  border:1px solid #335478;
+  border-radius:999px;
+  padding:3px 6px 3px 12px;
+}
+.season-control label{
+  font-size:11px;
+  font-weight:800;
+  color:#9fc7f3;
+  text-transform:uppercase;
+  letter-spacing:.05em;
+}
+.season-select{
+  background:#0a1829;
+  border:1px solid #3b638f;
+  color:#fff;
+  border-radius:999px;
+  padding:4px 10px;
+  font-size:12px;
+  font-weight:800;
+  cursor:pointer;
+}
+.modal-backdrop{
+  position:fixed;
+  inset:0;
+  background:rgba(4,10,18,.82);
+  backdrop-filter:blur(4px);
+  z-index:120;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:16px;
+}
+.modal-backdrop.open{display:flex}
+.modal-card{
+  background:linear-gradient(180deg,#12263d,#0b1929);
+  border:1px solid #3b638f;
+  border-radius:18px;
+  width:100%;
+  max-width:860px;
+  max-height:90vh;
+  display:flex;
+  flex-direction:column;
+  box-shadow:0 24px 60px rgba(0,0,0,.7);
+  overflow:hidden;
+}
+.modal-card.sm{max-width:520px}
+.modal-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:16px 20px;
+  border-bottom:1px solid #243e5c;
+  background:#0f2034;
+}
+.modal-head h2{margin:0;font-size:18px;color:#fff}
+.modal-body{
+  padding:18px 20px;
+  overflow-y:auto;
+  display:grid;
+  gap:16px;
+}
+.modal-foot{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  padding:14px 20px;
+  border-top:1px solid #243e5c;
+  background:#0f2034;
+}
+.check-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(205px,1fr));
+  gap:8px;
+  max-height:220px;
+  overflow-y:auto;
+  background:#081321;
+  border:1px solid #243e5c;
+  border-radius:12px;
+  padding:10px;
+}
+.check-item{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:6px 9px;
+  border-radius:8px;
+  background:#102237;
+  border:1px solid #243e5c;
+  font-size:12.5px;
+  cursor:pointer;
+  transition:.15s;
+}
+.check-item:hover{border-color:#68b2ff}
+.check-item input[type="checkbox"]{width:16px;height:16px;accent-color:#1c82f2;cursor:pointer;flex-shrink:0}
+.inline-add{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-top:8px;
+}
+.inline-add input,.inline-add select{flex:1 1 140px}
+body.readonly-mode #openNewSeasonBtn{display:none !important}
+</style>
+</head>
+<body>
+<main>
+  <header class="topbar">
+    <div class="title-group">
+      <h1>JMI <span style="color:#67b4ff">·</span> SUIVI COACH &amp; STATS</h1>
+      <p id="divisionSubtitle">Prototype JMI · Progression collective, titularisations, buts, passes D, passes clés, cartons &amp; notes</p>
+    </div>
+    <div class="top-actions">
+      <div class="season-control">
+        <label for="seasonSelect">Saison</label>
+        <select id="seasonSelect" class="season-select" title="Changer de saison"></select>
+      </div>
+      <button class="btn success sm edit-only-btn" id="openNewSeasonBtn">+ Nouvelle saison</button>
+      <button class="btn primary" id="openNewMatchBtn">+ Saisir un match</button>
+      <button class="btn" id="exportCsvBtn">Exporter CSV</button>
+      <button class="btn" id="exportJsonBtn" title="Sauvegarder toutes les données en JSON">Export JSON</button>
+      <button class="btn" id="importJsonBtn" title="Importer une sauvegarde JSON">Import JSON</button>
+      <input type="file" id="importJsonInput" accept=".json,application/json" style="display:none">
+      <button class="btn" id="toggleReadonlyBtn" title="Activer/désactiver le mode lecture seule pour le partage">Mode Lecture</button>
+      <button class="btn" id="resetDemoBtn" title="Réinitialiser le prototype JMI">Réinitialiser</button>
+    </div>
+  </header>
+
+  <div class="readonly-banner" id="readonlyBanner">
+    <span>🔒 Mode Lecture seule activé — Les modifications sont désactivées.</span>
+    <button class="btn sm" id="exitReadonlyBtn">Quitter le mode lecture</button>
+  </div>
+
+  <section class="kpi-grid" id="kpiGrid"></section>
+
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;background:#0c1b2e;border:1px solid #284260;border-radius:13px;padding:10px 14px">
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+      <span style="font-size:12px;font-weight:800;color:#9fc7f3;text-transform:uppercase;letter-spacing:.05em">Période analysée :</span>
+      <button class="btn sm primary period-btn" data-period="all">Toute la saison</button>
+      <button class="btn sm period-btn" data-period="avant">Avant trêve (Phase Aller)</button>
+      <button class="btn sm period-btn" data-period="apres">Après trêve (Phase Retour)</button>
+    </div>
+    <small style="color:var(--muted);font-size:12px">Prototype JMI · <strong style="color:#fff">Données à importer ou saisir</strong></small>
+  </div>
+
+  <nav class="nav-tabs" role="tablist">
+    <button class="nav-tab" role="tab" aria-selected="true" data-view="overview">Vue d'ensemble &amp; Progression</button>
+    <button class="nav-tab" role="tab" aria-selected="false" data-view="treve">Comparatif Avant / Après Trêve</button>
+    <button class="nav-tab" role="tab" aria-selected="false" data-view="standings">Classement JMI</button>
+    <button class="nav-tab" role="tab" aria-selected="false" data-view="players">Effectif &amp; Stats Joueurs</button>
+    <button class="nav-tab" role="tab" aria-selected="false" data-view="compo">Compo &amp; Tactique</button>
+    <button class="nav-tab" role="tab" aria-selected="false" data-view="matches">Matchs &amp; Résultats</button>
+    <button class="nav-tab" role="tab" aria-selected="false" data-view="editor">Saisir / Modifier un match</button>
+  </nav>
+
+  <section class="view active" id="view-overview">
+    <div class="grid-2">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Courbe de progression (Points cumulés &amp; Note moyenne)</h2>
+          <small>Évolution match après match (tri chronologique)</small>
+        </div>
+        <div class="chart-box">
+          <svg class="chart-svg" id="teamProgressChart" viewBox="0 0 600 190" preserveAspectRatio="none"></svg>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Buts marqués vs Buts encaissés</h2>
+          <small>Vert : JMI · Rouge : Adversaire</small>
+        </div>
+        <div class="chart-box">
+          <svg class="chart-svg" id="goalsChart" viewBox="0 0 600 190" preserveAspectRatio="none"></svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-3" id="leadersGrid"></div>
+
+    <div class="panel" style="margin-bottom:16px">
+      <div class="panel-head">
+        <h2>Bilan Domicile vs Extérieur</h2>
+        <small>Réception vs Déplacements</small>
+      </div>
+      <div class="treve-grid" id="homeAwayGrid"></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>Bilan Comparatif : Avant la Trêve vs Après la Trêve</h2>
+          <small>Mesure automatiquement l'évolution entre la phase aller et la reprise</small>
+        </div>
+      </div>
+      <div id="treveCompareContentOverview"></div>
+    </div>
+  </section>
+
+  <section class="view" id="view-treve">
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>Comparatif Avant / Après Trêve</h2>
+          <small>Phase aller vs Phase retour</small>
+        </div>
+      </div>
+      <div id="treveCompareContent"></div>
+    </div>
+  </section>
+
+  <section class="view" id="view-standings">
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>Classement JMI</h2>
+          <small>Cliquez sur une équipe pour modifier ses points/buts ou la retirer</small>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn sm" id="quickPasteMyFFFBtn">Importer texte myFFF</button>
+          <button class="btn sm" id="addStandingsTeamBtn">+ Ajouter une équipe</button>
+        </div>
+      </div>
+
+      <div id="myfffImportBox" style="display:none;background:#0a1829;border:1px solid #355880;border-radius:12px;padding:12px;margin-bottom:14px">
+        <label style="display:block;font-size:12px;font-weight:700;color:#9fc7f3;margin-bottom:6px">Collez ici le texte copié depuis votre écran myFFF :</label>
+        <textarea id="myfffRawText" rows="2" style="width:100%;margin-bottom:8px" placeholder="Ex: JMI  3 - 1  ADVERSAIRE"></textarea>
+        <div style="display:flex;gap:8px">
+          <button class="btn primary sm" id="parseMyFFFBtn">Analyser &amp; Appliquer</button>
+          <button class="btn sm" id="closeMyFFFBtn">Fermer</button>
+        </div>
+      </div>
+
+      <div class="grid-2" id="standingsTop3Grid" style="margin-bottom:14px"></div>
+
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px">
+        <span style="font-size:12px;font-weight:800;color:#9fc7f3;text-transform:uppercase;letter-spacing:.05em">Trier par :</span>
+        <button class="btn sm primary standings-sort-btn" data-mode="points">Général (Points)</button>
+        <button class="btn sm standings-sort-btn" data-mode="attack">Meilleure Attaque (BP)</button>
+        <button class="btn sm standings-sort-btn" data-mode="defense">Meilleure Défense (BC)</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Pos</th>
+              <th>Pr.</th>
+              <th>Équipe</th>
+              <th>Pts</th>
+              <th>J</th>
+              <th>G</th>
+              <th>N</th>
+              <th>P</th>
+              <th>BP</th>
+              <th>BC</th>
+              <th>Diff</th>
+              <th>Série en cours</th>
+            </tr>
+          </thead>
+          <tbody id="standingsTbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="view-players">
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>Statistiques cumulées de l'effectif JMI</h2>
+          <small>Cliquez sur un joueur pour voir son historique</small>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          <select id="statsScopeSelect" title="Choisir le périmètre des statistiques">
+            <option value="season">Saison active</option>
+            <option value="career">Cumul toutes saisons</option>
+          </select>
+          <select id="groupFilter">
+            <option value="all">Tous les groupes</option>
+            <option value="Groupe 5">Groupe 5 uniquement</option>
+            <option value="Hors Groupe 5">Hors Groupe 5 uniquement</option>
+          </select>
+          <input type="search" id="playerSearch" placeholder="Rechercher un joueur ou poste...">
+          <button class="btn sm" id="addPlayerBtn">+ Ajouter un joueur</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table id="playersTable">
+          <thead>
+            <tr>
+              <th data-sort="name">Joueur</th>
+              <th data-sort="groupe">Groupe</th>
+              <th data-sort="poste1">Poste principal</th>
+              <th data-sort="poste2">Poste secondaire</th>
+              <th data-sort="num">N°</th>
+              <th data-sort="mj">Matchs</th>
+              <th data-sort="tit">Titul.</th>
+              <th data-sort="remp">Remp.</th>
+              <th data-sort="buts">Buts</th>
+              <th data-sort="passes">Passes D</th>
+              <th data-sort="passesCles">Passes Clés</th>
+              <th data-sort="cartons">Cartons (J/R)</th>
+              <th data-sort="avgNote">Note Moy.</th>
+              <th data-sort="dispo">Disponibilité</th>
+              <th data-sort="trend">Forme</th>
+            </tr>
+          </thead>
+          <tbody id="playersTbody"></tbody>
+        </table>
+      </div>
+
+      <div class="player-detail" id="playerDetailBox"></div>
+
+      <div class="player-detail" style="margin-top:16px">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+          <h3 style="margin:0;font-size:15px;color:#8ec5ff">Comparateur 2 joueurs</h3>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+            <select id="cmpPlayerA"></select>
+            <span style="color:var(--muted);font-weight:800">vs</span>
+            <select id="cmpPlayerB"></select>
+          </div>
+        </div>
+        <div id="playerCompareBox"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="view-compo">
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>Préparateur de Compo &amp; Animation Tactique</h2>
+          <small>Sélection libre parmi l'effectif JMI</small>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          <select id="compoMatchSelect" title="Choisir le match pour lequel préparer la compo"></select>
+          <select id="compoSystemSelect">
+            <option value="4-2-3-1">4-2-3-1 aligné</option>
+            <option value="4-4-2-flat">4-4-2 à plat</option>
+            <option value="4-4-2-diamond">4-4-2 en losange</option>
+            <option value="3-5-2">3-5-2</option>
+            <option value="4-3-3">4-3-3</option>
+          </select>
+          <button class="btn sm primary phase-btn" data-phase="neutral">Neutre</button>
+          <button class="btn sm phase-btn" data-phase="off">Offensive</button>
+          <button class="btn sm phase-btn" data-phase="def">Défensive</button>
+        </div>
+      </div>
+
+      <div class="tactic-layout">
+        <div class="pitch-wrap" id="pitchContainer">
+          <svg class="pitch-lines" viewBox="0 0 680 950" preserveAspectRatio="none">
+            <rect x="20" y="20" width="640" height="910" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="4"/>
+            <line x1="20" y1="475" x2="660" y2="475" stroke="rgba(255,255,255,.45)" stroke-width="4"/>
+            <circle cx="340" cy="475" r="80" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="4"/>
+            <circle cx="340" cy="475" r="5" fill="#fff"/>
+            <rect x="150" y="20" width="380" height="140" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="4"/>
+            <rect x="245" y="20" width="190" height="55" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="4"/>
+            <rect x="150" y="790" width="380" height="140" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="4"/>
+            <rect x="245" y="875" width="190" height="55" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="4"/>
+          </svg>
+          <div id="pitchNodes"></div>
+        </div>
+
+        <div class="treve-card" style="padding:12px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+            <h3 style="margin:0">Composition (11 titulaires + 3 remp.)</h3>
+            <button class="btn sm" id="clearCompoBtn">Vider</button>
+          </div>
+          <div id="compoSelectors"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="view-matches">
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>Matchs &amp; Résultats (JMI)</h2>
+          <small>Historique et prochains rendez-vous</small>
+        </div>
+        <button class="btn primary sm edit-only-btn" id="newMatchFromListBtn">+ Nouveau match</button>
+      </div>
+      <div class="match-list" id="fullMatchList"></div>
+    </div>
+  </section>
+
+  <section class="view" id="view-editor">
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>Saisir / Modifier un match</h2>
+          <small>Sélectionnez un match existant ou créez-en un nouveau</small>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          <select id="editorMatchSelect"></select>
+          <button class="btn danger sm" id="deleteMatchBtn" style="display:none">Supprimer</button>
+          <button class="btn success sm" id="saveMatchBtn">Enregistrer le match</button>
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div class="field"><label>Journée / Intitulé</label><input type="text" id="edJourney"></div>
+        <div class="field"><label>Date</label><input type="text" id="edDate" placeholder="JJ/MM/AAAA"></div>
+        <div class="field"><label>Adversaire</label><input type="text" id="edOpponent"></div>
+        <div class="field"><label>Lieu</label><select id="edVenue"><option value="Domicile">Domicile</option><option value="Extérieur">Extérieur</option></select></div>
+        <div class="field"><label>Période</label><select id="edPeriod"><option value="avant">Avant trêve (Aller)</option><option value="apres">Après trêve (Retour)</option></select></div>
+        <div class="field"><label>Statut</label><select id="edStatus"><option value="played">Joué</option><option value="upcoming">À venir</option></select></div>
+        <div class="field"><label>Buts JMI</label><input type="number" id="edGoalsFor" min="0" value="0"></div>
+        <div class="field"><label>Buts Adversaire</label><input type="number" id="edGoalsAgainst" min="0" value="0"></div>
+      </div>
+
+      <div class="form-grid" style="grid-template-columns:1fr 2fr">
+        <div class="field"><label>Homme du match</label><select id="edMotm"></select></div>
+        <div class="field"><label>Note du coach / Résumé</label><input type="text" id="edCoachNote" placeholder="Ex: Bon match solide, but sur corner..."></div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="sheet-table">
+          <thead>
+            <tr>
+              <th>Joueur</th>
+              <th>Statut</th>
+              <th>Note /10</th>
+              <th>Buts</th>
+              <th>Passes D</th>
+              <th>Passes Clés</th>
+              <th>Jaune</th>
+              <th>Rouge</th>
+            </tr>
+          </thead>
+          <tbody id="editorPlayersTbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<div class="modal-backdrop" id="editTeamModal" role="dialog" aria-modal="true" aria-labelledby="editTeamModalTitle">
+  <div class="modal-card sm">
+    <div class="modal-head">
+      <h2 id="editTeamModalTitle">Modifier l'équipe</h2>
+      <button class="btn sm" type="button" id="closeEditTeamBtn">Fermer</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid" style="grid-template-columns:1fr 1fr;margin-bottom:0">
+        <div class="field" style="grid-column:1/-1"><label for="etName">Nom</label><input type="text" id="etName"></div>
+        <div class="field"><label for="etG">Gagnés (G)</label><input type="number" id="etG" min="0"></div>
+        <div class="field"><label for="etN">Nuls (N)</label><input type="number" id="etN" min="0"></div>
+        <div class="field"><label for="etP">Perdus (P)</label><input type="number" id="etP" min="0"></div>
+        <div class="field"><label for="etPen">Pénalité pts</label><input type="number" id="etPen" value="0"></div>
+        <div class="field"><label for="etBp">Buts pour (BP)</label><input type="number" id="etBp" min="0"></div>
+        <div class="field"><label for="etBc">Buts contre (BC)</label><input type="number" id="etBc" min="0"></div>
+        <div class="field"><label for="etProg">Progression (+/-)</label><input type="number" id="etProg" value="0"></div>
+        <div class="field" style="justify-content:flex-end">
+          <label style="display:flex;align-items:center;gap:8px;cursor:pointer">
+            <input type="checkbox" id="etIsUs"> Équipe JMI
+          </label>
+        </div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn danger sm" type="button" id="deleteTeamBtn">Supprimer</button>
+      <div style="display:flex;gap:8px">
+        <button class="btn sm" type="button" id="cancelEditTeamBtn">Annuler</button>
+        <button class="btn success sm" type="button" id="saveTeamBtn">Enregistrer</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="newSeasonModal" role="dialog" aria-modal="true" aria-labelledby="newSeasonModalTitle">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h2 id="newSeasonModalTitle">Préparer une nouvelle saison</h2>
+      <button class="btn sm" id="closeNewSeasonBtn">Fermer</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid" style="grid-template-columns:1fr 1.6fr;margin-bottom:0">
+        <div class="field">
+          <label for="nsLabel">Nom de la saison</label>
+          <input type="text" id="nsLabel" placeholder="Ex: 2027-2028">
+        </div>
+        <div class="field">
+          <label for="nsDivision">Division / Poule</label>
+          <input type="text" id="nsDivision" placeholder="Ex: Prototype JMI">
+        </div>
+      </div>
+
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px">
+          <strong style="font-size:13.5px;color:#8ec5ff">1. Sélectionner les équipes de la poule (clubs enregistrés)</strong>
+          <div style="display:flex;gap:6px">
+            <button class="btn sm" type="button" id="nsClubsAllBtn">Tout cocher</button>
+            <button class="btn sm" type="button" id="nsClubsNoneBtn">Tout décocher</button>
+          </div>
+        </div>
+        <div class="check-grid" id="nsClubsList"></div>
+        <div class="inline-add">
+          <input type="text" id="nsNewClubName" placeholder="Nom du nouveau club">
+          <button class="btn sm primary" type="button" id="nsAddClubBtn">+ Ajouter ce club</button>
+        </div>
+      </div>
+
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px">
+          <strong style="font-size:13.5px;color:#8ec5ff">2. Sélectionner les joueurs conservés pour l'effectif</strong>
+          <div style="display:flex;gap:6px">
+            <button class="btn sm" type="button" id="nsPlayersAllBtn">Tout cocher</button>
+            <button class="btn sm" type="button" id="nsPlayersNoneBtn">Tout décocher</button>
+          </div>
+        </div>
+        <div class="check-grid" id="nsPlayersList"></div>
+        <div class="inline-add">
+          <input type="text" id="nsNewPlayerName" placeholder="Nom du nouveau joueur">
+          <select id="nsNewPlayerGroup">
+            <option value="Groupe 5">Groupe 5</option>
+            <option value="Hors Groupe 5">Hors Groupe 5</option>
+          </select>
+          <input type="text" id="nsNewPlayerPos" placeholder="Poste (ex: BU, DC...)" style="max-width:140px">
+          <button class="btn sm primary" type="button" id="nsAddPlayerBtn">+ Ajouter ce joueur</button>
+        </div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <div></div>
+      <div style="display:flex;gap:10px">
+        <button class="btn" type="button" id="cancelNewSeasonBtn">Annuler</button>
+        <button class="btn success" type="button" id="confirmNewSeasonBtn">Créer &amp; Archiver la saison actuelle</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <script>
+const STORAGE_KEY = 'jmi_coach_tracker_v1_multiseason';
+const LEGACY_KEY = 'jmi_coach_tracker_v0';
+const SORT_STORAGE_KEY = 'jmi_players_sort_v1';
+const CLUB_SHORT_NAME = 'JMI';
+const DEFAULT_SEASON_ID = '2026-2027';
+const DEFAULT_DIVISION = 'Prototype JMI';
+
+const PERIOD_LABELS = {
+  all: 'Saison',
+  avant: 'Avant trêve',
+  apres: 'Après trêve'
+};
+
+let currentPeriod = 'all';
+let statsScope = 'season';
+let standingsSortMode = 'points';
+
+function escapeHtml(val) {
+  return String(val ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function csvCell(val) {
+  let s = String(val ?? '');
+  if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+  if (/[;"\n\r]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+  return s;
+}
+
+function isUsClubName(name) {
+  const clean = String(name || '').toUpperCase().trim();
+  if (!clean) return false;
+  return clean === CLUB_SHORT_NAME || /(?:^|[\s\-/])JMI(?:$|[\s\-/])/.test(clean);
+}
+
+function parseMatchDateTs(dateStr) {
+  const s = String(dateStr || '').trim();
+  const fr = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(s);
+  if (fr) return new Date(Number(fr[3]), Number(fr[2]) - 1, Number(fr[1])).getTime();
+  const iso = /^(\d{4})-(\d{2})-(\d{2})/.exec(s);
+  if (iso) return new Date(Number(iso[1]), Number(iso[2]) - 1, Number(iso[3])).getTime();
+  return 0;
+}
+
+function loadSortState() {
+  try {
+    const raw = localStorage.getItem(SORT_STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed.col === 'string' && (parsed.dir === 'asc' || parsed.dir === 'desc')) {
+        return parsed;
+      }
+    }
+  } catch (e) {}
+  return { col: 'avgNote', dir: 'desc' };
+}
+function saveSortState() {
+  try {
+    localStorage.setItem(SORT_STORAGE_KEY, JSON.stringify(sortState));
+  } catch (e) {}
+}
+let sortState = loadSortState();
+let selectedPlayerId = '';
+let editingMatchId = '';
+let editingTeamName = '';
+let currentCompoPhase = 'neutral';
+let selectedCompoMatchId = '';
+let toastTimer = null;
+
+const DEFAULT_PLAYERS = [];
+const DEFAULT_MATCHES = [];
+const DEFAULT_STANDINGS = [
+  { name:'JMI', g:0, n:0, p:0, bp:0, bc:0, pen:0, isUs:true, prog:0, form:[], logo:['#1c82f2','#0f172a'] }
+];
+
+const FORMATIONS = {
+  '4-2-3-1': [
+    { role:'G (tournant)', num:1,  neutral:[50,90], off:[50,86], def:[50,92], isGk:true },
+    { role:'DG',           num:3,  neutral:[16,74], off:[12,56], def:[20,78] },
+    { role:'DC',           num:4,  neutral:[38,74], off:[38,68], def:[40,78] },
+    { role:'DC',           num:5,  neutral:[62,74], off:[62,68], def:[60,78] },
+    { role:'DD',           num:2,  neutral:[84,74], off:[88,56], def:[80,78] },
+    { role:'MDC',          num:6,  neutral:[36,56], off:[36,48], def:[38,64] },
+    { role:'MDC',          num:8,  neutral:[64,56], off:[64,48], def:[62,64] },
+    { role:'AG / MG',      num:11, neutral:[18,36], off:[16,24], def:[20,48] },
+    { role:'MOC / N°10',   num:10, neutral:[50,36], off:[50,26], def:[50,48] },
+    { role:'AD / MD',      num:7,  neutral:[82,36], off:[84,24], def:[80,48] },
+    { role:'BU',           num:9,  neutral:[50,16], off:[50,10], def:[50,30] },
+    { role:'REM 1',        num:'R1' },
+    { role:'REM 2',        num:'R2' },
+    { role:'REM 3',        num:'R3' }
+  ],
+  '4-4-2-flat': [
+    { role:'GB', num:1,  neutral:[50,90], off:[50,86], def:[50,92], isGk:true },
+    { role:'DG', num:3,  neutral:[15,73], off:[12,55], def:[19,78] },
+    { role:'DC', num:5,  neutral:[38,76], off:[38,68], def:[40,80] },
+    { role:'DC', num:4,  neutral:[62,76], off:[62,68], def:[60,80] },
+    { role:'DD', num:2,  neutral:[85,73], off:[88,55], def:[81,78] },
+    { role:'MG', num:11, neutral:[15,49], off:[14,32], def:[18,59] },
+    { role:'MC', num:6,  neutral:[38,52], off:[38,44], def:[40,62] },
+    { role:'MC', num:8,  neutral:[62,52], off:[62,44], def:[60,62] },
+    { role:'MD', num:7,  neutral:[85,49], off:[86,32], def:[82,59] },
+    { role:'BU', num:10, neutral:[38,21], off:[37,13], def:[40,36] },
+    { role:'BU', num:9,  neutral:[62,21], off:[63,13], def:[60,36] },
+    { role:'REM 1', num:'R1' },
+    { role:'REM 2', num:'R2' },
+    { role:'REM 3', num:'R3' }
+  ],
+  '4-4-2-diamond': [
+    { role:'GB',  num:1,  neutral:[50,90], off:[50,86], def:[50,92], isGk:true },
+    { role:'DG',  num:3,  neutral:[15,74], off:[11,54], def:[19,79] },
+    { role:'DC',  num:4,  neutral:[38,76], off:[38,68], def:[40,80] },
+    { role:'DC',  num:5,  neutral:[62,76], off:[62,68], def:[60,80] },
+    { role:'DD',  num:2,  neutral:[85,74], off:[89,54], def:[81,79] },
+    { role:'MDC', num:6,  neutral:[50,59], off:[50,50], def:[50,66] },
+    { role:'MG',  num:8,  neutral:[20,46], off:[18,34], def:[24,56] },
+    { role:'MD',  num:7,  neutral:[80,46], off:[82,34], def:[76,56] },
+    { role:'MOC', num:10, neutral:[50,33], off:[50,23], def:[50,45] },
+    { role:'BU',  num:9,  neutral:[36,18], off:[35,11], def:[39,33] },
+    { role:'BU',  num:11, neutral:[64,18], off:[65,11], def:[61,33] },
+    { role:'REM 1', num:'R1' },
+    { role:'REM 2', num:'R2' },
+    { role:'REM 3', num:'R3' }
+  ],
+  '3-5-2': [
+    { role:'G (tournant)', num:1,  neutral:[50,90], off:[50,86], def:[50,92], isGk:true },
+    { role:'DCG',          num:4,  neutral:[26,75], off:[26,68], def:[28,79] },
+    { role:'DC',           num:5,  neutral:[50,76], off:[50,69], def:[50,80] },
+    { role:'DCD',          num:3,  neutral:[74,75], off:[74,68], def:[72,79] },
+    { role:'PIG',          num:11, neutral:[12,50], off:[12,30], def:[14,68] },
+    { role:'MDC',          num:6,  neutral:[38,56], off:[38,48], def:[38,64] },
+    { role:'MDC',          num:8,  neutral:[62,56], off:[62,48], def:[62,64] },
+    { role:'MOC',          num:10, neutral:[50,38], off:[50,26], def:[50,50] },
+    { role:'PID',          num:2,  neutral:[88,50], off:[88,30], def:[86,68] },
+    { role:'BU',           num:9,  neutral:[38,18], off:[36,11], def:[40,32] },
+    { role:'BU',           num:7,  neutral:[62,18], off:[64,11], def:[60,32] },
+    { role:'REM 1',        num:'R1' },
+    { role:'REM 2',        num:'R2' },
+    { role:'REM 3',        num:'R3' }
+  ],
+  '4-3-3': [
+    { role:'G (tournant)', num:1,  neutral:[50,90], off:[50,86], def:[50,92], isGk:true },
+    { role:'DG',           num:3,  neutral:[16,74], off:[12,56], def:[20,78] },
+    { role:'DC',           num:4,  neutral:[38,74], off:[38,68], def:[40,78] },
+    { role:'DC',           num:5,  neutral:[62,74], off:[62,68], def:[60,78] },
+    { role:'DD',           num:2,  neutral:[84,74], off:[88,56], def:[80,78] },
+    { role:'MDC',          num:6,  neutral:[50,58], off:[50,50], def:[50,65] },
+    { role:'MC',           num:8,  neutral:[30,45], off:[28,34], def:[32,54] },
+    { role:'MC',           num:10, neutral:[70,45], off:[72,34], def:[68,54] },
+    { role:'AG',           num:11, neutral:[18,26], off:[14,16], def:[22,42] },
+    { role:'BU',           num:9,  neutral:[50,16], off:[50,10], def:[50,28] },
+    { role:'AD',           num:7,  neutral:[82,26], off:[86,16], def:[78,42] },
+    { role:'REM 1',        num:'R1' },
+    { role:'REM 2',        num:'R2' },
+    { role:'REM 3',        num:'R3' }
+  ]
+};
+
+function getClubLogoSvg(t, sizeClass = '') {
+  const name = (typeof t === 'string' ? t : (t?.name || '')).toUpperCase();
+  const c1 = (typeof t === 'object' && /^#[0-9a-f]{3,8}$/i.test(t?.logo?.[0] || '')) ? t.logo[0] : '#1c82f2';
+  const c2 = (typeof t === 'object' && /^#[0-9a-f]{3,8}$/i.test(t?.logo?.[1] || '')) ? t.logo[1] : '#0f172a';
+  const initials = isUsClubName(name) ? 'JMI' : (name.replace(/[^A-Z0-9]/g, '').slice(0, 3) || 'FC');
+  const svg = `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="50" cy="50" r="46" fill="${c2}" stroke="${c1}" stroke-width="6"/>
+    <text x="50" y="59" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="24" font-weight="900" fill="#fff">${escapeHtml(initials)}</text>
+  </svg>`;
+  return `<span class="club-badge ${sizeClass}">${svg}</span>`;
+}
+
+function buildInitialState() {
+  const masterPlayers = JSON.parse(JSON.stringify(DEFAULT_PLAYERS));
+  const masterClubs = DEFAULT_STANDINGS.map(t => ({
+    name: t.name,
+    isUs: !!t.isUs,
+    logo: t.logo ? [...t.logo] : ['#1c82f2', '#0f172a']
+  }));
+  return {
+    activeSeasonId: DEFAULT_SEASON_ID,
+    masterPlayers,
+    masterClubs,
+    seasons: {
+      [DEFAULT_SEASON_ID]: {
+        label: DEFAULT_SEASON_ID,
+        division: DEFAULT_DIVISION,
+        playerIds: masterPlayers.map(p => p.id),
+        matches: JSON.parse(JSON.stringify(DEFAULT_MATCHES)),
+        standings: JSON.parse(JSON.stringify(DEFAULT_STANDINGS)),
+        compo: { system: '4-2-3-1', slots: {} }
+      }
+    }
+  };
+}
+
+function getActiveSeason() {
+  if (!state.seasons[state.activeSeasonId]) {
+    state.activeSeasonId = Object.keys(state.seasons)[0];
+  }
+  return state.seasons[state.activeSeasonId];
+}
+
+function getActivePlayers() {
+  const s = getActiveSeason();
+  const ids = new Set(s.playerIds || state.masterPlayers.map(p => p.id));
+  return state.masterPlayers.filter(p => ids.has(p.id));
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed.seasons && parsed.masterPlayers && parsed.masterClubs) {
+        return parsed;
+      }
+    }
+    const legacyRaw = localStorage.getItem(LEGACY_KEY);
+    if (legacyRaw) {
+      const leg = JSON.parse(legacyRaw);
+      if (leg.players && leg.matches && leg.standings) {
+        const masterClubs = leg.standings.map(t => ({
+          name: t.name,
+          isUs: !!t.isUs,
+          logo: t.logo ? [...t.logo] : ['#1c82f2', '#0f172a']
+        }));
+        const migrated = {
+          activeSeasonId: DEFAULT_SEASON_ID,
+          masterPlayers: leg.players,
+          masterClubs,
+          seasons: {
+            [DEFAULT_SEASON_ID]: {
+              label: DEFAULT_SEASON_ID,
+              division: DEFAULT_DIVISION,
+              playerIds: leg.players.map(p => p.id),
+              matches: leg.matches,
+              standings: leg.standings,
+              compo: leg.compo || { system: '4-2-3-1', slots: {} }
+            }
+          }
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(migrated));
+        return migrated;
+      }
+    }
+  } catch (e) {}
+  return buildInitialState();
+}
+
+let state = loadState();
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {}
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  if (!t) return;
+  t.textContent = msg;
+  t.classList.add('show');
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+function getFilteredMatches() {
+  const matches = getActiveSeason().matches || [];
+  return matches.filter(m => currentPeriod === 'all' || (m.period || 'avant') === currentPeriod);
+}
+
+function computeStatsForPeriod(periodKey) {
+  const ms = (getActiveSeason().matches || []).filter(m => m.status === 'played' && (periodKey === 'all' || (m.period || 'avant') === periodKey));
+  let v = 0, n = 0, d = 0, bp = 0, bc = 0, noteSum = 0, noteCnt = 0;
+  ms.forEach(m => {
+    bp += Number(m.goalsFor || 0);
+    bc += Number(m.goalsAgainst || 0);
+    if (m.goalsFor > m.goalsAgainst) v++;
+    else if (m.goalsFor === m.goalsAgainst) n++;
+    else d++;
+    Object.values(m.records || {}).forEach(r => {
+      if (r.note !== null && r.note !== '' && !isNaN(r.note)) {
+        noteSum += Number(r.note);
+        noteCnt++;
+      }
+    });
+  });
+  const pts = v * 3 + n;
+  const avgNote = noteCnt ? noteSum / noteCnt : 0;
+  const ppm = ms.length ? pts / ms.length : 0;
+  return { mj: ms.length, v, n, d, bp, bc, diff: bp - bc, pts, ppm, avgNote };
+}
+
+function computePlayerStats(scopeOverride) {
+  const scope = scopeOverride || statsScope;
+  let ms = [];
+  let playersList = [];
+  if (scope === 'career') {
+    Object.values(state.seasons).forEach(sec => {
+      (sec.matches || []).filter(m => m.status === 'played').forEach(m => ms.push(m));
+    });
+    playersList = state.masterPlayers;
+  } else {
+    ms = getFilteredMatches().filter(m => m.status === 'played');
+    playersList = getActivePlayers();
+  }
+  return playersList.map(p => {
+    let mj = 0, tit = 0, remp = 0, buts = 0, passes = 0, passesCles = 0, yellow = 0, red = 0, motm = 0;
+    const notes = [];
+    const history = [];
+    ms.forEach(m => {
+      const r = (m.records || {})[p.id];
+      if (!r || !r.role || r.role === 'abs') return;
+      mj++;
+      if (r.role === 'tit') tit++;
+      if (r.role === 'remp') remp++;
+      buts += Number(r.goals || 0);
+      passes += Number(r.assists || 0);
+      passesCles += Number(r.keyPasses || 0);
+      yellow += Number(r.yellow || 0);
+      red += Number(r.red || 0);
+      if (m.motm === p.id) motm++;
+      const nVal = (r.note !== null && r.note !== '' && !isNaN(r.note)) ? Number(r.note) : null;
+      if (nVal !== null) notes.push(nVal);
+      history.push({ date: m.date, opponent: m.opponent, role: r.role, note: nVal, goals: r.goals || 0, assists: r.assists || 0 });
+    });
+    const avgNote = notes.length ? (notes.reduce((a, b) => a + b, 0) / notes.length) : 0;
+    let trend = 'stable';
+    if (notes.length >= 2) {
+      const last = notes[notes.length - 1];
+      const prev = notes[notes.length - 2];
+      trend = last > prev ? 'up' : (last < prev ? 'down' : 'stable');
+    }
+    const posteCombined = (p.poste1 || '') + (p.poste2 ? ' / ' + p.poste2 : '');
+    return {
+      ...p,
+      poste: posteCombined,
+      mj, tit, remp, buts, passes, passesCles, yellow, red, motm,
+      avgNote, noteCount: notes.length, trend, history
+    };
+  });
+}
+
+function noteBadgeHtml(val) {
+  if (!val) return '<span style="color:var(--muted)">—</span>';
+  const cls = val >= 6.5 ? 'note-high' : (val >= 5 ? 'note-mid' : 'note-low');
+  return `<span class="note-badge ${cls}">${val.toFixed(2)}/10</span>`;
+}
+
+function renderSeasonSelect() {
+  const sel = document.getElementById('seasonSelect');
+  const sub = document.getElementById('divisionSubtitle');
+  if (sel) {
+    const keys = Object.keys(state.seasons).sort().reverse();
+    sel.innerHTML = keys.map(k => `<option value="${escapeHtml(k)}">${escapeHtml(state.seasons[k].label || k)}</option>`).join('');
+    sel.value = state.activeSeasonId;
+  }
+  const active = getActiveSeason();
+  if (sub) {
+    sub.textContent = `${active.division || DEFAULT_DIVISION} · Progression collective, titularisations, buts, passes D, passes clés, cartons & notes`;
+  }
+}
+
+function renderAll() {
+  renderSeasonSelect();
+  renderKPIs();
+  renderCharts();
+  renderLeaders();
+  renderHomeAway();
+  renderMatchesList('fullMatchList', 99);
+  renderTreveCompare();
+  renderStandings();
+  renderPlayersTable();
+  renderPlayerDetail();
+  renderPlayerComparator();
+  renderCompo();
+  renderEditorSelect();
+}
+
+function switchView(viewName) {
+  document.querySelectorAll('.nav-tab').forEach(t => {
+    t.setAttribute('aria-selected', String(t.dataset.view === viewName));
+  });
+  document.querySelectorAll('.view').forEach(v => {
+    v.classList.toggle('active', v.id === 'view-' + viewName);
+  });
+}
+
+function renderKPIs() {
+  const s = computeStatsForPeriod(currentPeriod);
+  const grid = document.getElementById('kpiGrid');
+  if (!grid) return;
+  const standings = getActiveSeason().standings || [];
+  const us = standings.find(t => t.isUs);
+  const rank = [...standings]
+    .sort((a,b) => ((b.g*3+b.n-(b.pen||0)) - (a.g*3+a.n-(a.pen||0))) || ((b.bp-b.bc)-(a.bp-a.bc)))
+    .findIndex(t => t.isUs) + 1;
+  const periodLabel = PERIOD_LABELS[currentPeriod] || 'Saison';
+  grid.innerHTML = `
+    <div class="kpi accent"><div class="lbl">Classement</div><div class="val">${rank ? rank+'e' : '—'}</div><div class="sub">${us ? (us.g*3+us.n-(us.pen||0))+' pts · '+(us.g+us.n+us.p)+' MJ' : 'Saison '+escapeHtml(state.activeSeasonId)}</div></div>
+    <div class="kpi"><div class="lbl">Bilan (${escapeHtml(periodLabel)})</div><div class="val">${s.v}V · ${s.n}N · ${s.d}D</div><div class="sub">${s.pts} pts (${s.ppm.toFixed(2)}/m)</div></div>
+    <div class="kpi"><div class="lbl">Attaque (BP)</div><div class="val">${s.bp}</div><div class="sub">${s.mj ? (s.bp/s.mj).toFixed(2) : '0.00'} / match</div></div>
+    <div class="kpi"><div class="lbl">Défense (BC)</div><div class="val">${s.bc}</div><div class="sub">${s.mj ? (s.bc/s.mj).toFixed(2) : '0.00'} / match</div></div>
+    <div class="kpi"><div class="lbl">Différence</div><div class="val">${s.diff >= 0 ? '+'+s.diff : s.diff}</div><div class="sub">${s.mj} matchs joués</div></div>
+    <div class="kpi"><div class="lbl">Note Moyenne</div><div class="val">${s.avgNote ? s.avgNote.toFixed(2) : '—'}</div><div class="sub">sur 10</div></div>
+  `;
+}
+
 function renderCharts() {
   const played = [...getFilteredMatches().filter(m => m.status === 'played')]
     .sort((a, b) => parseMatchDateTs(a.date) - parseMatchDateTs(b.date));
