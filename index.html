@@ -1487,4 +1487,86 @@ function renderCharts() {
       });
 
       const W = 600, H = 190, padL = 36, padR = 24, padT = 20, padB = 30;
-      const plotW =
+      const plotW = const plotW = W - padL - padR;
+  const plotH = H - padT - padB;
+  const maxPts = Math.max(3, ...ptsSeries, 1);
+
+  const ptsCoords = ptsSeries.map((v, i) => {
+    const x = padL + (ptsSeries.length === 1 ? plotW / 2 : (i / (ptsSeries.length - 1)) * plotW);
+    const y = padT + plotH - (v / maxPts) * plotH;
+    return [x, y];
+  });
+
+  const linePath = ptsCoords.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(' ');
+  const areaPath = ptsCoords.length
+    ? `${linePath} L ${ptsCoords[ptsCoords.length - 1][0].toFixed(1)} ${(padT + plotH).toFixed(1)} L ${ptsCoords[0][0].toFixed(1)} ${(padT + plotH).toFixed(1)} Z`
+    : '';
+
+  progSvg.innerHTML = `
+    <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="#284260" stroke-width="1" />
+    ${areaPath ? `<path d="${areaPath}" fill="rgba(28,130,242,0.18)" />` : ''}
+    ${linePath ? `<path d="${linePath}" fill="none" stroke="#67b4ff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />` : ''}
+    ${ptsCoords.map((p, i) => `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3.5" fill="#edf5ff" stroke="#1c82f2" stroke-width="2"><title>Match ${i + 1}: ${ptsSeries[i]} pts</title></circle>`).join('')}
+  `;
+}
+
+if (goalsSvg) {
+  const played = [...getFilteredMatches()].filter(m => m.status === 'played');
+  if (!played.length) {
+    goalsSvg.innerHTML = '<text x="300" y="95" text-anchor="middle" fill="#9fb4cd" font-size="13">Aucun match joué sur cette période</text>';
+  } else {
+    const W = 600, H = 190, padL = 36, padR = 20, padT = 18, padB = 30;
+    const plotW = W - padL - padR;
+    const plotH = H - padT - padB;
+    const maxG = Math.max(1, ...played.flatMap(m => [Number(m.goalsFor || 0), Number(m.goalsAgainst || 0)]));
+    const step = plotW / played.length;
+    const barW = Math.max(6, Math.min(22, step * 0.36));
+
+    goalsSvg.innerHTML = `
+      <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="#284260" stroke-width="1" />
+      ${played.map((m, i) => {
+        const gf = Number(m.goalsFor || 0);
+        const ga = Number(m.goalsAgainst || 0);
+        const hGf = (gf / maxG) * plotH;
+        const hGa = (ga / maxG) * plotH;
+        const x0 = padL + i * step + (step - barW * 2 - 4) / 2;
+        return `
+          <rect x="${x0.toFixed(1)}" y="${(padT + plotH - hGf).toFixed(1)}" width="${barW.toFixed(1)}" height="${hGf.toFixed(1)}" rx="2" fill="#24c878" />
+          <rect x="${(x0 + barW + 4).toFixed(1)}" y="${(padT + plotH - hGa).toFixed(1)}" width="${barW.toFixed(1)}" height="${hGa.toFixed(1)}" rx="2" fill="#e5484d" />
+        `;
+      }).join('')}
+    `;
+  }
+}
+}
+</script>
+<script>
+(function(){
+  if (window.__mos3rLogosReady) return;
+  window.__mos3rLogosReady = true;
+  const SHEET = './Gemini_Generated_Image.jpeg';
+  const MAP = {
+    'MOS3R': [0,0], 'REVENTIN': [0,1], 'SEYSSUEL': [0,2], 'SAINT MAURICE': [0,3], 'ST MAURICE': [0,3],
+    'CHEYSSIEU': [1,0], 'ARTAS': [1,1], 'VAREZE': [1,2], 'BEAUVOIR': [1,3],
+    'ESTRABLIN': [2,0], 'EYZIN': [2,1], 'AGNIN': [2,2], 'AGNIGN': [2,2]
+  };
+  function paint() {
+    document.querySelectorAll('#standingsTbody tr').forEach(tr => {
+      const txt = (tr.dataset.team || tr.innerText || '').toUpperCase();
+      const key = Object.keys(MAP).find(k => txt.includes(k));
+      const badge = tr.querySelector('.club-badge');
+      if (!key || !badge || badge.dataset.done) return;
+      const [r,c] = MAP[key];
+      badge.dataset.done = '1';
+      badge.innerHTML = '';
+      badge.style.padding = '0';
+      badge.style.background = `url("${SHEET}") ${(c/3)*100}% ${(r/2)*100}% / 400% 300% no-repeat`;
+    });
+  }
+  paint();
+  const tb = document.getElementById('standingsTbody');
+  if (tb) new MutationObserver(paint).observe(tb, { childList: true });
+})();
+</script>
+</body>
+</html>
