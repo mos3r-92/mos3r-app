@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MOS3R FC 5 — Tableau de Bord Coach &amp; Suivi Dynamique</title>
+<title>JMI — Tableau de Bord Coach &amp; Suivi Dynamique</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -311,8 +311,6 @@ tr.zone-bottom3 td:first-child{border-left:3.5px solid #e5484d;color:#ff9ea1;fon
   overflow:hidden;
 }
 .club-badge svg{width:100%;height:100%;display:block}
-.club-badge.lg{width:46px;height:46px;padding:3px}
-.club-badge.xl{width:64px;height:64px;padding:4px}
 .prog-up{color:#24c878;font-weight:800;font-size:12px}
 .prog-down{color:#e5484d;font-weight:800;font-size:12px}
 .form-dots{display:inline-flex;align-items:center;gap:5px}
@@ -363,7 +361,6 @@ input:focus,select:focus,textarea:focus{outline:2px solid #59a8ff;border-color:#
 
 .sheet-table input[type="number"]{width:58px;padding:5px 6px;text-align:center}
 .sheet-table select{padding:5px 7px;font-size:12px}
-.sheet-table input[type="checkbox"]{width:17px;height:17px;accent-color:#2188ff;cursor:pointer}
 
 /* Fiche individuelle joueur */
 .player-detail{
@@ -442,7 +439,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid #59a8ff;border-color:#
 }
 .compo-row:last-child{border-bottom:0}
 
-/* Message toast */
+/* Toast */
 .toast{
   position:fixed;
   bottom:18px;
@@ -510,7 +507,7 @@ body.readonly-mode .readonly-banner{display:flex}
 .cmp-win{color:#7ff2b5;font-weight:800}
 @media(max-width:640px){.cmp-grid{grid-template-columns:1fr}}
 
-/* Gestion Multi-Saisons & Modale */
+/* Gestion Multi-Saisons & Modales */
 .season-control{
   display:inline-flex;
   align-items:center;
@@ -561,6 +558,7 @@ body.readonly-mode .readonly-banner{display:flex}
   box-shadow:0 24px 60px rgba(0,0,0,.7);
   overflow:hidden;
 }
+.modal-card.sm{max-width:520px}
 .modal-head{
   display:flex;
   justify-content:space-between;
@@ -578,7 +576,8 @@ body.readonly-mode .readonly-banner{display:flex}
 }
 .modal-foot{
   display:flex;
-  justify-content:flex-end;
+  justify-content:space-between;
+  align-items:center;
   gap:10px;
   padding:14px 20px;
   border-top:1px solid #243e5c;
@@ -623,8 +622,8 @@ body.readonly-mode #openNewSeasonBtn{display:none !important}
 <main>
   <header class="topbar">
     <div class="title-group">
-      <h1>MOS3R FC 5 <span style="color:#67b4ff">·</span> SUIVI COACH &amp; STATS</h1>
-      <p id="divisionSubtitle">Senior D5 · Poule G · Progression collective, titularisations, buts, passes D, passes clés, cartons &amp; notes</p>
+      <h1>JMI <span style="color:#67b4ff">·</span> SUIVI COACH &amp; STATS</h1>
+      <p id="divisionSubtitle">Prototype JMI · Progression collective, titularisations, buts, passes D, passes clés, cartons &amp; notes</p>
     </div>
     <div class="top-actions">
       <div class="season-control">
@@ -638,7 +637,7 @@ body.readonly-mode #openNewSeasonBtn{display:none !important}
       <button class="btn" id="importJsonBtn" title="Importer une sauvegarde JSON">Import JSON</button>
       <input type="file" id="importJsonInput" accept=".json,application/json" style="display:none">
       <button class="btn" id="toggleReadonlyBtn" title="Activer/désactiver le mode lecture seule pour le partage">Mode Lecture</button>
-      <button class="btn" id="resetDemoBtn" title="Recharger les données officielles">Réinitialiser</button>
+      <button class="btn" id="resetDemoBtn" title="Réinitialiser le prototype JMI">Réinitialiser</button>
     </div>
   </header>
 
@@ -658,14 +657,14 @@ body.readonly-mode #openNewSeasonBtn{display:none !important}
       <button class="btn sm period-btn" data-period="avant">Avant trêve (Phase Aller)</button>
       <button class="btn sm period-btn" data-period="apres">Après trêve (Phase Retour)</button>
     </div>
-    <small style="color:var(--muted);font-size:12px">Dernier match avant trêve : <strong style="color:#fff">J11 vs Reventin US 2 (13/12/2026)</strong></small>
+    <small style="color:var(--muted);font-size:12px">Prototype JMI · <strong style="color:#fff">Données à importer ou saisir</strong></small>
   </div>
 
   <!-- Navigation par onglets -->
   <nav class="nav-tabs" role="tablist">
     <button class="nav-tab" role="tab" aria-selected="true" data-view="overview">Vue d'ensemble &amp; Progression</button>
     <button class="nav-tab" role="tab" aria-selected="false" data-view="treve">Comparatif Avant / Après Trêve</button>
-    <button class="nav-tab" role="tab" aria-selected="false" data-view="standings">Classement Poule G</button>
+    <button class="nav-tab" role="tab" aria-selected="false" data-view="standings">Classement JMI</button>
     <button class="nav-tab" role="tab" aria-selected="false" data-view="players">Effectif &amp; Stats Joueurs</button>
     <button class="nav-tab" role="tab" aria-selected="false" data-view="compo">Compo &amp; Tactique</button>
     <button class="nav-tab" role="tab" aria-selected="false" data-view="matches">Matchs &amp; Résultats</button>
@@ -678,7 +677,7 @@ body.readonly-mode #openNewSeasonBtn{display:none !important}
       <div class="panel">
         <div class="panel-head">
           <h2>Courbe de progression (Points cumulés &amp; Note moyenne)</h2>
-          <small>Évolution match après match</small>
+          <small>Évolution match après match (tri chronologique)</small>
         </div>
         <div class="chart-box">
           <svg class="chart-svg" id="teamProgressChart" viewBox="0 0 600 190" preserveAspectRatio="none"></svg>
@@ -687,7 +686,7 @@ body.readonly-mode #openNewSeasonBtn{display:none !important}
       <div class="panel">
         <div class="panel-head">
           <h2>Buts marqués vs Buts encaissés</h2>
-          <small>Bleu : MOS3R FC 5 · Rouge : Adversaire</small>
+          <small>Bleu : JMI · Rouge : Adversaire</small>
         </div>
         <div class="chart-box">
           <svg class="chart-svg" id="goalsChart" viewBox="0 0 600 190" preserveAspectRatio="none"></svg>
@@ -700,7 +699,7 @@ body.readonly-mode #openNewSeasonBtn{display:none !important}
     <div class="panel" style="margin-bottom:16px">
       <div class="panel-head">
         <h2>Bilan Domicile vs Extérieur</h2>
-        <small>Complexe de l'Amballon vs Déplacements</small>
+        <small>Réception vs Déplacements</small>
       </div>
       <div class="treve-grid" id="homeAwayGrid"></div>
     </div>
@@ -709,7 +708,7 @@ body.readonly-mode #openNewSeasonBtn{display:none !important}
       <div class="panel-head">
         <div>
           <h2>Bilan Comparatif : Avant la Trêve vs Après la Trêve</h2>
-          <small>Mesure automatiquement l'évolution entre la phase aller (J1–J11) et la reprise</small>
+          <small>Mesure automatiquement l'évolution entre la phase aller et la reprise</small>
         </div>
       </div>
       <div id="treveCompareContentOverview"></div>
@@ -722,20 +721,20 @@ body.readonly-mode #openNewSeasonBtn{display:none !important}
       <div class="panel-head">
         <div>
           <h2>Comparatif Avant / Après Trêve</h2>
-          <small>Phase aller (J1–J11) vs Phase retour (reprise J12 le 24/01/2027)</small>
+          <small>Phase aller vs Phase retour</small>
         </div>
       </div>
       <div id="treveCompareContent"></div>
     </div>
   </section>
 
-  <!-- VUE 3 : CLASSEMENT POULE G -->
+  <!-- VUE 3 : CLASSEMENT -->
   <section class="view" id="view-standings">
     <div class="panel">
       <div class="panel-head">
         <div>
-          <h2>Classement Senior D5 · Poule G</h2>
-          <small>Officiel au 18/12/2026 (après J11) · Cliquez sur un adversaire pour modifier ses points/buts</small>
+          <h2>Classement JMI</h2>
+          <small>Cliquez sur une équipe pour modifier ses points/buts ou la retirer</small>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <button class="btn sm" id="quickPasteMyFFFBtn">Importer texte myFFF</button>
@@ -745,17 +744,15 @@ body.readonly-mode #openNewSeasonBtn{display:none !important}
 
       <div id="myfffImportBox" style="display:none;background:#0a1829;border:1px solid #355880;border-radius:12px;padding:12px;margin-bottom:14px">
         <label style="display:block;font-size:12px;font-weight:700;color:#9fc7f3;margin-bottom:6px">Collez ici le texte copié depuis votre écran myFFF :</label>
-        <textarea id="myfffRawText" rows="2" style="width:100%;margin-bottom:8px" placeholder="Ex: MOS3R FC 5  3 - 1  REVENTIN US 2"></textarea>
+        <textarea id="myfffRawText" rows="2" style="width:100%;margin-bottom:8px" placeholder="Ex: JMI  3 - 1  ADVERSAIRE"></textarea>
         <div style="display:flex;gap:8px">
           <button class="btn primary sm" id="parseMyFFFBtn">Analyser &amp; Appliquer</button>
           <button class="btn sm" id="closeMyFFFBtn">Fermer</button>
         </div>
       </div>
 
-      <!-- Podiums Top 3 Attaque & Défense + positionnement MOS3R FC 5 -->
       <div class="grid-2" id="standingsTop3Grid" style="margin-bottom:14px"></div>
 
-      <!-- Filtres de tri du classement -->
       <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px">
         <span style="font-size:12px;font-weight:800;color:#9fc7f3;text-transform:uppercase;letter-spacing:.05em">Trier par :</span>
         <button class="btn sm primary standings-sort-btn" data-mode="points">Général (Points)</button>
@@ -792,8 +789,8 @@ body.readonly-mode #openNewSeasonBtn{display:none !important}
     <div class="panel">
       <div class="panel-head">
         <div>
-          <h2>Statistiques cumulées de l'effectif (32 joueurs)</h2>
-          <small>20 joueurs Groupe 5 · 12 Hors Groupe 5 · Cliquez sur un joueur pour voir son historique</small>
+          <h2>Statistiques cumulées de l'effectif JMI</h2>
+          <small>Cliquez sur un joueur pour voir son historique</small>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
           <select id="statsScopeSelect" title="Choisir le périmètre des statistiques">
@@ -857,7 +854,7 @@ body.readonly-mode #openNewSeasonBtn{display:none !important}
       <div class="panel-head">
         <div>
           <h2>Préparateur de Compo &amp; Animation Tactique</h2>
-          <small>Pas de gardien fixe : sélection libre parmi les 32 joueurs (Groupe 5 &amp; Hors Groupe 5)</small>
+          <small>Sélection libre parmi l'effectif JMI</small>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
           <select id="compoMatchSelect" title="Choisir le match pour lequel préparer la compo"></select>
@@ -905,8 +902,8 @@ body.readonly-mode #openNewSeasonBtn{display:none !important}
     <div class="panel">
       <div class="panel-head">
         <div>
-          <h2>Matchs &amp; Résultats (Phase Aller &amp; Phase Retour)</h2>
-          <small>Historique complet et prochains rendez-vous de janvier à mai 2027</small>
+          <h2>Matchs &amp; Résultats (JMI)</h2>
+          <small>Historique et prochains rendez-vous</small>
         </div>
         <button class="btn primary sm edit-only-btn" id="newMatchFromListBtn">+ Nouveau match</button>
       </div>
@@ -920,10 +917,11 @@ body.readonly-mode #openNewSeasonBtn{display:none !important}
       <div class="panel-head">
         <div>
           <h2>Saisir / Modifier un match</h2>
-          <small>Sélectionnez un match existant (ex. J12 vs Vareze) pour rentrer le score et les notes</small>
+          <small>Sélectionnez un match existant ou créez-en un nouveau</small>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
           <select id="editorMatchSelect"></select>
+          <button class="btn danger sm" id="deleteMatchBtn" style="display:none">Supprimer</button>
           <button class="btn success sm" id="saveMatchBtn">Enregistrer le match</button>
         </div>
       </div>
@@ -935,7 +933,7 @@ body.readonly-mode #openNewSeasonBtn{display:none !important}
         <div class="field"><label>Lieu</label><select id="edVenue"><option value="Domicile">Domicile</option><option value="Extérieur">Extérieur</option></select></div>
         <div class="field"><label>Période</label><select id="edPeriod"><option value="avant">Avant trêve (Aller)</option><option value="apres">Après trêve (Retour)</option></select></div>
         <div class="field"><label>Statut</label><select id="edStatus"><option value="played">Joué</option><option value="upcoming">À venir</option></select></div>
-        <div class="field"><label>Buts MOS3R FC 5</label><input type="number" id="edGoalsFor" min="0" value="0"></div>
+        <div class="field"><label>Buts JMI</label><input type="number" id="edGoalsFor" min="0" value="0"></div>
         <div class="field"><label>Buts Adversaire</label><input type="number" id="edGoalsAgainst" min="0" value="0"></div>
       </div>
 
@@ -967,6 +965,40 @@ body.readonly-mode #openNewSeasonBtn{display:none !important}
 
 <div class="toast" id="toast"></div>
 
+<!-- Modale Édition d'équipe du classement -->
+<div class="modal-backdrop" id="editTeamModal" role="dialog" aria-modal="true" aria-labelledby="editTeamModalTitle">
+  <div class="modal-card sm">
+    <div class="modal-head">
+      <h2 id="editTeamModalTitle">Modifier l'équipe</h2>
+      <button class="btn sm" type="button" id="closeEditTeamBtn">Fermer</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid" style="grid-template-columns:1fr 1fr;margin-bottom:0">
+        <div class="field" style="grid-column:1/-1"><label for="etName">Nom</label><input type="text" id="etName"></div>
+        <div class="field"><label for="etG">Gagnés (G)</label><input type="number" id="etG" min="0"></div>
+        <div class="field"><label for="etN">Nuls (N)</label><input type="number" id="etN" min="0"></div>
+        <div class="field"><label for="etP">Perdus (P)</label><input type="number" id="etP" min="0"></div>
+        <div class="field"><label for="etPen">Pénalité pts</label><input type="number" id="etPen" value="0"></div>
+        <div class="field"><label for="etBp">Buts pour (BP)</label><input type="number" id="etBp" min="0"></div>
+        <div class="field"><label for="etBc">Buts contre (BC)</label><input type="number" id="etBc" min="0"></div>
+        <div class="field"><label for="etProg">Progression (+/-)</label><input type="number" id="etProg" value="0"></div>
+        <div class="field" style="justify-content:flex-end">
+          <label style="display:flex;align-items:center;gap:8px;cursor:pointer">
+            <input type="checkbox" id="etIsUs"> Équipe JMI
+          </label>
+        </div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn danger sm" type="button" id="deleteTeamBtn">Supprimer</button>
+      <div style="display:flex;gap:8px">
+        <button class="btn sm" type="button" id="cancelEditTeamBtn">Annuler</button>
+        <button class="btn success sm" type="button" id="saveTeamBtn">Enregistrer</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- Modale Création de Nouvelle Saison -->
 <div class="modal-backdrop" id="newSeasonModal" role="dialog" aria-modal="true" aria-labelledby="newSeasonModalTitle">
   <div class="modal-card">
@@ -982,7 +1014,7 @@ body.readonly-mode #openNewSeasonBtn{display:none !important}
         </div>
         <div class="field">
           <label for="nsDivision">Division / Poule</label>
-          <input type="text" id="nsDivision" placeholder="Ex: Senior D5 · Poule G">
+          <input type="text" id="nsDivision" placeholder="Ex: Prototype JMI">
         </div>
       </div>
 
@@ -996,7 +1028,7 @@ body.readonly-mode #openNewSeasonBtn{display:none !important}
         </div>
         <div class="check-grid" id="nsClubsList"></div>
         <div class="inline-add">
-          <input type="text" id="nsNewClubName" placeholder="Nom du nouveau club (ex: FC VIENNE 2)">
+          <input type="text" id="nsNewClubName" placeholder="Nom du nouveau club">
           <button class="btn sm primary" type="button" id="nsAddClubBtn">+ Ajouter ce club</button>
         </div>
       </div>
@@ -1022,19 +1054,64 @@ body.readonly-mode #openNewSeasonBtn{display:none !important}
       </div>
     </div>
     <div class="modal-foot">
-      <button class="btn" type="button" id="cancelNewSeasonBtn">Annuler</button>
-      <button class="btn success" type="button" id="confirmNewSeasonBtn">Créer &amp; Archiver la saison actuelle</button>
+      <div></div>
+      <div style="display:flex;gap:10px">
+        <button class="btn" type="button" id="cancelNewSeasonBtn">Annuler</button>
+        <button class="btn success" type="button" id="confirmNewSeasonBtn">Créer &amp; Archiver la saison actuelle</button>
+      </div>
     </div>
   </div>
 </div>
 
 <script>
-const STORAGE_KEY = 'mos3r_fc5_coach_tracker_v9_multiseason';
-const LEGACY_KEY = 'mos3r_fc5_coach_tracker_v8';
+const STORAGE_KEY = 'jmi_coach_tracker_v1_multiseason';
+const LEGACY_KEY = 'jmi_coach_tracker_v0';
+const SORT_STORAGE_KEY = 'jmi_players_sort_v1';
+const CLUB_SHORT_NAME = 'JMI';
+const DEFAULT_SEASON_ID = '2026-2027';
+const DEFAULT_DIVISION = 'Prototype JMI';
+
+const PERIOD_LABELS = {
+  all: 'Saison',
+  avant: 'Avant trêve',
+  apres: 'Après trêve'
+};
+
 let currentPeriod = 'all';
 let statsScope = 'season';
 let standingsSortMode = 'points';
-const SORT_STORAGE_KEY = 'mos3r_fc5_players_sort_v1';
+
+function escapeHtml(val) {
+  return String(val ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function csvCell(val) {
+  let s = String(val ?? '');
+  if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+  if (/[;"\n\r]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+  return s;
+}
+
+function isUsClubName(name) {
+  const clean = String(name || '').toUpperCase().trim();
+  if (!clean) return false;
+  return clean === CLUB_SHORT_NAME || /(?:^|[\s\-/])JMI(?:$|[\s\-/])/.test(clean);
+}
+
+function parseMatchDateTs(dateStr) {
+  const s = String(dateStr || '').trim();
+  const fr = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(s);
+  if (fr) return new Date(Number(fr[3]), Number(fr[2]) - 1, Number(fr[1])).getTime();
+  const iso = /^(\d{4})-(\d{2})-(\d{2})/.exec(s);
+  if (iso) return new Date(Number(iso[1]), Number(iso[2]) - 1, Number(iso[3])).getTime();
+  return 0;
+}
+
 function loadSortState() {
   try {
     const raw = localStorage.getItem(SORT_STORAGE_KEY);
@@ -1053,223 +1130,19 @@ function saveSortState() {
   } catch (e) {}
 }
 let sortState = loadSortState();
-let selectedPlayerId = 'marvyn';
-let editingMatchId = 'm_j11';
+let selectedPlayerId = '';
+let editingMatchId = '';
+let editingTeamName = '';
 let currentCompoPhase = 'neutral';
-let selectedCompoMatchId = 'm_j12';
+let selectedCompoMatchId = '';
+let toastTimer = null;
 
-// Effectif complet 32 joueurs avec colonnes Groupe, Poste principal, Poste secondaire, N°, Disponibilité et Observations
-const DEFAULT_PLAYERS = [
-  { id:'noe',      name:'Noe B.',                 groupe:'Hors Groupe 5', poste1:'AD',  poste2:'BU',      num:'',   dispo:'Disponible',    obs:'' },
-  { id:'johanny',  name:'Johanny R. (Richard)',   groupe:'Hors Groupe 5', poste1:'DG',  poste2:'DC',      num:'',   dispo:'Disponible',    obs:'' },
-  { id:'jerome',   name:'Jerome S.',              groupe:'Hors Groupe 5', poste1:'MC',  poste2:'',        num:'',   dispo:'Disponible',    obs:'' },
-  { id:'rayan',    name:'Rayan A.',               groupe:'Groupe 5',      poste1:'MOC', poste2:'MC',      num:'10', dispo:'Disponible',    obs:'' },
-  { id:'enzo_s',   name:'Enzo S.',                groupe:'Groupe 5',      poste1:'AG',  poste2:'DG',      num:'11', dispo:'Disponible',    obs:'' },
-  { id:'kenzo',    name:'Kenzo V.',               groupe:'Hors Groupe 5', poste1:'MOC', poste2:'MC',      num:'10', dispo:'Disponible',    obs:'' },
-  { id:'marvyn',   name:'Marvyn L. (C)',          groupe:'Groupe 5',      poste1:'MDC', poste2:'MC',      num:'6',  dispo:'Disponible',    obs:'Capitaine' },
-  { id:'valentin', name:'Valentin B. (Bline)',    groupe:'Groupe 5',      poste1:'BU',  poste2:'MOC',     num:'9',  dispo:'Disponible',    obs:'Poste à corriger' },
-  { id:'davy',     name:'Davy T.',                groupe:'Groupe 5',      poste1:'DG',  poste2:'MG',      num:'2',  dispo:'Disponible',    obs:'' },
-  { id:'mathieu',  name:'Mathieu F. (Mat)',       groupe:'Hors Groupe 5', poste1:'MC',  poste2:'',        num:'',   dispo:'Disponible',    obs:'' },
-  { id:'mbaye',    name:'Mbaye F. (Fall)',        groupe:'Groupe 5',      poste1:'DD',  poste2:'',        num:'5',  dispo:'Disponible',    obs:'' },
-  { id:'djani',    name:'Djany D. (Gianni)',      groupe:'Groupe 5',      poste1:'MC',  poste2:'MDC',     num:'8',  dispo:'Disponible',    obs:'' },
-  { id:'romain',   name:'Romain D.',              groupe:'Groupe 5',      poste1:'MG',  poste2:'AG',      num:'11', dispo:'Disponible',    obs:'A dépanné en GB (poste à corriger)' },
-  { id:'yasin',    name:'Yasin O. (Yass)',        groupe:'Groupe 5',      poste1:'MDC', poste2:'MC',      num:'8',  dispo:'Disponible',    obs:'A dépanné en GB (poste à corriger)' },
-  { id:'jd',       name:'Jean Daniel C. (JD)',    groupe:'Groupe 5',      poste1:'DC',  poste2:'DD',      num:'4',  dispo:'Disponible',    obs:'' },
-  { id:'johan',    name:'Johan V.',               groupe:'Groupe 5',      poste1:'MDC', poste2:'MC / DC', num:'8',  dispo:'Disponible',    obs:'' },
-  { id:'maxime',   name:'Maxime O.',              groupe:'Groupe 5',      poste1:'DG',  poste2:'DC',      num:'2',  dispo:'Disponible',    obs:'' },
-  { id:'enzo',     name:'Enzo C.',                groupe:'Hors Groupe 5', poste1:'DC',  poste2:'',        num:'',   dispo:'Disponible',    obs:'' },
-  { id:'lucas',    name:'Lucas V.',               groupe:'Groupe 5',      poste1:'AG',  poste2:'',        num:'11', dispo:'Suspendu J12',  obs:'Retour J13 (31/01/2027)' },
-  { id:'lenaic',   name:'Lenaic M.',              groupe:'Hors Groupe 5', poste1:'G',   poste2:'',        num:'',   dispo:'Disponible',    obs:'A dépanné en GB (poste à préciser)' },
-  { id:'estevan',  name:'Estevan F.',             groupe:'Hors Groupe 5', poste1:'AG',  poste2:'MG',      num:'',   dispo:'Disponible',    obs:'' },
-  { id:'sasha',    name:'Sasha R. (Ruiz)',        groupe:'Groupe 5',      poste1:'DG',  poste2:'',        num:'5',  dispo:'Disponible',    obs:'' },
-  { id:'victor',   name:'Victor B.',              groupe:'Groupe 5',      poste1:'DC',  poste2:'',        num:'3',  dispo:'Disponible',    obs:'' },
-  { id:'tino',     name:'Tino V.',                groupe:'Groupe 5',      poste1:'MOC', poste2:'MC',      num:'10', dispo:'Disponible',    obs:'' },
-  { id:'julien',   name:'Julien B.',              groupe:'Groupe 5',      poste1:'BU',  poste2:'N°10',    num:'9',  dispo:'Disponible',    obs:'' },
-  { id:'thomas',   name:'Thomas G.',              groupe:'Groupe 5',      poste1:'MD',  poste2:'DD',      num:'7',  dispo:'Disponible',    obs:'A dépanné en GB (poste à corriger)' },
-  { id:'tristan',  name:'Tristan D.',             groupe:'Hors Groupe 5', poste1:'MG',  poste2:'MD',      num:'',   dispo:'Disponible',    obs:'' },
-  { id:'kevin',    name:'Kevin A.',               groupe:'Groupe 5',      poste1:'AD',  poste2:'BU',      num:'7',  dispo:'Disponible',    obs:'' },
-  { id:'khalil',   name:'Khalil K. (Khamila)',    groupe:'Groupe 5',      poste1:'BU',  poste2:'AD',      num:'12', dispo:'Disponible',    obs:'' },
-  { id:'antho',    name:'Anthony S. (Antho)',     groupe:'Hors Groupe 5', poste1:'DD',  poste2:'',        num:'',   dispo:'Disponible',    obs:'Hors Groupe 5' },
-  { id:'alexandre',name:'Alexandre B.',           groupe:'Hors Groupe 5', poste1:'MC',  poste2:'BU',      num:'',   dispo:'Disponible',    obs:'' },
-  { id:'sylvain',  name:'Sylvain',                groupe:'Hors Groupe 5', poste1:'MDC', poste2:'',        num:'',   dispo:'Disponible',    obs:'Hors Groupe 5 (poste à confirmer)' }
-];
-
-// Données officielles issues de vos feuilles Excel / Snapchat / myFFF
-const DEFAULT_MATCHES = [
-  {
-    id:'m_j2', journey:'Journée 2 · D5 Poule G', date:'20/09/2026', opponent:'VAREZE FC 4',
-    venue:'Domicile', period:'avant', status:'played', goalsFor:3, goalsAgainst:4, system:'4-2-3-1',
-    coachNote:'Notes réelles issues de votre tableur (moyenne 4/10). Marvyn homme du match (7/10).', motm:'marvyn',
-    records:{
-      thomas:{ role:'tit', goals:0, assists:0, keyPasses:0, yellow:0, red:0, note:3 },
-      antho:{ role:'tit', goals:0, assists:0, keyPasses:0, yellow:0, red:0, note:3 },
-      sasha:{ role:'tit', goals:0, assists:0, keyPasses:0, yellow:0, red:0, note:4 },
-      enzo:{ role:'tit', goals:0, assists:0, keyPasses:0, yellow:0, red:0, note:4 },
-      victor:{ role:'tit', goals:0, assists:0, keyPasses:0, yellow:0, red:0, note:2 },
-      yasin:{ role:'tit', goals:0, assists:0, keyPasses:0, yellow:0, red:0, note:5 },
-      tino:{ role:'tit', goals:0, assists:0, keyPasses:0, yellow:0, red:0, note:3 },
-      marvyn:{ role:'tit', goals:0, assists:0, keyPasses:0, yellow:0, red:0, note:7 },
-      julien:{ role:'tit', goals:0, assists:0, keyPasses:0, yellow:0, red:0, note:4 },
-      lucas:{ role:'tit', goals:0, assists:0, keyPasses:0, yellow:0, red:0, note:6 },
-      romain:{ role:'tit', goals:0, assists:0, keyPasses:0, yellow:0, red:0, note:4 },
-      maxime:{ role:'remp', goals:0, assists:0, keyPasses:0, yellow:0, red:0, note:5 },
-      khalil:{ role:'remp', goals:0, assists:0, keyPasses:0, yellow:0, red:0, note:3 },
-      kevin:{ role:'remp', goals:0, assists:0, keyPasses:0, yellow:0, red:0, note:3 }
-    }
-  },
-  {
-    id:'m_j3', journey:'Journée 3 · D5 Poule G', date:'27/09/2026', opponent:'ARTAS CHARANTONNAY 3',
-    venue:'Extérieur', period:'avant', status:'played', goalsFor:1, goalsAgainst:6, system:'4-2-3-1',
-    coachNote:'Notes réelles issues de votre tableur (moyenne 4/10). Bline homme du match (8/10).', motm:'valentin',
-    records:{
-      thomas:{ role:'tit', goals:0, assists:0, keyPasses:0, yellow:0, red:0, note:1 },
-      jd:{ role:'tit', goals:0, assists:0, keyPasses:0, yellow:0, red:0, note:5 },
-      maxime:{ role:'tit', goals:0, assists:0, keyPasses:0, yellow:0, red:0, note:2 },
-      johan:{ role:'tit', goals:0, assists:0, keyPasses:0, yellow:0, red:0, note:4 },
-      sasha:{ role:'tit', goals:0, assists:0, keyPasses:0, yellow:0, red:0, note:4 },
-      marvyn:{ role:'tit', goals:0, assists:0, keyPasses:0, yellow:0, red:0, note:6 },
-      yasin:{ role:'tit', goals:0, assists:0, keyPasses:0, yellow:0, red:0, note:3 },
-      valentin:{ role:'tit', goals:0, assists:0, keyPasses:0, yellow:0, red:0, note:8 },
-      julien:{ role:'tit', goals:0, assists:0, keyPasses:0, yellow:0, red:0, note:3 },
-      romain:{ role:'tit', goals:0, assists:0, keyPasses:0, yellow:0, red:0, note:3 },
-      lucas:{ role:'tit', goals:0, assists:0, keyPasses:0, yellow:0, red:0, note:4 },
-      khalil:{ role:'remp', goals:0, assists:0, keyPasses:0, yellow:0, red:0, note:3 },
-      tino:{ role:'remp', goals:0, assists:0, keyPasses:0, yellow:0, red:0, note:5 },
-      davy:{ role:'remp', goals:0, assists:0, keyPasses:0, yellow:0, red:0, note:5 }
-    }
-  },
-  {
-    id:'m_j4', journey:'Journée 4 · D5 Poule G', date:'04/10/2026', opponent:'BEAUVOIR ROYAS 2',
-    venue:'Domicile', period:'avant', status:'played', goalsFor:4, goalsAgainst:2, system:'4-2-3-1',
-    coachNote:'Victoire 4-2. Notes à compléter si vous les retrouvez.', motm:'',
-    records:{
-      thomas:{ role:'tit', goals:0, assists:0, keyPasses:0, yellow:0, red:0, note:null },
-      maxime:{ role:'tit', goals:0, assists:0, keyPasses:0, yellow:0, red:0, note:null },
-      sasha:{ role:'tit', goals:0, assists:0, keyPasses:0, yellow:0, red:0, note:null },
-      jd:{ role:'tit', goals:0, assists:0, keyPasses:0, yellow:0, red:0, note:null },
-      victor:{ role:'tit', goals:0, assists:0, keyPasses:0, yellow:0, red:0, note:null },
-      johan:{ role:'tit', goals:0, assists:0, keyPasses:0, yellow:0, red:0, note:null },
-      rayan:{ role:'tit', goals:0, assists:0, keyPasses:0, yellow:0, red:0, note:null },
-      marvyn:{ role:'tit', goals:0, assists:0, keyPasses:0, yellow:0, red:0, note:null },
-      kevin:{ role:'tit', goals:0, assists:0, keyPasses:0, yellow:0, red:0, note:null },
-      lucas:{ role:'tit', goals:0, assists:0, keyPasses:0, yellow:0, red:0, note:null },
-      romain:{ role:'tit', goals:0, assists:0, keyPasses:0, yellow:0, red:0, note:null },
-      khalil:{ role:'remp', goals:0, assists:0, keyPasses:0, yellow:0, red:0, note:null },
-      valentin:{ role:'remp', goals:0, assists:0, keyPasses:0, yellow:0, red:0, note:null },
-      davy:{ role:'remp', goals:0, assists:0, keyPasses:0, yellow:0, red:0, note:null }
-    }
-  },
-  {
-    id:'m_j5', journey:'Journée 5 · D5 Poule G', date:'18/10/2026', opponent:'CHEYSSIEU AM.S.',
-    venue:'Extérieur', period:'avant', status:'played', goalsFor:3, goalsAgainst:2, system:'4-2-3-1',
-    coachNote:'Belle victoire 2-3 à Cheyssieu (moyenne 6,33/10). Noe B. homme du match (9/10).', motm:'noe',
-    records:{
-      lenaic:{ role:'tit', goals:0, assists:0, keyPasses:0, yellow:0, red:0, note:5 },
-      maxime:{ role:'tit', goals:0, assists:0, keyPasses:0, yellow:0, red:0, note:7 },
-      johanny:{ role:'tit', goals:0, assists:0, keyPasses:0, yellow:0, red:0, note:8 },
-      enzo:{ role:'tit', goals:0, assists:0, keyPasses:0, yellow:0, red:0, note:6 },
-      jd:{ role:'tit', goals:0, assists:0, keyPasses:0, yellow:0, red:0, note:4 },
-      marvyn:{ role:'tit', goals:0, assists:0, keyPasses:0, yellow:0, red:0, note:7 },
-      tino:{ role:'tit', goals:0, assists:0, keyPasses:0, yellow:0, red:0, note:3 },
-      mathieu:{ role:'tit', goals:0, assists:0, keyPasses:0, yellow:0, red:0, note:6 },
-      julien:{ role:'tit', goals:0, assists:0, keyPasses:0, yellow:0, red:0, note:5 },
-      jerome:{ role:'tit', goals:0, assists:0, keyPasses:0, yellow:0, red:0, note:8 },
-      noe:{ role:'tit', goals:0, assists:0, keyPasses:0, yellow:0, red:0, note:9 },
-      kevin:{ role:'remp', goals:0, assists:0, keyPasses:0, yellow:0, red:0, note:4 },
-      romain:{ role:'remp', goals:0, assists:0, keyPasses:0, yellow:0, red:0, note:4 },
-      alexandre:{ role:'remp', goals:0, assists:0, keyPasses:0, yellow:0, red:0, note:null }
-    }
-  },
-  {
-    id:'m_j6', journey:'Journée 6 · D5 Poule G', date:'25/10/2026', opponent:'SEYSSUELLOIS FO',
-    venue:'Extérieur', period:'avant', status:'played', goalsFor:1, goalsAgainst:1, system:'4-2-3-1',
-    coachNote:'Bon nul 1-1 à Seyssuel. Johanny R. homme du match (9/10).', motm:'johanny',
-    records:{
-      romain:{ role:'tit', goals:0, assists:0, keyPasses:0, yellow:0, red:0, note:8 },
-      jd:{ role:'tit', goals:0, assists:0, keyPasses:0, yellow:0, red:0, note:8 },
-      davy:{ role:'tit', goals:0, assists:0, keyPasses:0, yellow:0, red:0, note:8 },
-      johanny:{ role:'tit', goals:0, assists:0, keyPasses:0, yellow:0, red:0, note:9 },
-      victor:{ role:'tit', goals:0, assists:0, keyPasses:0, yellow:0, red:0, note:7 },
-      marvyn:{ role:'tit', goals:0, assists:0, keyPasses:0, yellow:0, red:0, note:7 },
-      yasin:{ role:'tit', goals:0, assists:0, keyPasses:0, yellow:0, red:0, note:5 },
-      johan:{ role:'tit', goals:0, assists:0, keyPasses:0, yellow:0, red:0, note:6 },
-      julien:{ role:'tit', goals:0, assists:0, keyPasses:0, yellow:0, red:0, note:4 },
-      kevin:{ role:'tit', goals:0, assists:0, keyPasses:0, yellow:0, red:0, note:5 },
-      enzo_s:{ role:'tit', goals:0, assists:0, keyPasses:0, yellow:0, red:0, note:7 },
-      valentin:{ role:'remp', goals:0, assists:0, keyPasses:0, yellow:0, red:0, note:5 },
-      tristan:{ role:'remp', goals:0, assists:0, keyPasses:0, yellow:0, red:0, note:4 },
-      thomas:{ role:'remp', goals:0, assists:0, keyPasses:0, yellow:0, red:0, note:6 }
-    }
-  },
-  {
-    id:'m_j10', journey:'Journée 10 · D5 Poule G', date:'06/12/2026', opponent:'ST MAURICE EXIL AM.L 3',
-    venue:'Extérieur', period:'avant', status:'played', goalsFor:4, goalsAgainst:3, system:'4-4-2-diamond',
-    coachNote:'Belle victoire 3-4 à l’extérieur ! Valentin B. élu homme du match (8/10).', motm:'valentin',
-    records:{
-      yasin:{ role:'tit', goals:0, assists:0, keyPasses:0, yellow:0, red:0, note:7 },
-      sasha:{ role:'tit', goals:0, assists:0, keyPasses:0, yellow:0, red:0, note:4 },
-      mbaye:{ role:'tit', goals:0, assists:0, keyPasses:0, yellow:0, red:0, note:6 },
-      jd:{ role:'tit', goals:0, assists:0, keyPasses:0, yellow:0, red:0, note:4 },
-      johan:{ role:'tit', goals:0, assists:0, keyPasses:0, yellow:0, red:0, note:5 },
-      marvyn:{ role:'tit', goals:0, assists:0, keyPasses:0, yellow:0, red:0, note:7 },
-      tino:{ role:'tit', goals:0, assists:0, keyPasses:0, yellow:0, red:0, note:6 },
-      djani:{ role:'tit', goals:0, assists:0, keyPasses:0, yellow:0, red:0, note:6 },
-      valentin:{ role:'tit', goals:0, assists:0, keyPasses:0, yellow:0, red:0, note:8 },
-      rayan:{ role:'tit', goals:0, assists:0, keyPasses:0, yellow:0, red:0, note:7 },
-      thomas:{ role:'tit', goals:0, assists:0, keyPasses:0, yellow:0, red:0, note:5 },
-      khalil:{ role:'remp', goals:0, assists:0, keyPasses:0, yellow:0, red:0, note:4 },
-      romain:{ role:'remp', goals:0, assists:0, keyPasses:0, yellow:0, red:0, note:7 }
-    }
-  },
-  {
-    id:'m_j11', journey:'Journée 11 · D5 Poule G', date:'13/12/2026', opponent:'REVENTIN US 2',
-    venue:'Domicile', period:'avant', status:'played', goalsFor:2, goalsAgainst:2, system:'4-2-3-1',
-    coachNote:'Gros match nul 2-2 contre le leader invaincu avant la trêve hivernale ! Marvyn L. et Kenzo V. en tête (7/10). Buteurs et passeurs à compléter.', motm:'marvyn',
-    records:{
-      sasha:{ role:'tit', goals:0, assists:0, keyPasses:0, yellow:0, red:0, note:6 },
-      maxime:{ role:'tit', goals:0, assists:0, keyPasses:0, yellow:0, red:0, note:6 },
-      mbaye:{ role:'tit', goals:0, assists:0, keyPasses:0, yellow:0, red:0, note:5 },
-      marvyn:{ role:'tit', goals:0, assists:0, keyPasses:0, yellow:0, red:0, note:7 },
-      jd:{ role:'tit', goals:0, assists:0, keyPasses:0, yellow:0, red:0, note:4 },
-      thomas:{ role:'tit', goals:0, assists:0, keyPasses:0, yellow:0, red:0, note:5 },
-      valentin:{ role:'tit', goals:0, assists:0, keyPasses:0, yellow:0, red:0, note:5 },
-      djani:{ role:'tit', goals:0, assists:0, keyPasses:0, yellow:0, red:0, note:5 },
-      julien:{ role:'tit', goals:0, assists:0, keyPasses:0, yellow:0, red:0, note:5 },
-      kenzo:{ role:'tit', goals:0, assists:0, keyPasses:0, yellow:0, red:0, note:7 },
-      estevan:{ role:'tit', goals:0, assists:0, keyPasses:0, yellow:0, red:0, note:5 },
-      kevin:{ role:'remp', goals:0, assists:0, keyPasses:0, yellow:0, red:0, note:2 },
-      tino:{ role:'remp', goals:0, assists:0, keyPasses:0, yellow:0, red:0, note:5 },
-      khalil:{ role:'remp', goals:0, assists:0, keyPasses:0, yellow:0, red:0, note:2 }
-    }
-  },
-  // Calendrier officiel Phase Retour (Janvier -> Mai 2027)
-  { id:'m_j12', journey:'Journée 12 · D5 Poule G', date:'24/01/2027 14h30', opponent:'VAREZE FC 4',           venue:'Extérieur', period:'apres', status:'upcoming', goalsFor:0, goalsAgainst:0, system:'4-2-3-1', coachNote:'Reprise après la trêve hivernale. Lucas V. suspendu.', motm:'', records:{} },
-  { id:'m_j13', journey:'Journée 13 · D5 Poule G', date:'31/01/2027 14h30', opponent:'ARTAS CHARANTONNAY 3',  venue:'Domicile',  period:'apres', status:'upcoming', goalsFor:0, goalsAgainst:0, system:'4-2-3-1', coachNote:'Retour de Lucas V.', motm:'', records:{} },
-  { id:'m_j14', journey:'Journée 14 · D5 Poule G', date:'07/02/2027 12h30', opponent:'BEAUVOIR ROYAS 2',      venue:'Extérieur', period:'apres', status:'upcoming', goalsFor:0, goalsAgainst:0, system:'4-2-3-1', coachNote:'', motm:'', records:{} },
-  { id:'m_j15', journey:'Journée 15 · D5 Poule G', date:'28/02/2027 13h00', opponent:'CHEYSSIEU AM.S.',       venue:'Domicile',  period:'apres', status:'upcoming', goalsFor:0, goalsAgainst:0, system:'4-2-3-1', coachNote:'', motm:'', records:{} },
-  { id:'m_j16', journey:'Journée 16 · D5 Poule G', date:'07/03/2027 13h00', opponent:'SEYSSUELLOIS FO',       venue:'Domicile',  period:'apres', status:'upcoming', goalsFor:0, goalsAgainst:0, system:'4-2-3-1', coachNote:'', motm:'', records:{} },
-  { id:'m_j17', journey:'Journée 17 · D5 Poule G', date:'21/03/2027 15h00', opponent:'EYZIN ST SORLIN FC 2',  venue:'Extérieur', period:'apres', status:'upcoming', goalsFor:0, goalsAgainst:0, system:'4-2-3-1', coachNote:'', motm:'', records:{} },
-  { id:'m_j19', journey:'Journée 19 · D5 Poule G', date:'11/04/2027 15h00', opponent:"ASC - INTER D'AGNIN",   venue:'Extérieur', period:'apres', status:'upcoming', goalsFor:0, goalsAgainst:0, system:'4-2-3-1', coachNote:'', motm:'', records:{} },
-  { id:'m_j20', journey:'Journée 20 · D5 Poule G', date:'25/04/2027 13h00', opponent:'ST MAURICE EXIL AM.L 3',venue:'Domicile',  period:'apres', status:'upcoming', goalsFor:0, goalsAgainst:0, system:'4-2-3-1', coachNote:'', motm:'', records:{} },
-  { id:'m_j21', journey:'Journée 21 · D5 Poule G', date:'02/05/2027 15h00', opponent:'REVENTIN US 2',         venue:'Extérieur', period:'apres', status:'upcoming', goalsFor:0, goalsAgainst:0, system:'4-2-3-1', coachNote:'', motm:'', records:{} },
-  { id:'m_j22', journey:'Journée 22 · D5 Poule G', date:'23/05/2027 11h00', opponent:'ESTRABLIN 4',           venue:'Domicile',  period:'apres', status:'upcoming', goalsFor:0, goalsAgainst:0, system:'4-2-3-1', coachNote:'Dernier match de la saison.', motm:'', records:{} }
-];
-
+const DEFAULT_PLAYERS = [];
+const DEFAULT_MATCHES = [];
 const DEFAULT_STANDINGS = [
-  { name:'REVENTIN US 2',           g:8, n:2, p:0, bp:35, bc:12, pen:0, isUs:false, prog:0,  form:['V','V','V','V','N'], logo:['#6f2c6c','#ffffff'] },
-  { name:'SEYSSUELLOIS FO',         g:5, n:4, p:1, bp:37, bc:16, pen:0, isUs:false, prog:0,  form:['V','V','D','V','N'], logo:['#2b5d34','#e5e7eb'] },
-  { name:'ST MAURICE EXIL AM.L 3',  g:6, n:1, p:3, bp:32, bc:28, pen:0, isUs:false, prog:1,  form:['V','V','V','D','N'], logo:['#d92626','#111827'] },
-  { name:'CHEYSSIEU AM.S.',         g:6, n:0, p:4, bp:28, bc:23, pen:0, isUs:false, prog:-1, form:['V','D','D','V','V'], logo:['#0284c7','#facc15'] },
-  { name:'ARTAS CHARANTONNAY 3',    g:5, n:1, p:3, bp:26, bc:21, pen:1, isUs:false, prog:0,  form:['V','D','D','V','N'], logo:['#0ea5e9','#1e293b'] },
-  { name:'MOS3R FC 5',              g:3, n:4, p:3, bp:20, bc:23, pen:0, isUs:true,  prog:0,  form:['N','D','N','V','N'], logo:['#1c82f2','#0f172a'] },
-  { name:'VAREZE FC 4',             g:3, n:3, p:4, bp:18, bc:31, pen:0, isUs:false, prog:0,  form:['D','D','N','D','N'], logo:['#1d4ed8','#dc2626'] },
-  { name:'BEAUVOIR ROYAS 2',        g:2, n:3, p:5, bp:17, bc:25, pen:0, isUs:false, prog:3,  form:['N','N','N','D','V'], logo:['#facc15','#16a34a'] },
-  { name:'ESTRABLIN 4',             g:2, n:2, p:6, bp:22, bc:31, pen:0, isUs:false, prog:-1, form:['D','V','N','D','D'], logo:['#1e3a8a','#e0f2fe'] },
-  { name:'EYZIN ST SORLIN FC 2',    g:2, n:1, p:7, bp:12, bc:28, pen:0, isUs:false, prog:0,  form:['D','V','D','D','D'], logo:['#ec4899','#4b5563'] },
-  { name:"ASC - INTER D'AGNIN",     g:1, n:3, p:6, bp:17, bc:26, pen:0, isUs:false, prog:-2, form:['D','N','N','D','D'], logo:['#991b1b','#1f2937'] }
+  { name:'JMI', g:0, n:0, p:0, bp:0, bc:0, pen:0, isUs:true, prog:0, form:[], logo:['#1c82f2','#0f172a'] }
 ];
 
-// Schémas tactiques avec coordonnées (x, y en %) pour neutre / offensif / défensif
 const FORMATIONS = {
   '4-2-3-1': [
     { role:'G (tournant)', num:1,  neutral:[50,90], off:[50,86], def:[50,92], isGk:true },
@@ -1288,33 +1161,33 @@ const FORMATIONS = {
     { role:'REM 3',        num:'R3' }
   ],
   '4-4-2-flat': [
-    { id:'GB',   role:'GB', num:1,  neutral:[50,90], off:[50,86], def:[50,92], isGk:true },
-    { id:'DG',   role:'DG', num:3,  neutral:[15,73], off:[12,55], def:[19,78] },
-    { id:'DC_G', role:'DC', num:5,  neutral:[38,76], off:[38,68], def:[40,80] },
-    { id:'DC_D', role:'DC', num:4,  neutral:[62,76], off:[62,68], def:[60,80] },
-    { id:'DD',   role:'DD', num:2,  neutral:[85,73], off:[88,55], def:[81,78] },
-    { id:'MG',   role:'MG', num:11, neutral:[15,49], off:[14,32], def:[18,59] },
-    { id:'MC_G', role:'MC', num:6,  neutral:[38,52], off:[38,44], def:[40,62] },
-    { id:'MC_D', role:'MC', num:8,  neutral:[62,52], off:[62,44], def:[60,62] },
-    { id:'MD',   role:'MD', num:7,  neutral:[85,49], off:[86,32], def:[82,59] },
-    { id:'BU_G', role:'BU', num:10, neutral:[38,21], off:[37,13], def:[40,36] },
-    { id:'BU_D', role:'BU', num:9,  neutral:[62,21], off:[63,13], def:[60,36] },
+    { role:'GB', num:1,  neutral:[50,90], off:[50,86], def:[50,92], isGk:true },
+    { role:'DG', num:3,  neutral:[15,73], off:[12,55], def:[19,78] },
+    { role:'DC', num:5,  neutral:[38,76], off:[38,68], def:[40,80] },
+    { role:'DC', num:4,  neutral:[62,76], off:[62,68], def:[60,80] },
+    { role:'DD', num:2,  neutral:[85,73], off:[88,55], def:[81,78] },
+    { role:'MG', num:11, neutral:[15,49], off:[14,32], def:[18,59] },
+    { role:'MC', num:6,  neutral:[38,52], off:[38,44], def:[40,62] },
+    { role:'MC', num:8,  neutral:[62,52], off:[62,44], def:[60,62] },
+    { role:'MD', num:7,  neutral:[85,49], off:[86,32], def:[82,59] },
+    { role:'BU', num:10, neutral:[38,21], off:[37,13], def:[40,36] },
+    { role:'BU', num:9,  neutral:[62,21], off:[63,13], def:[60,36] },
     { role:'REM 1', num:'R1' },
     { role:'REM 2', num:'R2' },
     { role:'REM 3', num:'R3' }
   ],
   '4-4-2-diamond': [
-    { id:'GB',   role:'GB',  num:1,  neutral:[50,90], off:[50,86], def:[50,92], isGk:true },
-    { id:'DG',   role:'DG',  num:3,  neutral:[15,74], off:[11,54], def:[19,79] },
-    { id:'DC_G', role:'DC',  num:4,  neutral:[38,76], off:[38,68], def:[40,80] },
-    { id:'DC_D', role:'DC',  num:5,  neutral:[62,76], off:[62,68], def:[60,80] },
-    { id:'DD',   role:'DD',  num:2,  neutral:[85,74], off:[89,54], def:[81,79] },
-    { id:'MDC',  role:'MDC', num:6,  neutral:[50,59], off:[50,50], def:[50,66] },
-    { id:'MG',   role:'MG',  num:8,  neutral:[20,46], off:[18,34], def:[24,56] },
-    { id:'MD',   role:'MD',  num:7,  neutral:[80,46], off:[82,34], def:[76,56] },
-    { id:'MOC',  role:'MOC', num:10, neutral:[50,33], off:[50,23], def:[50,45] },
-    { id:'BU_G', role:'BU',  num:9,  neutral:[36,18], off:[35,11], def:[39,33] },
-    { id:'BU_D', role:'BU',  num:11, neutral:[64,18], off:[65,11], def:[61,33] },
+    { role:'GB',  num:1,  neutral:[50,90], off:[50,86], def:[50,92], isGk:true },
+    { role:'DG',  num:3,  neutral:[15,74], off:[11,54], def:[19,79] },
+    { role:'DC',  num:4,  neutral:[38,76], off:[38,68], def:[40,80] },
+    { role:'DC',  num:5,  neutral:[62,76], off:[62,68], def:[60,80] },
+    { role:'DD',  num:2,  neutral:[85,74], off:[89,54], def:[81,79] },
+    { role:'MDC', num:6,  neutral:[50,59], off:[50,50], def:[50,66] },
+    { role:'MG',  num:8,  neutral:[20,46], off:[18,34], def:[24,56] },
+    { role:'MD',  num:7,  neutral:[80,46], off:[82,34], def:[76,56] },
+    { role:'MOC', num:10, neutral:[50,33], off:[50,23], def:[50,45] },
+    { role:'BU',  num:9,  neutral:[36,18], off:[35,11], def:[39,33] },
+    { role:'BU',  num:11, neutral:[64,18], off:[65,11], def:[61,33] },
     { role:'REM 1', num:'R1' },
     { role:'REM 2', num:'R2' },
     { role:'REM 3', num:'R3' }
@@ -1352,159 +1225,16 @@ const FORMATIONS = {
     { role:'REM 3',        num:'R3' }
   ]
 };
-  // Écussons SVG détaillés de tous les clubs de la Poule G
+
 function getClubLogoSvg(t, sizeClass = '') {
   const name = (typeof t === 'string' ? t : (t?.name || '')).toUpperCase();
-  let svg = '';
-
-  if (name.includes('MOS3R')) {
-    svg = `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <clipPath id="c_mos3r"><circle cx="50" cy="50" r="35"/></clipPath>
-        <path id="t_mos3r_top" d="M 16,50 A 34,34 0 0,1 84,50"/>
-        <path id="t_mos3r_bot" d="M 13,52 A 37,37 0 0,0 87,52"/>
-      </defs>
-      <circle cx="50" cy="50" r="48" fill="#0d0f14" stroke="#ffffff" stroke-width="2.5"/>
-      <circle cx="50" cy="50" r="44" fill="none" stroke="#ffffff" stroke-width="1.2" opacity=".9"/>
-      <g clip-path="url(#c_mos3r)">
-        <rect x="0" y="0" width="100" height="100" fill="#5BB5EE"/>
-        <path d="M-10,75 L75,-10 L110,-10 L10,110 Z" fill="#0d0f14"/>
-        <line x1="-5" y1="78" x2="78" y2="-5" stroke="#5BB5EE" stroke-width="2"/>
-        <line x1="12" y1="95" x2="95" y2="12" stroke="#5BB5EE" stroke-width="2"/>
-      </g>
-      <circle cx="50" cy="50" r="34" fill="none" stroke="#0d0f14" stroke-width="2.5"/>
-      <text font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="900" fill="#fff" letter-spacing="1.2">
-        <textPath href="#t_mos3r_top" startOffset="50%" text-anchor="middle">MOS3R</textPath>
-      </text>
-      <text font-family="Inter,Arial,sans-serif" font-size="8.2" font-weight="800" fill="#fff" letter-spacing=".8">
-        <textPath href="#t_mos3r_bot" startOffset="50%" text-anchor="middle">FOOTBALL CLUB</textPath>
-      </text>
-      <circle cx="50" cy="50" r="18" fill="#fff" stroke="#0d0f14" stroke-width="2.5"/>
-      <circle cx="50" cy="50" r="15.5" fill="none" stroke="#5BB5EE" stroke-width="1"/>
-      <polygon points="50,41 58,46.5 55,55.5 45,55.5 42,46.5" fill="#111"/>
-      <path d="M50,41 V34 M58,46.5 L64,44 M55,55.5 L59,61 M45,55.5 L41,61 M42,46.5 L36,44" stroke="#111" stroke-width="2"/>
-      <text x="69" y="65" font-family="Inter,Arial,sans-serif" font-size="7.5" font-weight="900" fill="#0d0f14" transform="rotate(-38 69 65)">2014</text>
-      <circle cx="11" cy="50" r="2.2" fill="#fff"/><circle cx="89" cy="50" r="2.2" fill="#fff"/>
-    </svg>`;
-  } else if (name.includes('REVENTIN')) {
-    svg = `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <clipPath id="c_rev"><path d="M12,12 H88 V52 C88,75 50,92 50,92 C50,92 12,75 12,52 Z"/></clipPath>
-      </defs>
-      <path d="M10,10 H90 V52 C90,77 50,95 50,95 C50,95 10,77 10,52 Z" fill="#fff" stroke="#9aa3b2" stroke-width="2"/>
-      <g clip-path="url(#c_rev)">
-        <rect x="12" y="12" width="25.3" height="10" fill="#0055A4"/>
-        <rect x="37.3" y="12" width="25.4" height="10" fill="#FFFFFF"/>
-        <rect x="62.7" y="12" width="25.3" height="10" fill="#EF4135"/>
-        <rect x="12" y="22" width="76" height="15" fill="#FFFFFF"/>
-        <text x="50" y="33.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="11.2" font-weight="900" fill="#7B2C84" letter-spacing=".2">US REVENTIN</text>
-        <rect x="12" y="37" width="38" height="58" fill="#FFFFFF"/>
-        <rect x="17" y="37" width="6" height="58" fill="#7B2C84"/>
-        <rect x="29" y="37" width="6" height="58" fill="#7B2C84"/>
-        <rect x="41" y="37" width="6" height="58" fill="#7B2C84"/>
-        <rect x="50" y="37" width="38" height="58" fill="#7B2C84"/>
-        <text x="69" y="54" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="900" fill="#F4C300">1946</text>
-        <circle cx="67" cy="70" r="10.5" fill="#fff" stroke="#111" stroke-width="1.3"/>
-        <polygon points="67,64.5 72,68 70,73.5 64,73.5 62,68" fill="#111"/>
-        <path d="M67,64.5 V60 M72,68 L76,66.5 M70,73.5 L72.5,77.5 M64,73.5 L61.5,77.5 M62,68 L58,66.5" stroke="#111" stroke-width="1.2"/>
-      </g>
-      <path d="M12,12 H88 V52 C88,75 50,92 50,92 C50,92 12,75 12,52 Z" fill="none" stroke="#7B2C84" stroke-width="2.5"/>
-    </svg>`;
-  } else if (name.includes('SEYSSUEL')) {
-    svg = `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-      <path d="M12,18 Q50,6 88,18 L85,54 C83,76 50,94 50,94 C50,94 17,76 15,54 Z" fill="#F7F7F0" stroke="#1F5E34" stroke-width="3.5"/>
-      <path d="M16,21 Q50,11 84,21 L81,53 C79,72 50,89 50,89 C50,89 21,72 19,53 Z" fill="none" stroke="#D4AF37" stroke-width="1.2"/>
-      <text x="50" y="29" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="7.2" font-weight="900" fill="#1F5E34">FO SEYSSUELLOIS</text>
-      <polygon points="50,35 73,50 50,65 27,50" fill="#1F5E34" stroke="#D4AF37" stroke-width="1.2"/>
-      <polygon points="50,40 66,50 50,60 34,50" fill="#fff"/>
-      <circle cx="50" cy="50" r="8" fill="#fff" stroke="#111" stroke-width="1.2"/>
-      <polygon points="50,46 53.8,48.5 52.4,53 47.6,53 46.2,48.5" fill="#111"/>
-      <path d="M24,42 C18,54 24,68 38,76" fill="none" stroke="#1F5E34" stroke-width="3.2" stroke-linecap="round"/>
-      <path d="M76,42 C82,54 76,68 62,76" fill="none" stroke="#1F5E34" stroke-width="3.2" stroke-linecap="round"/>
-      <rect x="36" y="70" width="28" height="10" rx="4" fill="#1F5E34"/>
-      <text x="50" y="78" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="7.5" font-weight="900" fill="#fff">FOS</text>
-      <text x="50" y="88" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="7.2" font-weight="800" fill="#D4AF37">1973</text>
-    </svg>`;
-  } else if (name.includes('MAURICE')) {
-    svg = `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <clipPath id="c_alsm"><path d="M14,22 Q50,15 86,22 L83,56 C80,76 50,92 50,92 C50,92 20,76 17,56 Z"/></clipPath>
-      </defs>
-      <path d="M10,16 Q50,8 90,16 L88,24 Q50,17 12,24 Z" fill="#111" stroke="#D4AF37" stroke-width="1"/>
-      <text x="50" y="20.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="6.4" font-weight="900" fill="#fff">SAINT MAURICE L'EXIL</text>
-      <path d="M12,21 Q50,13 88,21 L85,57 C82,78 50,95 50,95 C50,95 18,78 15,57 Z" fill="#111" stroke="#D4AF37" stroke-width="2"/>
-      <g clip-path="url(#c_alsm)">
-        <rect x="12" y="15" width="38" height="82" fill="#E61E2A"/>
-        <rect x="50" y="15" width="38" height="82" fill="#111111"/>
-      </g>
-      <text x="31" y="51" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="22" font-weight="900" fill="#111" stroke="#fff" stroke-width="0.9">AL</text>
-      <text x="69" y="51" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="22" font-weight="900" fill="#E61E2A" stroke="#fff" stroke-width="0.9">SM</text>
-      <text x="31" y="65" text-anchor="middle" font-size="9" fill="#fff">★</text>
-      <text x="69" y="65" text-anchor="middle" font-size="9" fill="#fff">★</text>
-      <circle cx="50" cy="63" r="9" fill="#fff" stroke="#111" stroke-width="1.3"/>
-      <polygon points="50,58.5 54.3,61.5 52.6,66.5 47.4,66.5 45.7,61.5" fill="#111"/>
-      <text x="50" y="84" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="900" fill="#fff">1954</text>
-    </svg>`;
-  } else if (name.includes('CHEYSSIEU')) {
-    svg = `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-      <circle cx="50" cy="50" r="46" fill="#0B1E3D" stroke="#F4C300" stroke-width="2.5"/>
-      <path d="M22,34 C14,48 16,66 32,76" fill="none" stroke="#F4C300" stroke-width="3.5" stroke-linecap="round"/>
-      <path d="M78,34 C86,48 84,66 68,76" fill="none" stroke="#F4C300" stroke-width="3.5" stroke-linecap="round"/>
-      <path d="M28,22 Q50,15 72,22 L70,54 C68,69 50,80 50,80 C50,80 32,69 30,54 Z" fill="#0B46A2" stroke="#F4C300" stroke-width="2.5"/>
-      <text x="50" y="34" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="900" fill="#F4C300">1967</text>
-      <circle cx="50" cy="49" r="10.5" fill="#fff" stroke="#0B1E3D" stroke-width="1.3"/>
-      <polygon points="50,43.5 55,47 53,52.5 47,52.5 45,47" fill="#0B1E3D"/>
-      <rect x="27" y="61" width="46" height="10" rx="3" fill="#F4C300"/>
-      <text x="50" y="68.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="7" font-weight="900" fill="#0B1E3D">AS CHEYSSIEU</text>
-      <text x="50" y="88" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="900" fill="#F4C300">60 ANS</text>
-    </svg>`;
-  } else if (name.includes('ARTAS')) {
-    svg = `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <clipPath id="c_acfc"><circle cx="50" cy="50" r="44"/></clipPath>
-      </defs>
-      <circle cx="50" cy="50" r="46" fill="#0e1116" stroke="#fff" stroke-width="2"/>
-      <g clip-path="url(#c_acfc)">
-        <rect x="0" y="0" width="100" height="100" fill="#4DB8F0"/>
-        <path d="M0,0 L100,0 L100,32 L0,62 Z" fill="#111"/>
-        <path d="M-5,68 L95,22 L102,38 L2,84 Z" fill="#111" stroke="#4DB8F0" stroke-width="2"/>
-      </g>
-      <text x="50" y="57" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="29" font-weight="900" fill="#fff" stroke="#111" stroke-width="2.2" paint-order="stroke" letter-spacing="-1">ACFC</text>
-      <circle cx="50" cy="73" r="8.5" fill="#fff" stroke="#111" stroke-width="1.2"/>
-      <polygon points="50,69 53.8,71.5 52.4,76 47.6,76 46.2,71.5" fill="#4DB8F0" stroke="#111" stroke-width="0.6"/>
-      <text x="50" y="88.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="5.6" font-weight="800" fill="#fff">ARTAS CHARANTONNAY</text>
-    </svg>`;
-  } else if (name.includes('VAREZE')) {
-    svg = `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <clipPath id="c_var"><path d="M12,14 H88 V54 C88,77 50,94 50,94 C50,94 12,77 12,54 Z"/></clipPath>
-      </defs>
-      <path d="M10,12 H90 V54 C90,79 50,96 50,96 C50,96 10,79 10,54 Z" fill="#fff" stroke="#D4AF37" stroke-width="2"/>
-      <g clip-path="url(#c_var)">
-        <rect x="12" y="14" width="38" height="82" fill="#DC1E28"/>
-        <rect x="50" y="14" width="38" height="82" fill="#1444A8"/>
-        <line x1="50" y1="14" x2="50" y2="94" stroke="#fff" stroke-width="1.5"/>
-      </g>
-      <text x="31" y="29" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="900" fill="#fff">C.S.C.</text>
-      <text x="69" y="29" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="900" fill="#fff">F.C.M.</text>
-      <text x="31" y="38" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="6.5" font-weight="700" fill="#fde047">1947</text>
-      <text x="69" y="38" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="6.5" font-weight="700" fill="#fde047">1923</text>
-      <text x="50" y="30" text-anchor="middle" font-size="10" fill="#fde047">★</text>
-      <rect x="14" y="42" width="72" height="16" rx="4" fill="#10254a" stroke="#fff" stroke-width="1.2"/>
-      <text x="50" y="54" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="12.5" font-weight="900" fill="#fff" letter-spacing=".5">FC VAREZE</text>
-      <circle cx="50" cy="74" r="11" fill="#fff" stroke="#111" stroke-width="1.4"/>
-      <polygon points="50,68 55.2,71.8 53.2,78 46.8,78 44.8,71.8" fill="#111"/>
-      <path d="M50,68 V63 M55.2,71.8 L59.5,70 M53.2,78 L56,82 M46.8,78 L44,82 M44.8,71.8 L40.5,70" stroke="#111" stroke-width="1.2"/>
-    </svg>`;
-  } else {
-    const c1 = (typeof t === 'object' && t?.logo?.[0]) ? t.logo[0] : '#1c82f2';
-    const c2 = (typeof t === 'object' && t?.logo?.[1]) ? t.logo[1] : '#0f172a';
-    const initials = name.replace(/[^A-Z0-9]/g, '').slice(0, 2) || 'FC';
-    svg = `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-      <circle cx="50" cy="50" r="46" fill="${c2}" stroke="${c1}" stroke-width="6"/>
-      <text x="50" y="59" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="26" font-weight="900" fill="#fff">${initials}</text>
-    </svg>`;
-  }
+  const c1 = (typeof t === 'object' && /^#[0-9a-f]{3,8}$/i.test(t?.logo?.[0] || '')) ? t.logo[0] : '#1c82f2';
+  const c2 = (typeof t === 'object' && /^#[0-9a-f]{3,8}$/i.test(t?.logo?.[1] || '')) ? t.logo[1] : '#0f172a';
+  const initials = isUsClubName(name) ? 'JMI' : (name.replace(/[^A-Z0-9]/g, '').slice(0, 3) || 'FC');
+  const svg = `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="50" cy="50" r="46" fill="${c2}" stroke="${c1}" stroke-width="6"/>
+    <text x="50" y="59" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="24" font-weight="900" fill="#fff">${escapeHtml(initials)}</text>
+  </svg>`;
   return `<span class="club-badge ${sizeClass}">${svg}</span>`;
 }
 
@@ -1516,13 +1246,13 @@ function buildInitialState() {
     logo: t.logo ? [...t.logo] : ['#1c82f2', '#0f172a']
   }));
   return {
-    activeSeasonId: '2026-2027',
+    activeSeasonId: DEFAULT_SEASON_ID,
     masterPlayers,
     masterClubs,
     seasons: {
-      '2026-2027': {
-        label: '2026-2027',
-        division: 'Senior D5 · Poule G',
+      [DEFAULT_SEASON_ID]: {
+        label: DEFAULT_SEASON_ID,
+        division: DEFAULT_DIVISION,
         playerIds: masterPlayers.map(p => p.id),
         matches: JSON.parse(JSON.stringify(DEFAULT_MATCHES)),
         standings: JSON.parse(JSON.stringify(DEFAULT_STANDINGS)),
@@ -1554,7 +1284,6 @@ function loadState() {
         return parsed;
       }
     }
-    // Migration automatique depuis l'ancien format v8
     const legacyRaw = localStorage.getItem(LEGACY_KEY);
     if (legacyRaw) {
       const leg = JSON.parse(legacyRaw);
@@ -1565,13 +1294,13 @@ function loadState() {
           logo: t.logo ? [...t.logo] : ['#1c82f2', '#0f172a']
         }));
         const migrated = {
-          activeSeasonId: '2026-2027',
+          activeSeasonId: DEFAULT_SEASON_ID,
           masterPlayers: leg.players,
           masterClubs,
           seasons: {
-            '2026-2027': {
-              label: '2026-2027',
-              division: 'Senior D5 · Poule G',
+            [DEFAULT_SEASON_ID]: {
+              label: DEFAULT_SEASON_ID,
+              division: DEFAULT_DIVISION,
               playerIds: leg.players.map(p => p.id),
               matches: leg.matches,
               standings: leg.standings,
@@ -1600,7 +1329,8 @@ function showToast(msg) {
   if (!t) return;
   t.textContent = msg;
   t.classList.add('show');
-  setTimeout(() => t.classList.remove('show'), 2600);
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
 }
 
 function getFilteredMatches() {
@@ -1612,8 +1342,8 @@ function computeStatsForPeriod(periodKey) {
   const ms = (getActiveSeason().matches || []).filter(m => m.status === 'played' && (periodKey === 'all' || (m.period || 'avant') === periodKey));
   let v = 0, n = 0, d = 0, bp = 0, bc = 0, noteSum = 0, noteCnt = 0;
   ms.forEach(m => {
-    bp += m.goalsFor;
-    bc += m.goalsAgainst;
+    bp += Number(m.goalsFor || 0);
+    bc += Number(m.goalsAgainst || 0);
     if (m.goalsFor > m.goalsAgainst) v++;
     else if (m.goalsFor === m.goalsAgainst) n++;
     else d++;
@@ -1691,12 +1421,12 @@ function renderSeasonSelect() {
   const sub = document.getElementById('divisionSubtitle');
   if (sel) {
     const keys = Object.keys(state.seasons).sort().reverse();
-    sel.innerHTML = keys.map(k => `<option value="${k}">${state.seasons[k].label || k}</option>`).join('');
+    sel.innerHTML = keys.map(k => `<option value="${escapeHtml(k)}">${escapeHtml(state.seasons[k].label || k)}</option>`).join('');
     sel.value = state.activeSeasonId;
   }
   const active = getActiveSeason();
   if (sub) {
-    sub.textContent = `${active.division || 'Senior D5'} · Progression collective, titularisations, buts, passes D, passes clés, cartons & notes`;
+    sub.textContent = `${active.division || DEFAULT_DIVISION} · Progression collective, titularisations, buts, passes D, passes clés, cartons & notes`;
   }
 }
 
@@ -1734,9 +1464,10 @@ function renderKPIs() {
   const rank = [...standings]
     .sort((a,b) => ((b.g*3+b.n-(b.pen||0)) - (a.g*3+a.n-(a.pen||0))) || ((b.bp-b.bc)-(a.bp-a.bc)))
     .findIndex(t => t.isUs) + 1;
+  const periodLabel = PERIOD_LABELS[currentPeriod] || 'Saison';
   grid.innerHTML = `
-    <div class="kpi accent"><div class="lbl">Classement</div><div class="val">${rank ? rank+'e' : '—'}</div><div class="sub">${us ? (us.g*3+us.n-(us.pen||0))+' pts · '+(us.g+us.n+us.p)+' MJ' : 'Saison '+state.activeSeasonId}</div></div>
-    <div class="kpi"><div class="lbl">Bilan (${currentPeriod === 'all' ? 'Saison' : currentPeriod})</div><div class="val">${s.v}V · ${s.n}N · ${s.d}D</div><div class="sub">${s.pts} pts (${s.ppm.toFixed(2)}/m)</div></div>
+    <div class="kpi accent"><div class="lbl">Classement</div><div class="val">${rank ? rank+'e' : '—'}</div><div class="sub">${us ? (us.g*3+us.n-(us.pen||0))+' pts · '+(us.g+us.n+us.p)+' MJ' : 'Saison '+escapeHtml(state.activeSeasonId)}</div></div>
+    <div class="kpi"><div class="lbl">Bilan (${escapeHtml(periodLabel)})</div><div class="val">${s.v}V · ${s.n}N · ${s.d}D</div><div class="sub">${s.pts} pts (${s.ppm.toFixed(2)}/m)</div></div>
     <div class="kpi"><div class="lbl">Attaque (BP)</div><div class="val">${s.bp}</div><div class="sub">${s.mj ? (s.bp/s.mj).toFixed(2) : '0.00'} / match</div></div>
     <div class="kpi"><div class="lbl">Défense (BC)</div><div class="val">${s.bc}</div><div class="sub">${s.mj ? (s.bc/s.mj).toFixed(2) : '0.00'} / match</div></div>
     <div class="kpi"><div class="lbl">Différence</div><div class="val">${s.diff >= 0 ? '+'+s.diff : s.diff}</div><div class="sub">${s.mj} matchs joués</div></div>
@@ -1745,7 +1476,8 @@ function renderKPIs() {
 }
 
 function renderCharts() {
-  const played = getFilteredMatches().filter(m => m.status === 'played');
+  const played = [...getFilteredMatches().filter(m => m.status === 'played')]
+    .sort((a, b) => parseMatchDateTs(a.date) - parseMatchDateTs(b.date));
   const progSvg = document.getElementById('teamProgressChart');
   const goalsSvg = document.getElementById('goalsChart');
 
@@ -1786,7 +1518,7 @@ function renderCharts() {
         ${ptsSeries.map((v, i) => `
           <circle cx="${xOf(i).toFixed(1)}" cy="${yPts(v).toFixed(1)}" r="4" fill="#67b4ff"/>
           <text x="${xOf(i).toFixed(1)}" y="${(yPts(v) - 8).toFixed(1)}" text-anchor="middle" fill="#cfe6ff" font-size="10" font-weight="700">${v} pt</text>
-          <text x="${xOf(i).toFixed(1)}" y="${H - 10}" text-anchor="middle" fill="#9fb4cd" font-size="10">${played[i].date.slice(0,5)}</text>
+          <text x="${xOf(i).toFixed(1)}" y="${H - 10}" text-anchor="middle" fill="#9fb4cd" font-size="10">${escapeHtml((played[i].date || '').slice(0,5))}</text>
         `).join('')}
         ${noteSeries.map((v, i) => v === null ? '' : `
           <circle cx="${xOf(i).toFixed(1)}" cy="${yNote(v).toFixed(1)}" r="3.5" fill="#f3c84b"/>
@@ -1818,7 +1550,7 @@ function renderCharts() {
             <text x="${(cx - barW / 2 - 2).toFixed(1)}" y="${(yG(m.goalsFor) - 5).toFixed(1)}" text-anchor="middle" fill="#9fd0ff" font-size="10" font-weight="700">${m.goalsFor}</text>
             <rect x="${(cx + 2).toFixed(1)}" y="${yG(m.goalsAgainst).toFixed(1)}" width="${barW}" height="${hAg.toFixed(1)}" rx="3" fill="#e5484d"/>
             <text x="${(cx + barW / 2 + 2).toFixed(1)}" y="${(yG(m.goalsAgainst) - 5).toFixed(1)}" text-anchor="middle" fill="#ffb3b6" font-size="10" font-weight="700">${m.goalsAgainst}</text>
-            <text x="${cx.toFixed(1)}" y="${H - 10}" text-anchor="middle" fill="#9fb4cd" font-size="10">${m.date.slice(0,5)}</text>
+            <text x="${cx.toFixed(1)}" y="${H - 10}" text-anchor="middle" fill="#9fb4cd" font-size="10">${escapeHtml((m.date || '').slice(0,5))}</text>
           `;
         }).join('')}
       `;
@@ -1831,7 +1563,7 @@ function renderTreveCompare() {
   const ap = computeStatsForPeriod('apres');
   const card = (title, s) => `
     <div class="treve-card">
-      <h3>${title}</h3>
+      <h3>${escapeHtml(title)}</h3>
       <div class="treve-stat-row"><span>Matchs joués</span><strong>${s.mj} (${s.v}V · ${s.n}N · ${s.d}D)</strong></div>
       <div class="treve-stat-row"><span>Points / match</span><strong>${s.ppm.toFixed(2)} pts</strong></div>
       <div class="treve-stat-row"><span>Buts marqués / encaissés</span><strong>${s.bp} BP / ${s.bc} BC</strong></div>
@@ -1864,11 +1596,11 @@ function renderStandings() {
     const usAtk = byAtk.findIndex(t => t.isUs) + 1;
     const usDef = byDef.findIndex(t => t.isUs) + 1;
     const rows = (arr, unit) => arr.slice(0,3).map((t,i) => `
-      <div class="leader-row"><span><i class="rank-badge rank-${i+1}">${i+1}</i>${t.name}</span><strong>${t[unit]} ${unit.toUpperCase()}</strong></div>
+      <div class="leader-row"><span><i class="rank-badge rank-${i+1}">${i+1}</i>${escapeHtml(t.name)}</span><strong>${t[unit]} ${unit.toUpperCase()}</strong></div>
     `).join('');
     top3Grid.innerHTML = `
-      <div class="leader-card"><h3>Top 3 Attaques (BP)</h3>${rows(byAtk,'bp')}<div style="margin-top:8px;font-size:12px;color:#9fd0ff">MOS3R FC 5 : <strong>${usAtk}e attaque</strong></div></div>
-      <div class="leader-card"><h3>Top 3 Défenses (BC)</h3>${rows(byDef,'bc')}<div style="margin-top:8px;font-size:12px;color:#9fd0ff">MOS3R FC 5 : <strong>${usDef}e défense</strong></div></div>
+      <div class="leader-card"><h3>Top 3 Attaques (BP)</h3>${rows(byAtk,'bp')}<div style="margin-top:8px;font-size:12px;color:#9fd0ff">${CLUB_SHORT_NAME} : <strong>${usAtk ? usAtk+'e attaque' : '—'}</strong></div></div>
+      <div class="leader-card"><h3>Top 3 Défenses (BC)</h3>${rows(byDef,'bc')}<div style="margin-top:8px;font-size:12px;color:#9fd0ff">${CLUB_SHORT_NAME} : <strong>${usDef ? usDef+'e défense' : '—'}</strong></div></div>
     `;
   }
 
@@ -1885,10 +1617,10 @@ function renderStandings() {
       : (t.prog < 0 ? `<span class="prog-down">↓ ${Math.abs(t.prog)}</span>` : '');
     const formHtml = (t.form || []).map(r => `<span class="f-dot ${r}" title="${r==='V'?'Victoire':r==='N'?'Nul':'Défaite'}"></span>`).join('');
     return `
-      <tr class="${t.isUs ? 'highlight-us' : ''} ${zoneCls}" data-team="${t.name}" style="cursor:pointer">
+      <tr class="${t.isUs ? 'highlight-us' : ''} ${zoneCls}" data-team="${escapeHtml(t.name)}" style="cursor:pointer">
         <td>${i+1}</td>
         <td>${progHtml}</td>
-        <td><div class="team-cell">${getClubLogoSvg(t)}<span>${t.name}</span></div></td>
+        <td><div class="team-cell">${getClubLogoSvg(t)}<span>${escapeHtml(t.name)}</span></div></td>
         <td><strong>${t.pts}</strong></td>
         <td>${t.j}</td><td>${t.g}</td><td>${t.n}</td><td>${t.p}</td>
         <td>${t.bp}</td><td>${t.bc}</td><td>${t.diff >= 0 ? '+'+t.diff : t.diff}</td>
@@ -1898,6 +1630,80 @@ function renderStandings() {
   }).join('');
 }
 
+function openEditTeamModal(teamName) {
+  if (document.body.classList.contains('readonly-mode')) return;
+  const season = getActiveSeason();
+  const team = (season.standings || []).find(t => t.name === teamName);
+  if (!team) return;
+  editingTeamName = team.name;
+  document.getElementById('editTeamModalTitle').textContent = `Modifier — ${team.name}`;
+  document.getElementById('etName').value = team.name;
+  document.getElementById('etG').value = team.g ?? 0;
+  document.getElementById('etN').value = team.n ?? 0;
+  document.getElementById('etP').value = team.p ?? 0;
+  document.getElementById('etPen').value = team.pen ?? 0;
+  document.getElementById('etBp').value = team.bp ?? 0;
+  document.getElementById('etBc').value = team.bc ?? 0;
+  document.getElementById('etProg').value = team.prog ?? 0;
+  document.getElementById('etIsUs').checked = !!team.isUs;
+  document.getElementById('editTeamModal').classList.add('open');
+}
+
+function closeEditTeamModal() {
+  document.getElementById('editTeamModal')?.classList.remove('open');
+  editingTeamName = '';
+}
+
+document.getElementById('standingsTbody')?.addEventListener('click', e => {
+  const tr = e.target.closest('tr[data-team]');
+  if (tr) openEditTeamModal(tr.dataset.team);
+});
+document.getElementById('closeEditTeamBtn')?.addEventListener('click', closeEditTeamModal);
+document.getElementById('cancelEditTeamBtn')?.addEventListener('click', closeEditTeamModal);
+document.getElementById('saveTeamBtn')?.addEventListener('click', () => {
+  const season = getActiveSeason();
+  const standings = season.standings || [];
+  const team = standings.find(t => t.name === editingTeamName);
+  if (!team) return;
+  const newName = normalizeTeamName(document.getElementById('etName').value) || team.name;
+  if (newName !== team.name && standings.some(t => normalizeTeamName(t.name) === newName)) {
+    showToast('Une autre équipe porte déjà ce nom.');
+    return;
+  }
+  team.name = newName;
+  team.g = Math.max(0, Number(document.getElementById('etG').value || 0));
+  team.n = Math.max(0, Number(document.getElementById('etN').value || 0));
+  team.p = Math.max(0, Number(document.getElementById('etP').value || 0));
+  team.pen = Number(document.getElementById('etPen').value || 0);
+  team.bp = Math.max(0, Number(document.getElementById('etBp').value || 0));
+  team.bc = Math.max(0, Number(document.getElementById('etBc').value || 0));
+  team.prog = Number(document.getElementById('etProg').value || 0);
+  team.isUs = !!document.getElementById('etIsUs').checked;
+  saveState();
+  closeEditTeamModal();
+  renderAll();
+  showToast(`Équipe ${team.name} mise à jour.`);
+});
+document.getElementById('deleteTeamBtn')?.addEventListener('click', () => {
+  const season = getActiveSeason();
+  season.standings = (season.standings || []).filter(t => t.name !== editingTeamName);
+  saveState();
+  closeEditTeamModal();
+  renderAll();
+  showToast('Équipe retirée du classement.');
+});
+
+function getPlayerSortValue(p, col) {
+  if (col === 'cartons' || col === 'yellow') return (Number(p.yellow || 0) * 10) + Number(p.red || 0);
+  return p[col] ?? 0;
+}
+
+function syncSortHeadersUI() {
+  document.querySelectorAll('#playersTable th[data-sort]').forEach(h => {
+    h.dataset.order = h.dataset.sort === sortState.col ? sortState.dir : '';
+  });
+}
+
 function renderPlayersTable() {
   const tbody = document.getElementById('playersTbody');
   if (!tbody) return;
@@ -1905,31 +1711,47 @@ function renderPlayersTable() {
   const gf = document.getElementById('groupFilter')?.value || 'all';
   const list = computePlayerStats()
     .filter(p => gf === 'all' || p.groupe === gf)
-    .filter(p => !q || p.name.toLowerCase().includes(q) || p.poste.toLowerCase().includes(q) || (p.groupe||'').toLowerCase().includes(q))
-    .sort((a,b) => {
-      const va = a[sortState.col] ?? 0, vb = b[sortState.col] ?? 0;
-      if (typeof va === 'string') return sortState.dir === 'asc' ? va.localeCompare(vb) : vb.localeCompare(va);
-      return sortState.dir === 'asc' ? va - vb : vb - va;
+    .filter(p => !q || p.name.toLowerCase().includes(q) || p.poste.toLowerCase().includes(q) || (p.groupe || '').toLowerCase().includes(q))
+    .sort((a, b) => {
+      const va = getPlayerSortValue(a, sortState.col);
+      const vb = getPlayerSortValue(b, sortState.col);
+      if (typeof va === 'string' || typeof vb === 'string') {
+        const cmp = String(va).localeCompare(String(vb), 'fr', { sensitivity: 'base' });
+        return sortState.dir === 'asc' ? cmp : -cmp;
+      }
+      return sortState.dir === 'asc' ? Number(va) - Number(vb) : Number(vb) - Number(va);
     });
+  if (!list.length) {
+    tbody.innerHTML = '<tr><td colspan="15" style="color:var(--muted)">Aucun joueur enregistré pour le moment.</td></tr>';
+    syncSortHeadersUI();
+    return;
+  }
   tbody.innerHTML = list.map(p => {
     const grpCls = p.groupe === 'Groupe 5' ? 'grp-g5' : 'grp-hors';
     const dispoCls = (p.dispo || 'Disponible').includes('Suspendu') ? 'dispo-susp' : 'dispo-ok';
     return `
-      <tr data-pid="${p.id}" style="cursor:pointer">
-        <td><strong>${p.name}</strong></td>
-        <td><span class="grp-badge ${grpCls}">${p.groupe || 'À confirmer'}</span></td>
-        <td>${p.poste1 || '—'}</td>
-        <td>${p.poste2 || '—'}</td>
-        <td>${p.num ? `<span class="num-pill">${p.num}</span>` : '<span style="color:var(--muted)">—</span>'}</td>
+      <tr data-pid="${escapeHtml(p.id)}" style="cursor:pointer">
+        <td><strong>${escapeHtml(p.name)}</strong></td>
+        <td><span class="grp-badge ${grpCls}">${escapeHtml(p.groupe || 'À confirmer')}</span></td>
+        <td>${escapeHtml(p.poste1 || '—')}</td>
+        <td>${escapeHtml(p.poste2 || '—')}</td>
+        <td>${p.num ? `<span class="num-pill">${escapeHtml(p.num)}</span>` : '<span style="color:var(--muted)">—</span>'}</td>
         <td>${p.mj}</td><td>${p.tit}</td><td>${p.remp}</td>
         <td>${p.buts}</td><td>${p.passes}</td><td>${p.passesCles}</td>
         <td>${p.yellow} / ${p.red}</td>
         <td>${noteBadgeHtml(p.avgNote)}</td>
-        <td><span class="dispo-badge ${dispoCls}">${p.dispo || 'Disponible'}</span></td>
+        <td><span class="dispo-badge ${dispoCls}">${escapeHtml(p.dispo || 'Disponible')}</span></td>
         <td>${p.trend === 'up' ? '📈' : (p.trend === 'down' ? '📉' : '➡️')}</td>
       </tr>
     `;
   }).join('');
+  tbody.querySelectorAll('tr[data-pid]').forEach(tr => {
+    tr.addEventListener('click', () => {
+      selectedPlayerId = tr.dataset.pid;
+      renderPlayerDetail();
+    });
+  });
+  syncSortHeadersUI();
 }
 
 function renderLeaders() {
@@ -1942,8 +1764,8 @@ function renderLeaders() {
 
   const listHtml = (arr, fmt) => arr.length ? arr.map((p, i) => `
     <div class="leader-row">
-      <span><i class="rank-badge ${i<3 ? 'rank-'+(i+1) : ''}">${i+1}</i>${p.name}</span>
-      <strong>${fmt(p)}</strong>
+      <span><i class="rank-badge ${i<3 ? 'rank-'+(i+1) : ''}">${i+1}</i>${escapeHtml(p.name)}</span>
+      <strong>${escapeHtml(fmt(p))}</strong>
     </div>`).join('') : '<div style="color:var(--muted);font-size:12.5px">À compléter après saisie des stats</div>';
 
   grid.innerHTML = `
@@ -1960,7 +1782,7 @@ function renderHomeAway() {
     const ms = getFilteredMatches().filter(m => m.status === 'played' && m.venue === venue);
     let v = 0, n = 0, d = 0, bp = 0, bc = 0, ns = 0, nc = 0;
     ms.forEach(m => {
-      bp += m.goalsFor; bc += m.goalsAgainst;
+      bp += Number(m.goalsFor || 0); bc += Number(m.goalsAgainst || 0);
       if (m.goalsFor > m.goalsAgainst) v++;
       else if (m.goalsFor === m.goalsAgainst) n++;
       else d++;
@@ -1975,14 +1797,14 @@ function renderHomeAway() {
   const a = calc('Extérieur');
   const card = (title, s) => `
     <div class="treve-card">
-      <h3>${title}</h3>
+      <h3>${escapeHtml(title)}</h3>
       <div class="treve-stat-row"><span>Matchs joués</span><strong>${s.mj} (${s.v}V · ${s.n}N · ${s.d}D)</strong></div>
       <div class="treve-stat-row"><span>Points pris</span><strong>${s.pts} pts (${s.ppm.toFixed(2)} / match)</strong></div>
       <div class="treve-stat-row"><span>Buts marqués / encaissés</span><strong>${s.bp} BP / ${s.bc} BC</strong></div>
       <div class="treve-stat-row"><span>Note moyenne collective</span><strong>${s.avgNote ? s.avgNote.toFixed(2)+'/10' : '—'}</strong></div>
     </div>
   `;
-  grid.innerHTML = card('Domicile · Complexe de l’Amballon', h) + card('Extérieur · Déplacements', a);
+  grid.innerHTML = card(`Domicile · ${CLUB_SHORT_NAME}`, h) + card(`Extérieur · ${CLUB_SHORT_NAME}`, a);
 }
 
 function renderPlayerDetail() {
@@ -1990,25 +1812,28 @@ function renderPlayerDetail() {
   if (!box) return;
   const stats = computePlayerStats();
   const p = stats.find(x => x.id === selectedPlayerId) || stats[0];
-  if (!p) { box.innerHTML = ''; return; }
+  if (!p) {
+    box.innerHTML = '<div style="color:var(--muted);font-size:13px">Ajoutez un joueur pour consulter sa fiche détaillée.</div>';
+    return;
+  }
   const grpCls = p.groupe === 'Groupe 5' ? 'grp-g5' : 'grp-hors';
   box.innerHTML = `
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
       <div>
         <h3 style="margin:0;font-size:16px;color:#fff">
-          ${p.name}
-          <span class="grp-badge ${grpCls}" style="margin-left:6px">${p.groupe}</span>
-          ${p.num ? `<span class="num-pill" style="margin-left:6px">#${p.num}</span>` : ''}
-          <span style="color:#67b4ff;font-size:13px;margin-left:6px">· ${p.poste}</span>
+          ${escapeHtml(p.name)}
+          <span class="grp-badge ${grpCls}" style="margin-left:6px">${escapeHtml(p.groupe)}</span>
+          ${p.num ? `<span class="num-pill" style="margin-left:6px">#${escapeHtml(p.num)}</span>` : ''}
+          <span style="color:#67b4ff;font-size:13px;margin-left:6px">· ${escapeHtml(p.poste)}</span>
         </h3>
-        <small style="color:var(--muted)">${p.mj} MJ (${p.tit} tit. / ${p.remp} remp.) · ${p.buts}B · ${p.passes}P · ${p.passesCles} passes clés · ${p.yellow}J/${p.red}R · HDM : ${p.motm} · ${p.dispo}${p.obs ? ' · ' + p.obs : ''}</small>
+        <small style="color:var(--muted)">${p.mj} MJ (${p.tit} tit. / ${p.remp} remp.) · ${p.buts}B · ${p.passes}P · ${p.passesCles} passes clés · ${p.yellow}J/${p.red}R · HDM : ${p.motm} · ${escapeHtml(p.dispo)}${p.obs ? ' · ' + escapeHtml(p.obs) : ''}</small>
       </div>
       <div>${noteBadgeHtml(p.avgNote)}</div>
     </div>
     <div class="history-chips">
       ${p.history.length ? p.history.map(h => `
         <div class="h-chip">
-          <strong>${h.date.slice(0,5)} vs ${h.opponent}</strong><br>
+          <strong>${escapeHtml((h.date || '').slice(0,5))} vs ${escapeHtml(h.opponent)}</strong><br>
           ${h.role === 'tit' ? 'Tit.' : 'Remp.'} · Note : <strong>${h.note !== null ? h.note+'/10' : '—'}</strong>
           ${(h.goals || h.assists) ? ` · ${h.goals}B/${h.assists}P` : ''}
         </div>
@@ -2023,35 +1848,40 @@ function renderPlayerComparator() {
   const box = document.getElementById('playerCompareBox');
   if (!selA || !selB || !box) return;
   const stats = computePlayerStats();
-  if (!selA.options.length) {
-    const opts = stats.map(p => `<option value="${p.id}">${p.name}</option>`).join('');
-    selA.innerHTML = opts;
-    selB.innerHTML = opts;
-    selA.value = stats.some(p => p.id === 'rayan') ? 'rayan' : (stats[0]?.id || '');
-    selB.value = stats.some(p => p.id === 'kenzo') ? 'kenzo' : (stats[1]?.id || stats[0]?.id || '');
-    selA.addEventListener('change', renderPlayerComparator);
-    selB.addEventListener('change', renderPlayerComparator);
+  if (!stats.length) {
+    selA.innerHTML = '<option value="">—</option>';
+    selB.innerHTML = '<option value="">—</option>';
+    box.innerHTML = '<div style="color:var(--muted);font-size:13px;margin-top:10px">Ajoutez au moins deux joueurs pour comparer.</div>';
+    return;
   }
+  const prevA = selA.value;
+  const prevB = selB.value;
+  const opts = stats.map(p => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.name)}</option>`).join('');
+  selA.innerHTML = opts;
+  selB.innerHTML = opts;
+  selA.value = stats.some(p => p.id === prevA) ? prevA : (stats[0]?.id || '');
+  selB.value = stats.some(p => p.id === prevB) ? prevB : (stats[1]?.id || stats[0]?.id || '');
+
   const a = stats.find(p => p.id === selA.value);
   const b = stats.find(p => p.id === selB.value);
   if (!a || !b) { box.innerHTML = ''; return; }
   const row = (lbl, va, vb, fmt = x => x) => `
     <div class="cmp-row">
-      <span class="${va > vb ? 'cmp-win' : ''}">${fmt(va)}</span>
-      <span style="color:var(--muted);font-size:12px">${lbl}</span>
-      <span class="${vb > va ? 'cmp-win' : ''}">${fmt(vb)}</span>
+      <span class="${va > vb ? 'cmp-win' : ''}">${escapeHtml(fmt(va))}</span>
+      <span style="color:var(--muted);font-size:12px">${escapeHtml(lbl)}</span>
+      <span class="${vb > va ? 'cmp-win' : ''}">${escapeHtml(fmt(vb))}</span>
     </div>
   `;
   box.innerHTML = `
     <div class="cmp-grid">
       <div class="cmp-card">
-        <div style="font-weight:800;margin-bottom:8px;color:#fff">${a.name} <span style="color:#67b4ff;font-size:12px">(${a.poste})</span></div>
+        <div style="font-weight:800;margin-bottom:8px;color:#fff">${escapeHtml(a.name)} <span style="color:#67b4ff;font-size:12px">(${escapeHtml(a.poste)})</span></div>
         <div class="cmp-row"><span>${a.mj}</span><span style="color:var(--muted);font-size:12px">Matchs</span><span>${a.tit} tit.</span></div>
         <div class="cmp-row"><span>${a.buts}B / ${a.passes}P</span><span style="color:var(--muted);font-size:12px">Décisif</span><span>${a.passesCles} clés</span></div>
         <div class="cmp-row"><span>${a.avgNote ? a.avgNote.toFixed(2)+'/10' : '—'}</span><span style="color:var(--muted);font-size:12px">Note moy.</span><span>${a.yellow}J / ${a.red}R</span></div>
       </div>
       <div class="cmp-card">
-        <div style="font-weight:800;margin-bottom:8px;color:#fff">${b.name} <span style="color:#67b4ff;font-size:12px">(${b.poste})</span></div>
+        <div style="font-weight:800;margin-bottom:8px;color:#fff">${escapeHtml(b.name)} <span style="color:#67b4ff;font-size:12px">(${escapeHtml(b.poste)})</span></div>
         <div class="cmp-row"><span>${b.mj}</span><span style="color:var(--muted);font-size:12px">Matchs</span><span>${b.tit} tit.</span></div>
         <div class="cmp-row"><span>${b.buts}B / ${b.passes}P</span><span style="color:var(--muted);font-size:12px">Décisif</span><span>${b.passesCles} clés</span></div>
         <div class="cmp-row"><span>${b.avgNote ? b.avgNote.toFixed(2)+'/10' : '—'}</span><span style="color:var(--muted);font-size:12px">Note moy.</span><span>${b.yellow}J / ${b.red}R</span></div>
@@ -2066,7 +1896,6 @@ function renderPlayerComparator() {
   `;
 }
 
-// Gestion de la composition dédiée par match
 function ensureMatchCompo(m) {
   if (!m) return { system: '4-2-3-1', slots: {} };
   if (!m.compo) {
@@ -2110,7 +1939,7 @@ function renderCompo() {
     }
     const optHtml = m => {
       const cnt = getCompoStarterCount(m);
-      return `<option value="${m.id}">${m.date.slice(0,10)} · vs ${m.opponent} (${cnt}/11)</option>`;
+      return `<option value="${escapeHtml(m.id)}">${escapeHtml((m.date || '').slice(0,10))} · vs ${escapeHtml(m.opponent)} (${cnt}/11)</option>`;
     };
     matchSel.innerHTML =
       (upcoming.length ? `<optgroup label="Matchs à venir">${upcoming.map(optHtml).join('')}</optgroup>` : '') +
@@ -2129,14 +1958,13 @@ function renderCompo() {
   const playerOpts = '<option value="">— Choisir un joueur —</option>' +
     activePlayers.map(p => {
       const grpTag = p.groupe === 'Groupe 5' ? 'G5' : 'Hors G5';
-      const dispTag = p.dispo === 'Suspendu J12' ? ' [SUSP J12]' : '';
-      return `<option value="${p.id}">${p.name} (${grpTag} · ${p.poste1}${p.num ? ' · #'+p.num : ''})${dispTag}</option>`;
+      return `<option value="${escapeHtml(p.id)}">${escapeHtml(p.name)} (${grpTag} · ${escapeHtml(p.poste1)}${p.num ? ' · #'+escapeHtml(p.num) : ''})</option>`;
     }).join('');
 
   selBox.innerHTML = layout.map((pos, idx) => `
     <div class="compo-row">
-      <strong style="font-size:11.5px;color:#9fc7f3">${pos.role}</strong>
-      <span class="num-pill">${pos.num}</span>
+      <strong style="font-size:11.5px;color:#9fc7f3">${escapeHtml(pos.role)}</strong>
+      <span class="num-pill">${escapeHtml(pos.num)}</span>
       <select class="compo-slot-select" data-slot-idx="${idx}">${playerOpts}</select>
     </div>
   `).join('');
@@ -2172,8 +2000,8 @@ function renderPitchNodes() {
     const numDisp = p && p.num ? p.num : pos.num;
     return `
       <div class="pitch-node ${pos.isGk ? 'is-gk' : ''}" style="left:${coords[0]}%;top:${coords[1]}%">
-        <div class="pitch-dot">${numDisp}</div>
-        <div class="pitch-lbl">${label}</div>
+        <div class="pitch-dot">${escapeHtml(numDisp)}</div>
+        <div class="pitch-lbl">${escapeHtml(label)}</div>
       </div>
     `;
   }).join('');
@@ -2192,8 +2020,8 @@ function renderMatchesList(containerId = 'fullMatchList', limit = 99) {
     const resCls = isUp ? 'res-A' : (m.goalsFor > m.goalsAgainst ? 'res-V' : (m.goalsFor === m.goalsAgainst ? 'res-N' : 'res-D'));
     const resTxt = isUp ? 'À VENIR' : `${m.goalsFor} - ${m.goalsAgainst}`;
     const motmPlayer = state.masterPlayers.find(p => p.id === m.motm);
-    const homeTeam = m.venue === 'Domicile' ? 'MOS3R FC 5' : m.opponent;
-    const awayTeam = m.venue === 'Domicile' ? m.opponent : 'MOS3R FC 5';
+    const homeTeam = m.venue === 'Domicile' ? CLUB_SHORT_NAME : m.opponent;
+    const awayTeam = m.venue === 'Domicile' ? m.opponent : CLUB_SHORT_NAME;
     const starterCnt = getCompoStarterCount(m);
     const compoBadge = isUp
       ? (starterCnt > 0 ? `<span class="mini-tag" style="border-color:#24c878;color:#7ff2b5">Compo : ${starterCnt}/11</span>` : `<span class="mini-tag" style="border-color:#f3c84b;color:#ffe28a">Compo à faire</span>`)
@@ -2201,31 +2029,38 @@ function renderMatchesList(containerId = 'fullMatchList', limit = 99) {
     return `
       <div class="match-card">
         <div class="match-meta">
-          <strong>${m.date}</strong>
-          <span>${m.journey}</span>
+          <strong>${escapeHtml(m.date)}</strong>
+          <span>${escapeHtml(m.journey)}</span>
         </div>
         <div>
           <div class="score-line">
-            <span class="team-name">${homeTeam}</span>
+            <span class="team-name">${escapeHtml(homeTeam)}</span>
             <span class="score-pill ${resCls}">${resTxt}</span>
-            <span class="team-name">${awayTeam}</span>
+            <span class="team-name">${escapeHtml(awayTeam)}</span>
           </div>
           <div class="match-tags">
-            <span class="mini-tag">${m.venue}</span>
+            <span class="mini-tag">${escapeHtml(m.venue)}</span>
             <span class="mini-tag">${(m.period || 'avant') === 'avant' ? 'Phase Aller' : 'Phase Retour'}</span>
             ${compoBadge}
-            ${motmPlayer ? `<span class="mini-tag">⭐ HDM : ${motmPlayer.name}</span>` : ''}
-            ${m.coachNote ? `<span class="mini-tag">${m.coachNote}</span>` : ''}
+            ${motmPlayer ? `<span class="mini-tag">⭐ HDM : ${escapeHtml(motmPlayer.name)}</span>` : ''}
+            ${m.coachNote ? `<span class="mini-tag">${escapeHtml(m.coachNote)}</span>` : ''}
           </div>
         </div>
         <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">
-          ${isUp ? `<button class="btn primary sm" onclick="openMatchCompo('${m.id}')">Faire la compo</button>` : ''}
-          <button class="btn sm edit-only-btn" onclick="openMatchInEditor('${m.id}')">Saisir / Modifier</button>
+          ${isUp ? `<button class="btn primary sm js-match-compo" data-mid="${escapeHtml(m.id)}">Faire la compo</button>` : ''}
+          <button class="btn sm edit-only-btn js-match-edit" data-mid="${escapeHtml(m.id)}">Saisir / Modifier</button>
         </div>
       </div>
     `;
   }).join('');
 }
+
+document.getElementById('fullMatchList')?.addEventListener('click', e => {
+  const compoBtn = e.target.closest('.js-match-compo');
+  if (compoBtn) { openMatchCompo(compoBtn.dataset.mid); return; }
+  const editBtn = e.target.closest('.js-match-edit');
+  if (editBtn) { openMatchInEditor(editBtn.dataset.mid); }
+});
 
 function openMatchInEditor(matchId) {
   editingMatchId = matchId;
@@ -2235,50 +2070,52 @@ function openMatchInEditor(matchId) {
 
 function renderEditorSelect() {
   const sel = document.getElementById('editorMatchSelect');
+  const delBtn = document.getElementById('deleteMatchBtn');
   if (!sel) return;
   const matches = getActiveSeason().matches || [];
-  if (!matches.length) {
-    sel.innerHTML = '<option value="">Aucun match</option>';
-    const tbody = document.getElementById('editorPlayersTbody');
-    if (tbody) tbody.innerHTML = '<tr><td colspan="8" style="color:var(--muted)">Aucun match pour cette saison.</td></tr>';
-    return;
-  }
-  sel.innerHTML = matches.map(m => `<option value="${m.id}">${m.date.slice(0,10)} · ${m.opponent} (${m.status === 'played' ? m.goalsFor+'-'+m.goalsAgainst : 'À venir'})</option>`).join('');
-  if (!matches.some(m => m.id === editingMatchId)) {
-    editingMatchId = matches[0]?.id || '';
-  }
-  sel.value = editingMatchId;
-  loadMatchIntoEditor(editingMatchId);
+  const exists = matches.some(m => m.id === editingMatchId);
+  if (!editingMatchId && matches.length) editingMatchId = matches[0].id;
+
+  sel.innerHTML =
+    `<option value="__new__">+ Nouveau match</option>` +
+    matches.map(m => `<option value="${escapeHtml(m.id)}">${escapeHtml((m.date || '').slice(0,10))} · ${escapeHtml(m.opponent)} (${m.status === 'played' ? m.goalsFor+'-'+m.goalsAgainst : 'À venir'})</option>`).join('');
+
+  sel.value = exists ? editingMatchId : '__new__';
+  if (delBtn) delBtn.style.display = exists ? 'inline-flex' : 'none';
+  loadMatchIntoEditor(exists ? editingMatchId : null);
 }
 
 function loadMatchIntoEditor(matchId) {
-  const m = (getActiveSeason().matches || []).find(x => x.id === matchId);
-  if (!m) return;
-  document.getElementById('edJourney').value = m.journey || '';
-  document.getElementById('edDate').value = m.date || '';
-  document.getElementById('edOpponent').value = m.opponent || '';
-  document.getElementById('edVenue').value = m.venue || 'Domicile';
-  document.getElementById('edPeriod').value = m.period || 'avant';
-  document.getElementById('edStatus').value = m.status || 'played';
-  document.getElementById('edGoalsFor').value = m.goalsFor ?? 0;
-  document.getElementById('edGoalsAgainst').value = m.goalsAgainst ?? 0;
-  document.getElementById('edCoachNote').value = m.coachNote || '';
+  const m = matchId ? (getActiveSeason().matches || []).find(x => x.id === matchId) : null;
+  document.getElementById('edJourney').value = m?.journey || '';
+  document.getElementById('edDate').value = m?.date || new Date().toLocaleDateString('fr-FR');
+  document.getElementById('edOpponent').value = m?.opponent || '';
+  document.getElementById('edVenue').value = m?.venue || 'Domicile';
+  document.getElementById('edPeriod').value = m?.period || 'avant';
+  document.getElementById('edStatus').value = m?.status || 'played';
+  document.getElementById('edGoalsFor').value = m?.goalsFor ?? 0;
+  document.getElementById('edGoalsAgainst').value = m?.goalsAgainst ?? 0;
+  document.getElementById('edCoachNote').value = m?.coachNote || '';
 
   const activePlayers = getActivePlayers();
   const motmSel = document.getElementById('edMotm');
   if (motmSel) {
-    motmSel.innerHTML = '<option value="">— Aucun —</option>' + activePlayers.map(p => `<option value="${p.id}">${p.name}</option>`).join('');
-    motmSel.value = m.motm || '';
+    motmSel.innerHTML = '<option value="">— Aucun —</option>' + activePlayers.map(p => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.name)}</option>`).join('');
+    motmSel.value = m?.motm || '';
   }
 
   const tbody = document.getElementById('editorPlayersTbody');
   if (!tbody) return;
+  if (!activePlayers.length) {
+    tbody.innerHTML = '<tr><td colspan="8" style="color:var(--muted)">Ajoutez des joueurs dans l\'onglet Effectif pour saisir leurs notes.</td></tr>';
+    return;
+  }
   tbody.innerHTML = activePlayers.map(p => {
-    const r = (m.records || {})[p.id] || { role:'abs', note:'', goals:0, assists:0, keyPasses:0, yellow:0, red:0 };
+    const r = (m?.records || {})[p.id] || { role:'abs', note:'', goals:0, assists:0, keyPasses:0, yellow:0, red:0 };
     const posteLbl = (p.poste1 || '') + (p.poste2 ? ' / ' + p.poste2 : '');
     return `
-      <tr data-ed-pid="${p.id}">
-        <td><strong>${p.name}</strong>${posteLbl ? ` <small style="color:var(--muted)">(${posteLbl})</small>` : ''}</td>
+      <tr data-ed-pid="${escapeHtml(p.id)}">
+        <td><strong>${escapeHtml(p.name)}</strong>${posteLbl ? ` <small style="color:var(--muted)">(${escapeHtml(posteLbl)})</small>` : ''}</td>
         <td>
           <select class="ed-role">
             <option value="abs" ${r.role === 'abs' ? 'selected' : ''}>Absent</option>
@@ -2286,12 +2123,12 @@ function loadMatchIntoEditor(matchId) {
             <option value="remp" ${r.role === 'remp' ? 'selected' : ''}>Remplaçant</option>
           </select>
         </td>
-        <td><input type="number" class="ed-note" min="0" max="10" step="0.5" value="${r.note ?? ''}" placeholder="—"></td>
-        <td><input type="number" class="ed-goals" min="0" value="${r.goals ?? 0}"></td>
-        <td><input type="number" class="ed-assists" min="0" value="${r.assists ?? 0}"></td>
-        <td><input type="number" class="ed-kp" min="0" value="${r.keyPasses ?? 0}"></td>
-        <td><input type="number" class="ed-yellow" min="0" max="2" value="${r.yellow ?? 0}"></td>
-        <td><input type="number" class="ed-red" min="0" max="1" value="${r.red ?? 0}"></td>
+        <td><input type="number" class="ed-note" min="0" max="10" step="0.5" value="${escapeHtml(r.note ?? '')}" placeholder="—"></td>
+        <td><input type="number" class="ed-goals" min="0" value="${Number(r.goals ?? 0)}"></td>
+        <td><input type="number" class="ed-assists" min="0" value="${Number(r.assists ?? 0)}"></td>
+        <td><input type="number" class="ed-kp" min="0" value="${Number(r.keyPasses ?? 0)}"></td>
+        <td><input type="number" class="ed-yellow" min="0" max="2" value="${Number(r.yellow ?? 0)}"></td>
+        <td><input type="number" class="ed-red" min="0" max="1" value="${Number(r.red ?? 0)}"></td>
       </tr>
     `;
   }).join('');
@@ -2302,21 +2139,20 @@ document.getElementById('exportCsvBtn')?.addEventListener('click', () => {
   computePlayerStats().forEach(p => {
     rows.push([p.name, p.groupe, p.poste1, p.poste2, p.num, p.mj, p.tit, p.remp, p.buts, p.passes, p.passesCles, p.yellow, p.red, p.avgNote ? p.avgNote.toFixed(2) : '', p.dispo, p.obs || '']);
   });
-  const csv = rows.map(r => r.join(';')).join('\n');
-  const blob = new Blob([csv], { type:'text/csv;charset=utf-8;' });
+  const csv = rows.map(r => r.map(csvCell).join(';')).join('\r\n');
+  const blob = new Blob(['\uFEFF' + csv], { type:'text/csv;charset=utf-8;' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = 'stats-mos3r-fc5.csv';
+  a.download = `stats-jmi-${state.activeSeasonId}.csv`;
   a.click();
   showToast('Export CSV généré !');
 });
 
-// Export / Import de sauvegarde JSON
 document.getElementById('exportJsonBtn')?.addEventListener('click', () => {
   const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = `sauvegarde-mos3r-fc5-${new Date().toISOString().slice(0,10)}.json`;
+  a.download = `sauvegarde-jmi-${new Date().toISOString().slice(0,10)}.json`;
   a.click();
   showToast('Sauvegarde JSON téléchargée !');
 });
@@ -2337,13 +2173,13 @@ document.getElementById('importJsonInput')?.addEventListener('change', e => {
         showToast('Sauvegarde multi-saisons importée !');
       } else if (parsed.players && parsed.matches && parsed.standings) {
         state = {
-          activeSeasonId: '2026-2027',
+          activeSeasonId: DEFAULT_SEASON_ID,
           masterPlayers: parsed.players,
           masterClubs: parsed.standings.map(t => ({ name: t.name, isUs: !!t.isUs, logo: t.logo || ['#1c82f2','#0f172a'] })),
           seasons: {
-            '2026-2027': {
-              label: '2026-2027',
-              division: 'Senior D5 · Poule G',
+            [DEFAULT_SEASON_ID]: {
+              label: DEFAULT_SEASON_ID,
+              division: DEFAULT_DIVISION,
               playerIds: parsed.players.map(p => p.id),
               matches: parsed.matches,
               standings: parsed.standings,
@@ -2353,7 +2189,7 @@ document.getElementById('importJsonInput')?.addEventListener('change', e => {
         };
         saveState();
         renderAll();
-        showToast('Ancienne sauvegarde convertie en multi-saisons !');
+        showToast('Sauvegarde convertie en multi-saisons !');
       } else {
         showToast('Fichier JSON invalide.');
       }
@@ -2365,7 +2201,6 @@ document.getElementById('importJsonInput')?.addEventListener('change', e => {
   reader.readAsText(file);
 });
 
-// Mode Lecture seule (pour partager sans modification)
 function setReadonly(on) {
   document.body.classList.toggle('readonly-mode', on);
   const editorView = document.getElementById('view-editor');
@@ -2383,7 +2218,6 @@ if (new URLSearchParams(window.location.search).get('readonly') === '1') {
   setReadonly(true);
 }
 
-// Navigation onglets, période et tri classement
 document.querySelectorAll('.nav-tab').forEach(btn => {
   btn.addEventListener('click', () => switchView(btn.dataset.view));
 });
@@ -2411,12 +2245,12 @@ document.getElementById('statsScopeSelect')?.addEventListener('change', e => {
 });
 document.getElementById('seasonSelect')?.addEventListener('change', e => {
   state.activeSeasonId = e.target.value;
+  editingMatchId = '';
   saveState();
   renderAll();
   showToast('Saison chargée : ' + state.activeSeasonId);
 });
 
-// Logique de la modale "+ Nouvelle saison"
 function renderNewSeasonChecklists() {
   const active = getActiveSeason();
   const activeClubNames = new Set((active.standings || []).map(t => t.name.toUpperCase()));
@@ -2427,7 +2261,7 @@ function renderNewSeasonChecklists() {
     clubsBox.innerHTML = state.masterClubs.map((c, idx) => `
       <label class="check-item">
         <input type="checkbox" class="ns-club-chk" value="${idx}" ${activeClubNames.has(c.name.toUpperCase()) || c.isUs ? 'checked' : ''}>
-        <span>${c.name}</span>
+        <span>${escapeHtml(c.name)}</span>
       </label>
     `).join('');
   }
@@ -2436,8 +2270,8 @@ function renderNewSeasonChecklists() {
   if (playersBox) {
     playersBox.innerHTML = state.masterPlayers.map(p => `
       <label class="check-item">
-        <input type="checkbox" class="ns-player-chk" value="${p.id}" ${activePlayerIds.has(p.id) ? 'checked' : ''}>
-        <span>${p.name} <small style="color:var(--muted)">(${p.poste1 || '?'})</small></span>
+        <input type="checkbox" class="ns-player-chk" value="${escapeHtml(p.id)}" ${activePlayerIds.has(p.id) ? 'checked' : ''}>
+        <span>${escapeHtml(p.name)} <small style="color:var(--muted)">(${escapeHtml(p.poste1 || '?')})</small></span>
       </label>
     `).join('');
   }
@@ -2452,7 +2286,7 @@ function openNewSeasonModal() {
   if (labelInput) {
     labelInput.value = match ? `${Number(match[1]) + 1}-${Number(match[2]) + 1}` : '2027-2028';
   }
-  if (divInput) divInput.value = getActiveSeason().division || 'Senior D5 · Poule G';
+  if (divInput) divInput.value = getActiveSeason().division || DEFAULT_DIVISION;
   renderNewSeasonChecklists();
   modal.classList.add('open');
 }
@@ -2482,7 +2316,7 @@ document.getElementById('nsAddClubBtn')?.addEventListener('click', () => {
   const name = (inp?.value || '').trim().toUpperCase();
   if (!name) return;
   if (!state.masterClubs.some(c => c.name.toUpperCase() === name)) {
-    state.masterClubs.push({ name, isUs: false, logo: ['#1c82f2', '#0f172a'] });
+    state.masterClubs.push({ name, isUs: isUsClubName(name), logo: ['#1c82f2', '#0f172a'] });
     saveState();
   }
   inp.value = '';
@@ -2491,6 +2325,22 @@ document.getElementById('nsAddClubBtn')?.addEventListener('click', () => {
   const last = chks[chks.length - 1];
   if (last) last.checked = true;
   showToast('Club ajouté au vivier permanent !');
+});
+
+document.getElementById('addPlayerBtn')?.addEventListener('click', () => {
+  const name = window.prompt('Nom du joueur :');
+  if (!name || !name.trim()) return;
+  const poste1 = (window.prompt('Poste principal (ex: BU, MC, DC...) :', 'MC') || 'MC').trim().toUpperCase();
+  const groupe = window.prompt('Groupe (Groupe 5 ou Hors Groupe 5) :', 'Groupe 5') || 'Groupe 5';
+  const id = 'p_' + Date.now();
+  const player = { id, name: name.trim(), groupe, poste1, poste2:'', num:'', dispo:'Disponible', obs:'' };
+  state.masterPlayers.push(player);
+  const season = getActiveSeason();
+  season.playerIds = Array.from(new Set([...(season.playerIds || []), id]));
+  selectedPlayerId = id;
+  saveState();
+  renderAll();
+  showToast(`${player.name} ajouté à l'effectif.`);
 });
 
 document.getElementById('nsAddPlayerBtn')?.addEventListener('click', () => {
@@ -2521,7 +2371,7 @@ document.getElementById('nsAddPlayerBtn')?.addEventListener('click', () => {
 
 document.getElementById('confirmNewSeasonBtn')?.addEventListener('click', () => {
   const label = (document.getElementById('nsLabel')?.value || '').trim();
-  const division = (document.getElementById('nsDivision')?.value || '').trim() || 'Senior D5 · Poule G';
+  const division = (document.getElementById('nsDivision')?.value || '').trim() || DEFAULT_DIVISION;
   if (!label) { showToast('Veuillez saisir un nom de saison.'); return; }
   if (state.seasons[label]) { showToast('Cette saison existe déjà.'); return; }
 
@@ -2542,11 +2392,13 @@ document.getElementById('confirmNewSeasonBtn')?.addEventListener('click', () => 
     compo: { system:'4-2-3-1', slots:{} }
   };
   state.activeSeasonId = label;
+  editingMatchId = '';
   saveState();
   closeNewSeasonModal();
   renderAll();
   showToast(`Saison ${label} créée ! La saison précédente est archivée.`);
 });
+
 document.getElementById('compoMatchSelect')?.addEventListener('change', e => {
   selectedCompoMatchId = e.target.value;
   renderCompo();
@@ -2577,20 +2429,39 @@ document.getElementById('clearCompoBtn')?.addEventListener('click', () => {
   showToast('Composition réinitialisée pour ce match.');
 });
 document.getElementById('editorMatchSelect')?.addEventListener('change', e => {
-  editingMatchId = e.target.value;
-  loadMatchIntoEditor(editingMatchId);
+  const val = e.target.value;
+  editingMatchId = val === '__new__' ? '' : val;
+  document.getElementById('deleteMatchBtn').style.display = val === '__new__' ? 'none' : 'inline-flex';
+  loadMatchIntoEditor(editingMatchId || null);
+});
+document.getElementById('deleteMatchBtn')?.addEventListener('click', () => {
+  const season = getActiveSeason();
+  const idx = (season.matches || []).findIndex(x => x.id === editingMatchId);
+  if (idx === -1) return;
+  if (!window.confirm('Supprimer définitivement ce match ?')) return;
+  season.matches.splice(idx, 1);
+  editingMatchId = '';
+  saveState();
+  renderAll();
+  showToast('Match supprimé.');
 });
 document.getElementById('saveMatchBtn')?.addEventListener('click', () => {
-  const m = (getActiveSeason().matches || []).find(x => x.id === editingMatchId);
-  if (!m) return;
-  m.journey = document.getElementById('edJourney').value.trim();
-  m.date = document.getElementById('edDate').value.trim();
-  m.opponent = document.getElementById('edOpponent').value.trim();
+  const season = getActiveSeason();
+  season.matches = season.matches || [];
+  let m = editingMatchId ? season.matches.find(x => x.id === editingMatchId) : null;
+  if (!m) {
+    m = { id: 'm_' + Date.now(), records: {} };
+    season.matches.unshift(m);
+    editingMatchId = m.id;
+  }
+  m.journey = document.getElementById('edJourney').value.trim() || 'Match JMI';
+  m.date = document.getElementById('edDate').value.trim() || new Date().toLocaleDateString('fr-FR');
+  m.opponent = document.getElementById('edOpponent').value.trim() || 'Adversaire';
   m.venue = document.getElementById('edVenue').value;
   m.period = document.getElementById('edPeriod').value;
   m.status = document.getElementById('edStatus').value;
-  m.goalsFor = Number(document.getElementById('edGoalsFor').value || 0);
-  m.goalsAgainst = Number(document.getElementById('edGoalsAgainst').value || 0);
+  m.goalsFor = Math.max(0, Number(document.getElementById('edGoalsFor').value || 0));
+  m.goalsAgainst = Math.max(0, Number(document.getElementById('edGoalsAgainst').value || 0));
   m.motm = document.getElementById('edMotm').value;
   m.coachNote = document.getElementById('edCoachNote').value.trim();
   const records = {};
@@ -2601,12 +2472,12 @@ document.getElementById('saveMatchBtn')?.addEventListener('click', () => {
     const noteRaw = tr.querySelector('.ed-note').value;
     records[pid] = {
       role,
-      note: noteRaw === '' ? null : Number(noteRaw),
-      goals: Number(tr.querySelector('.ed-goals').value || 0),
-      assists: Number(tr.querySelector('.ed-assists').value || 0),
-      keyPasses: Number(tr.querySelector('.ed-kp').value || 0),
-      yellow: Number(tr.querySelector('.ed-yellow').value || 0),
-      red: Number(tr.querySelector('.ed-red').value || 0)
+      note: noteRaw === '' ? null : Math.min(10, Math.max(0, Number(noteRaw))),
+      goals: Math.max(0, Number(tr.querySelector('.ed-goals').value || 0)),
+      assists: Math.max(0, Number(tr.querySelector('.ed-assists').value || 0)),
+      keyPasses: Math.max(0, Number(tr.querySelector('.ed-kp').value || 0)),
+      yellow: Math.max(0, Number(tr.querySelector('.ed-yellow').value || 0)),
+      red: Math.max(0, Number(tr.querySelector('.ed-red').value || 0))
     };
   });
   m.records = records;
@@ -2614,77 +2485,24 @@ document.getElementById('saveMatchBtn')?.addEventListener('click', () => {
   renderAll();
   showToast('Match enregistré avec succès !');
 });
-document.getElementById('newMatchFromListBtn')?.addEventListener('click', () => switchView('editor'));
-document.getElementById('openNewMatchBtn')?.addEventListener('click', () => switchView('editor'));
+function startNewMatchEditor() {
+  editingMatchId = '';
+  renderEditorSelect();
+  switchView('editor');
+}
+document.getElementById('newMatchFromListBtn')?.addEventListener('click', startNewMatchEditor);
+document.getElementById('openNewMatchBtn')?.addEventListener('click', startNewMatchEditor);
 document.getElementById('resetDemoBtn')?.addEventListener('click', () => {
   localStorage.removeItem(STORAGE_KEY);
   localStorage.removeItem(SORT_STORAGE_KEY);
   sortState = { col: 'avgNote', dir: 'desc' };
-  if (typeof syncSortHeadersUI === 'function') syncSortHeadersUI();
+  editingMatchId = '';
+  syncSortHeadersUI();
   state = buildInitialState();
   saveState();
   renderAll();
-  showToast('Données officielles rechargées !');
+  showToast('Prototype JMI réinitialisé !');
 });
-
-// --- Tri du tableau joueurs avec persistance localStorage ---
-function getPlayerSortValue(p, col) {
-  if (col === 'cartons' || col === 'yellow') return (Number(p.yellow || 0) * 10) + Number(p.red || 0);
-  return p[col] ?? 0;
-}
-
-function syncSortHeadersUI() {
-  document.querySelectorAll('#playersTable th[data-sort]').forEach(h => {
-    h.dataset.order = h.dataset.sort === sortState.col ? sortState.dir : '';
-  });
-}
-
-// Améliore renderPlayersTable pour gérer aussi la colonne cartons
-const _origRenderPlayersTable = renderPlayersTable;
-renderPlayersTable = function() {
-  const tbody = document.getElementById('playersTbody');
-  if (!tbody) return;
-  const q = (document.getElementById('playerSearch')?.value || '').toLowerCase();
-  const gf = document.getElementById('groupFilter')?.value || 'all';
-  const list = computePlayerStats()
-    .filter(p => gf === 'all' || p.groupe === gf)
-    .filter(p => !q || p.name.toLowerCase().includes(q) || p.poste.toLowerCase().includes(q) || (p.groupe || '').toLowerCase().includes(q))
-    .sort((a, b) => {
-      const va = getPlayerSortValue(a, sortState.col);
-      const vb = getPlayerSortValue(b, sortState.col);
-      if (typeof va === 'string' || typeof vb === 'string') {
-        const cmp = String(va).localeCompare(String(vb), 'fr', { sensitivity: 'base' });
-        return sortState.dir === 'asc' ? cmp : -cmp;
-      }
-      return sortState.dir === 'asc' ? Number(va) - Number(vb) : Number(vb) - Number(va);
-    });
-  tbody.innerHTML = list.map(p => {
-    const grpCls = p.groupe === 'Groupe 5' ? 'grp-g5' : 'grp-hors';
-    const dispoCls = (p.dispo || 'Disponible').includes('Suspendu') ? 'dispo-susp' : 'dispo-ok';
-    return `
-      <tr data-pid="${p.id}" style="cursor:pointer">
-        <td><strong>${p.name}</strong></td>
-        <td><span class="grp-badge ${grpCls}">${p.groupe || 'À confirmer'}</span></td>
-        <td>${p.poste1 || '—'}</td>
-        <td>${p.poste2 || '—'}</td>
-        <td>${p.num ? `<span class="num-pill">${p.num}</span>` : '<span style="color:var(--muted)">—</span>'}</td>
-        <td>${p.mj}</td><td>${p.tit}</td><td>${p.remp}</td>
-        <td>${p.buts}</td><td>${p.passes}</td><td>${p.passesCles}</td>
-        <td>${p.yellow} / ${p.red}</td>
-        <td>${noteBadgeHtml(p.avgNote)}</td>
-        <td><span class="dispo-badge ${dispoCls}">${p.dispo || 'Disponible'}</span></td>
-        <td>${p.trend === 'up' ? '📈' : (p.trend === 'down' ? '📉' : '➡️')}</td>
-      </tr>
-    `;
-  }).join('');
-  tbody.querySelectorAll('tr[data-pid]').forEach(tr => {
-    tr.addEventListener('click', () => {
-      selectedPlayerId = tr.dataset.pid;
-      renderPlayerDetail();
-    });
-  });
-  syncSortHeadersUI();
-};
 
 document.querySelectorAll('#playersTable th[data-sort]').forEach(th => {
   th.addEventListener('click', () => {
@@ -2701,7 +2519,6 @@ document.querySelectorAll('#playersTable th[data-sort]').forEach(th => {
   });
 });
 
-// --- Import rapide myFFF ---
 const myfffBox = document.getElementById('myfffImportBox');
 const myfffText = document.getElementById('myfffRawText');
 
@@ -2737,7 +2554,7 @@ function applyMyFFFStandingsUpdate(season, parsed) {
   const upsertClub = (name, gf, ga) => {
     let team = season.standings.find(t => normalizeTeamName(t.name) === name);
     if (!team) {
-      team = { name, g: 0, n: 0, p: 0, bp: 0, bc: 0, pen: 0, isUs: name.includes('MOS3R'), prog: 0, form: [], logo: ['#1c82f2', '#0f172a'] };
+      team = { name, g: 0, n: 0, p: 0, bp: 0, bc: 0, pen: 0, isUs: isUsClubName(name), prog: 0, form: [], logo: ['#1c82f2', '#0f172a'] };
       season.standings.push(team);
     }
     team.bp = Number(team.bp || 0) + gf;
@@ -2761,7 +2578,7 @@ document.getElementById('parseMyFFFBtn')?.addEventListener('click', () => {
   const season = getActiveSeason();
   applyMyFFFStandingsUpdate(season, parsed);
 
-  const usIsHome = parsed.home.includes('MOS3R');
+  const usIsHome = isUsClubName(parsed.home);
   const opponent = usIsHome ? parsed.away : parsed.home;
   const venue = usIsHome ? 'Domicile' : 'Extérieur';
   const goalsFor = usIsHome ? parsed.homeGoals : parsed.awayGoals;
@@ -2799,7 +2616,6 @@ document.getElementById('parseMyFFFBtn')?.addEventListener('click', () => {
   showToast(`Importé : ${parsed.home} ${parsed.homeGoals}-${parsed.awayGoals} ${parsed.away}`);
 });
 
-// --- Ajout rapide d'une équipe au classement ---
 document.getElementById('addStandingsTeamBtn')?.addEventListener('click', () => {
   const name = window.prompt('Nom de la nouvelle équipe :');
   if (!name) return;
@@ -2810,7 +2626,7 @@ document.getElementById('addStandingsTeamBtn')?.addEventListener('click', () => 
     showToast('Cette équipe est déjà dans le classement.');
     return;
   }
-  season.standings.push({ name: clean, g: 0, n: 0, p: 0, bp: 0, bc: 0, pen: 0, isUs: clean.includes('MOS3R'), prog: 0, form: [], logo: ['#1c82f2', '#0f172a'] });
+  season.standings.push({ name: clean, g: 0, n: 0, p: 0, bp: 0, bc: 0, pen: 0, isUs: isUsClubName(clean), prog: 0, form: [], logo: ['#1c82f2', '#0f172a'] });
   saveState();
   renderAll();
   showToast(`${clean} ajoutée au classement.`);
@@ -2821,4 +2637,3 @@ syncSortHeadersUI();
 </script>
 </body>
 </html>
-  
