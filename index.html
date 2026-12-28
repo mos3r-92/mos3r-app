@@ -2635,5 +2635,21 @@ document.getElementById('addStandingsTeamBtn')?.addEventListener('click', () => 
 renderAll();
 syncSortHeadersUI();
 </script>
-</body>
+<script>
+(function(){
+  if (window.__mos3rPatchLoaded) return;
+  window.__mos3rPatchLoaded = true;
+  const bar = document.createElement('div');
+  bar.style.cssText = 'position:fixed;left:12px;bottom:12px;z-index:200;display:flex;gap:8px;align-items:center;background:#0e1f33;border:1px solid #4da3ff;color:#edf5ff;padding:8px 12px;border-radius:12px;font:700 12px/1.2 Inter,sans-serif;box-shadow:0 10px 24px #0008';
+  bar.innerHTML = '<span>MOS3R Patch</span><select id="mos3rRoleQuick" style="background:#081321;color:#fff;border:1px solid #3b638f;border-radius:8px;padding:4px 8px"><option value="president">Président (JMI)</option><option value="admin">Admin</option><option value="coach">Coach</option><option value="joueur">Joueur</option></select><button id="mos3rCopyBilanQuick" style="background:#1fa968;color:#fff;border:0;border-radius:8px;padding:5px 9px;cursor:pointer;font-weight:700">Copier bilan</button>';
+  document.body.appendChild(bar);
+  document.getElementById('mos3rRoleQuick').addEventListener('change', e => {
+    document.body.classList.toggle('role-joueur', e.target.value === 'joueur');
+  });
+  document.getElementById('mos3rCopyBilanQuick').addEventListener('click', () => {
+    const txt = document.getElementById('weekendBilanPreview')?.value || 'Bilan MOS3R Club — Groupe 5';
+    navigator.clipboard?.writeText(txt);
+  });
+})();
+</script></body>
 </html>
