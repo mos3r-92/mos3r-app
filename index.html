@@ -258,6 +258,7 @@ main{max-width:1280px;margin:auto;padding:22px 16px 46px}
 }
 .dispo-ok{background:rgba(36,200,120,.18);color:#86efac;border:1px solid rgba(36,200,120,.4)}
 .dispo-susp{background:rgba(229,72,77,.2);color:#fca5a5;border:1px solid rgba(229,72,77,.45)}
+.dispo-warn{background:rgba(243,200,75,.18);color:#fde68a;border:1px solid rgba(243,200,75,.45)}
 
 .num-pill{
   display:inline-grid;
@@ -439,6 +440,32 @@ input:focus,select:focus,textarea:focus{outline:2px solid #59a8ff;border-color:#
 }
 .compo-row:last-child{border-bottom:0}
 
+/* Présences & Messages */
+.pres-kpi-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
+  margin-bottom:14px;
+}
+.pres-msg-area{
+  width:100%;
+  min-height:145px;
+  resize:vertical;
+  line-height:1.5;
+  margin-top:8px;
+}
+.pres-hist-item{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  padding:8px 10px;
+  background:#0a1829;
+  border:1px solid #243e5c;
+  border-radius:9px;
+  font-size:12.5px;
+}
+
 /* Toast */
 .toast{
   position:fixed;
@@ -462,11 +489,12 @@ input:focus,select:focus,textarea:focus{outline:2px solid #59a8ff;border-color:#
 
 @media(max-width:1024px){
   .kpi-grid{grid-template-columns:repeat(3,1fr)}
+  .pres-kpi-grid{grid-template-columns:repeat(2,1fr)}
   .grid-2,.grid-3,.treve-grid,.tactic-layout{grid-template-columns:1fr}
   .form-grid{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:640px){
-  .kpi-grid{grid-template-columns:repeat(2,1fr)}
+  .kpi-grid,.pres-kpi-grid{grid-template-columns:repeat(2,1fr)}
   .match-card{grid-template-columns:1fr;gap:8px}
   .form-grid{grid-template-columns:1fr}
   .nav-tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:8px;-webkit-overflow-scrolling:touch}
@@ -664,6 +692,7 @@ body.readonly-mode #openNewSeasonBtn{display:none !important}
     <button class="nav-tab" role="tab" aria-selected="false" data-view="standings">Classement JMI</button>
     <button class="nav-tab" role="tab" aria-selected="false" data-view="players">Effectif &amp; Stats Joueurs</button>
     <button class="nav-tab" role="tab" aria-selected="false" data-view="compo">Compo &amp; Tactique</button>
+    <button class="nav-tab" role="tab" aria-selected="false" data-view="presences">Présences &amp; Dispos</button>
     <button class="nav-tab" role="tab" aria-selected="false" data-view="matches">Matchs &amp; Résultats</button>
     <button class="nav-tab" role="tab" aria-selected="false" data-view="editor">Saisir / Modifier un match</button>
   </nav>
@@ -889,6 +918,89 @@ body.readonly-mode #openNewSeasonBtn{display:none !important}
     </div>
   </section>
 
+  <!-- NOUVEL ONGLET PRÉSENCES & DISPOS -->
+  <section class="view" id="view-presences">
+    <div class="panel" style="margin-bottom:16px">
+      <div class="panel-head">
+        <div>
+          <h2>Présences Entraînement &amp; Disponibilités Week-end</h2>
+          <small>Cochez les statuts de la séance et générez vos messages WhatsApp automatiquement</small>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          <button class="btn success sm edit-only-btn" id="presSaveBtn">Enregistrer la séance</button>
+        </div>
+      </div>
+
+      <div class="form-grid" style="grid-template-columns:160px 190px 1fr">
+        <div class="field">
+          <label for="presDate">Date</label>
+          <input type="date" id="presDate">
+        </div>
+        <div class="field">
+          <label for="presType">Type</label>
+          <select id="presType">
+            <option value="Entraînement">Entraînement</option>
+            <option value="Match week-end">Match week-end</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="presLabel">Détail / Match du week-end</label>
+          <input type="text" id="presLabel" placeholder="Ex: J12 vs Seyssuel (Dim 14h30)">
+        </div>
+      </div>
+
+      <div class="pres-kpi-grid" id="presKpis"></div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Joueur</th>
+              <th>Groupe</th>
+              <th>Entraînement</th>
+              <th>Dispo week-end</th>
+              <th>Motif / Note</th>
+              <th>Assiduité</th>
+            </tr>
+          </thead>
+          <tbody id="presTbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>Messages automatiques (WhatsApp / SMS)</h2>
+            <small>Prêt à copier-coller selon vos coches ci-dessus</small>
+          </div>
+          <button class="btn primary sm" id="presCopyMsgBtn">Copier le message</button>
+        </div>
+        <div class="field">
+          <label for="presMsgTemplate">Modèle de message</label>
+          <select id="presMsgTemplate">
+            <option value="training_reminder">Relance présence entraînement</option>
+            <option value="weekend_poll">Sondage dispo match week-end</option>
+            <option value="squad_callup">Convocation (Sélectionnés / Dispos)</option>
+            <option value="staff_summary">Point staff (Absents, Blessés, Incertains)</option>
+          </select>
+        </div>
+        <textarea id="presMsgOutput" class="pres-msg-area" readonly></textarea>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>Historique des séances enregistrées</h2>
+            <small>Cliquez sur une séance pour la recharger</small>
+          </div>
+        </div>
+        <div id="presHistory" style="display:grid;gap:8px"></div>
+      </div>
+    </div>
+  </section>
+
   <section class="view" id="view-matches">
     <div class="panel">
       <div class="panel-head">
@@ -1078,13 +1190,6 @@ function escapeHtml(val) {
     .replace(/'/g, '&#39;');
 }
 
-function csvCell(val) {
-  let s = String(val ?? '');
-  if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
-  if (/[;"\n\r]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
-  return s;
-}
-
 function isUsClubName(name) {
   const clean = String(name || '').toUpperCase().trim();
   if (!clean) return false;
@@ -1113,16 +1218,12 @@ function loadSortState() {
   return { col: 'avgNote', dir: 'desc' };
 }
 function saveSortState() {
-  try {
-    localStorage.setItem(SORT_STORAGE_KEY, JSON.stringify(sortState));
-  } catch (e) {}
+  try { localStorage.setItem(SORT_STORAGE_KEY, JSON.stringify(sortState)); } catch (e) {}
 }
 let sortState = loadSortState();
 let selectedPlayerId = '';
 let editingMatchId = '';
-let editingTeamName = '';
 let currentCompoPhase = 'neutral';
-let selectedCompoMatchId = '';
 let toastTimer = null;
 
 const DEFAULT_PLAYERS = [];
@@ -1244,7 +1345,8 @@ function buildInitialState() {
         playerIds: masterPlayers.map(p => p.id),
         matches: JSON.parse(JSON.stringify(DEFAULT_MATCHES)),
         standings: JSON.parse(JSON.stringify(DEFAULT_STANDINGS)),
-        compo: { system: '4-2-3-1', slots: {} }
+        compo: { system: '4-2-3-1', slots: {} },
+        presences: {}
       }
     }
   };
@@ -1254,7 +1356,9 @@ function getActiveSeason() {
   if (!state.seasons[state.activeSeasonId]) {
     state.activeSeasonId = Object.keys(state.seasons)[0];
   }
-  return state.seasons[state.activeSeasonId];
+  const s = state.seasons[state.activeSeasonId];
+  if (!s.presences) s.presences = {};
+  return s;
 }
 
 function getActivePlayers() {
@@ -1268,9 +1372,7 @@ function loadState() {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
-      if (parsed.seasons && parsed.masterPlayers && parsed.masterClubs) {
-        return parsed;
-      }
+      if (parsed.seasons && parsed.masterPlayers && parsed.masterClubs) return parsed;
     }
     const legacyRaw = localStorage.getItem(LEGACY_KEY);
     if (legacyRaw) {
@@ -1292,7 +1394,8 @@ function loadState() {
               playerIds: leg.players.map(p => p.id),
               matches: leg.matches,
               standings: leg.standings,
-              compo: leg.compo || { system: '4-2-3-1', slots: {} }
+              compo: leg.compo || { system: '4-2-3-1', slots: {} },
+              presences: {}
             }
           }
         };
@@ -1307,9 +1410,7 @@ function loadState() {
 let state = loadState();
 
 function saveState() {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-  } catch (e) {}
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
 }
 
 function showToast(msg) {
@@ -1431,6 +1532,7 @@ function renderAll() {
   renderPlayerDetail();
   renderPlayerComparator();
   renderCompo();
+  renderPresences();
   renderEditorSelect();
 }
 
@@ -1731,6 +1833,138 @@ function renderCompo() {
     </div>`).join('');
 }
 
+/* ====== PRÉSENCES & DISPOS ====== */
+function getPresSessionKey() {
+  const d = document.getElementById('presDate')?.value || new Date().toISOString().slice(0, 10);
+  const t = document.getElementById('presType')?.value || 'Entraînement';
+  return `${d}__${t}`;
+}
+
+function computePlayerAttendance(presences, playerId) {
+  const keys = Object.keys(presences || {}).sort();
+  const entries = keys.map(k => presences[k]?.records?.[playerId]?.train).filter(Boolean);
+  if (!entries.length) return { rate: '—', streak: 0 };
+  const ok = entries.filter(x => x === 'Présent' || x === 'Retard').length;
+  let streak = 0;
+  for (let i = entries.length - 1; i >= 0; i--) {
+    if (entries[i] === 'Absent') streak++;
+    else break;
+  }
+  return { rate: `${Math.round((ok / entries.length) * 100)}%`, streak };
+}
+
+function buildPresenceMessage(players, session) {
+  const tpl = document.getElementById('presMsgTemplate')?.value || 'training_reminder';
+  const date = document.getElementById('presDate')?.value || '';
+  const label = document.getElementById('presLabel')?.value.trim() || 'match du week-end';
+  const recs = session.records || {};
+
+  const byTrain = st => players.filter(p => (recs[p.id]?.train || 'Présent') === st).map(p => p.name);
+  const byWeekend = st => players.filter(p => (recs[p.id]?.weekend || 'Dispo') === st).map(p => p.name);
+
+  if (tpl === 'training_reminder') {
+    return `Salut la team 👋\nRappel entraînement (${date}) : merci de confirmer votre présence (Présent / Retard / Absent / Blessé) ici.\nBonne journée !`;
+  }
+  if (tpl === 'weekend_poll') {
+    return `⚽ Dispos pour ${label} (${date}) :\nMerci de répondre Dispo / Incertain / Indispo avant demain soir pour qu'on fasse le groupe.`;
+  }
+  if (tpl === 'squad_callup') {
+    const selected = [...byWeekend('Sélectionné'), ...byWeekend('Dispo')];
+    return `✅ Groupe pressenti — ${label} (${date}) :\n${selected.length ? selected.map(n => `- ${n}`).join('\n') : '- À compléter'}\nMerci de confirmer votre présence !`;
+  }
+  const abs = byTrain('Absent');
+  const bls = byTrain('Blessé');
+  const inc = byWeekend('Incertain');
+  const ind = byWeekend('Indispo');
+  return `📋 Point staff — ${label} (${date}) :\n- Absents entraînement : ${abs.join(', ') || 'Aucun'}\n- Blessés : ${bls.join(', ') || 'Aucun'}\n- Incertains week-end : ${inc.join(', ') || 'Aucun'}\n- Indispos week-end : ${ind.join(', ') || 'Aucun'}`;
+}
+
+function renderPresences() {
+  const tbody = document.getElementById('presTbody');
+  const kpis = document.getElementById('presKpis');
+  const histBox = document.getElementById('presHistory');
+  const msgOut = document.getElementById('presMsgOutput');
+  const dateInput = document.getElementById('presDate');
+  if (!tbody || !kpis || !histBox || !msgOut) return;
+
+  if (dateInput && !dateInput.value) {
+    dateInput.value = new Date().toISOString().slice(0, 10);
+  }
+
+  const season = getActiveSeason();
+  const presences = season.presences || {};
+  const players = getActivePlayers();
+  const sid = getPresSessionKey();
+  const session = presences[sid] || { label: '', records: {} };
+
+  if (!players.length) {
+    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--muted)">Aucun joueur dans la saison active. Importez votre JSON ou ajoutez des joueurs.</td></tr>';
+  } else {
+    tbody.innerHTML = players.map(p => {
+      const rec = session.records?.[p.id] || { train: 'Présent', weekend: 'Dispo', note: '' };
+      const att = computePlayerAttendance(presences, p.id);
+      const badgeCls = att.streak >= 2 ? 'dispo-susp' : (rec.train === 'Absent' || rec.train === 'Blessé' ? 'dispo-warn' : 'dispo-ok');
+      return `<tr data-pid="${escapeHtml(p.id)}">
+        <td><strong>${escapeHtml(p.name)}</strong></td>
+        <td><span class="grp-badge ${p.groupe === 'Groupe 5' ? 'grp-g5' : 'grp-hors'}">${escapeHtml(p.groupe || 'Groupe 5')}</span></td>
+        <td>
+          <select class="pres-train">
+            ${['Présent','Retard','Absent','Blessé'].map(o => `<option value="${o}" ${rec.train === o ? 'selected' : ''}>${o}</option>`).join('')}
+          </select>
+        </td>
+        <td>
+          <select class="pres-weekend">
+            ${['Dispo','Sélectionné','Incertain','Indispo'].map(o => `<option value="${o}" ${rec.weekend === o ? 'selected' : ''}>${o}</option>`).join('')}
+          </select>
+        </td>
+        <td><input type="text" class="pres-note" value="${escapeHtml(rec.note || '')}" placeholder="Motif / précision..."></td>
+        <td><span class="dispo-badge ${badgeCls}">${att.rate}${att.streak ? ` · ${att.streak} abs` : ''}</span></td>
+      </tr>`;
+    }).join('');
+  }
+
+  let presOk = 0, presAbs = 0, wDispo = 0, wIndispo = 0;
+  players.forEach(p => {
+    const rec = session.records?.[p.id] || { train: 'Présent', weekend: 'Dispo' };
+    if (rec.train === 'Présent' || rec.train === 'Retard') presOk++;
+    else presAbs++;
+    if (rec.weekend === 'Dispo' || rec.weekend === 'Sélectionné') wDispo++;
+    if (rec.weekend === 'Indispo') wIndispo++;
+  });
+
+  kpis.innerHTML = `
+    <div class="kpi"><div class="lbl">Présents / Retards</div><div class="val">${presOk}</div><div class="sub">sur ${players.length} joueurs</div></div>
+    <div class="kpi"><div class="lbl">Absents / Blessés</div><div class="val">${presAbs}</div><div class="sub">séance du jour</div></div>
+    <div class="kpi accent"><div class="lbl">Dispos / Sélect.</div><div class="val">${wDispo}</div><div class="sub">pour le week-end</div></div>
+    <div class="kpi"><div class="lbl">Indispos week-end</div><div class="val">${wIndispo}</div><div class="sub">absents match</div></div>
+  `;
+
+  msgOut.value = buildPresenceMessage(players, session);
+
+  const histKeys = Object.keys(presences).sort().reverse().slice(0, 8);
+  histBox.innerHTML = histKeys.length ? histKeys.map(k => {
+    const [d, t] = k.split('__');
+    const lbl = presences[k]?.label || '';
+    return `<div class="pres-hist-item">
+      <span><strong>${escapeHtml(d)}</strong> · ${escapeHtml(t || '')}${lbl ? ` <span style="color:var(--muted)">(${escapeHtml(lbl)})</span>` : ''}</span>
+      <button class="btn sm" data-load-pres="${escapeHtml(k)}">Ouvrir</button>
+    </div>`;
+  }).join('') : '<div style="color:var(--muted);font-size:12.5px">Aucune séance enregistrée pour cette saison.</div>';
+}
+
+function collectPresenceRecords() {
+  const records = {};
+  document.querySelectorAll('#presTbody tr[data-pid]').forEach(tr => {
+    const pid = tr.dataset.pid;
+    records[pid] = {
+      train: tr.querySelector('.pres-train')?.value || 'Présent',
+      weekend: tr.querySelector('.pres-weekend')?.value || 'Dispo',
+      note: tr.querySelector('.pres-note')?.value.trim() || ''
+    };
+  });
+  return records;
+}
+
 function renderMatchesList(containerId, limit = 99) {
   const box = document.getElementById(containerId);
   if (!box) return;
@@ -1822,6 +2056,55 @@ function bindEvents() {
     saveState();
     renderCompo();
   });
+
+  // Événements Présences & Dispos
+  document.getElementById('presSaveBtn')?.addEventListener('click', () => {
+    const season = getActiveSeason();
+    const sid = getPresSessionKey();
+    season.presences[sid] = {
+      label: document.getElementById('presLabel')?.value.trim() || '',
+      records: collectPresenceRecords()
+    };
+    saveState();
+    renderPresences();
+    showToast('Séance enregistrée !');
+  });
+  ['presDate', 'presType', 'presMsgTemplate', 'presLabel'].forEach(id => {
+    document.getElementById(id)?.addEventListener('change', renderPresences);
+    document.getElementById(id)?.addEventListener('input', () => {
+      if (id === 'presLabel' || id === 'presMsgTemplate') {
+        const players = getActivePlayers();
+        const sid = getPresSessionKey();
+        const session = getActiveSeason().presences?.[sid] || { records: collectPresenceRecords() };
+        const msgOut = document.getElementById('presMsgOutput');
+        if (msgOut) msgOut.value = buildPresenceMessage(players, session);
+      }
+    });
+  });
+  document.getElementById('presCopyMsgBtn')?.addEventListener('click', async () => {
+    const ta = document.getElementById('presMsgOutput');
+    if (!ta) return;
+    try {
+      await navigator.clipboard.writeText(ta.value);
+      showToast('Message copié pour WhatsApp !');
+    } catch {
+      ta.select();
+      document.execCommand('copy');
+      showToast('Message copié !');
+    }
+  });
+  document.getElementById('presHistory')?.addEventListener('click', e => {
+    const btn = e.target.closest('button[data-load-pres]');
+    if (!btn) return;
+    const key = btn.dataset.loadPres;
+    const [d, t] = key.split('__');
+    const season = getActiveSeason();
+    document.getElementById('presDate').value = d || '';
+    document.getElementById('presType').value = t || 'Entraînement';
+    document.getElementById('presLabel').value = season.presences?.[key]?.label || '';
+    renderPresences();
+  });
+
   document.getElementById('openNewMatchBtn')?.addEventListener('click', () => switchView('editor'));
   document.getElementById('newMatchFromListBtn')?.addEventListener('click', () => switchView('editor'));
   document.getElementById('importJsonBtn')?.addEventListener('click', () => document.getElementById('importJsonInput')?.click());
