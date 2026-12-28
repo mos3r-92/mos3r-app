@@ -1,3 +1,4 @@
+<script>
 function renderCharts() {
   const played = [...getFilteredMatches().filter(m => m.status === 'played')]
     .sort((a, b) => parseMatchDateTs(a.date) - parseMatchDateTs(b.date));
