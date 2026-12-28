@@ -311,8 +311,6 @@ tr.zone-bottom3 td:first-child{border-left:3.5px solid #e5484d;color:#ff9ea1;fon
   overflow:hidden;
 }
 .club-badge svg{width:100%;height:100%;display:block}
-.club-badge.lg{width:46px;height:46px;padding:3px}
-.club-badge.xl{width:64px;height:64px;padding:4px}
 .prog-up{color:#24c878;font-weight:800;font-size:12px}
 .prog-down{color:#e5484d;font-weight:800;font-size:12px}
 .form-dots{display:inline-flex;align-items:center;gap:5px}
@@ -363,7 +361,6 @@ input:focus,select:focus,textarea:focus{outline:2px solid #59a8ff;border-color:#
 
 .sheet-table input[type="number"]{width:58px;padding:5px 6px;text-align:center}
 .sheet-table select{padding:5px 7px;font-size:12px}
-.sheet-table input[type="checkbox"]{width:17px;height:17px;accent-color:#2188ff;cursor:pointer}
 
 /* Fiche individuelle joueur */
 .player-detail{
@@ -442,7 +439,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid #59a8ff;border-color:#
 }
 .compo-row:last-child{border-bottom:0}
 
-/* Message toast */
+/* Toast */
 .toast{
   position:fixed;
   bottom:18px;
@@ -510,7 +507,7 @@ body.readonly-mode .readonly-banner{display:flex}
 .cmp-win{color:#7ff2b5;font-weight:800}
 @media(max-width:640px){.cmp-grid{grid-template-columns:1fr}}
 
-/* Gestion Multi-Saisons & Modale */
+/* Gestion Multi-Saisons & Modales */
 .season-control{
   display:inline-flex;
   align-items:center;
@@ -561,6 +558,7 @@ body.readonly-mode .readonly-banner{display:flex}
   box-shadow:0 24px 60px rgba(0,0,0,.7);
   overflow:hidden;
 }
+.modal-card.sm{max-width:520px}
 .modal-head{
   display:flex;
   justify-content:space-between;
@@ -578,7 +576,8 @@ body.readonly-mode .readonly-banner{display:flex}
 }
 .modal-foot{
   display:flex;
-  justify-content:flex-end;
+  justify-content:space-between;
+  align-items:center;
   gap:10px;
   padding:14px 20px;
   border-top:1px solid #243e5c;
@@ -678,7 +677,7 @@ body.readonly-mode #openNewSeasonBtn{display:none !important}
       <div class="panel">
         <div class="panel-head">
           <h2>Courbe de progression (Points cumulés &amp; Note moyenne)</h2>
-          <small>Évolution match après match</small>
+          <small>Évolution match après match (tri chronologique)</small>
         </div>
         <div class="chart-box">
           <svg class="chart-svg" id="teamProgressChart" viewBox="0 0 600 190" preserveAspectRatio="none"></svg>
@@ -735,7 +734,7 @@ body.readonly-mode #openNewSeasonBtn{display:none !important}
       <div class="panel-head">
         <div>
           <h2>Classement JMI</h2>
-          <small>Cliquez sur une équipe pour modifier ses points/buts</small>
+          <small>Cliquez sur une équipe pour modifier ses points/buts ou la retirer</small>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <button class="btn sm" id="quickPasteMyFFFBtn">Importer texte myFFF</button>
@@ -918,10 +917,11 @@ body.readonly-mode #openNewSeasonBtn{display:none !important}
       <div class="panel-head">
         <div>
           <h2>Saisir / Modifier un match</h2>
-          <small>Sélectionnez un match existant pour rentrer le score et les notes</small>
+          <small>Sélectionnez un match existant ou créez-en un nouveau</small>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
           <select id="editorMatchSelect"></select>
+          <button class="btn danger sm" id="deleteMatchBtn" style="display:none">Supprimer</button>
           <button class="btn success sm" id="saveMatchBtn">Enregistrer le match</button>
         </div>
       </div>
@@ -964,6 +964,40 @@ body.readonly-mode #openNewSeasonBtn{display:none !important}
 </main>
 
 <div class="toast" id="toast"></div>
+
+<!-- Modale Édition d'équipe du classement -->
+<div class="modal-backdrop" id="editTeamModal" role="dialog" aria-modal="true" aria-labelledby="editTeamModalTitle">
+  <div class="modal-card sm">
+    <div class="modal-head">
+      <h2 id="editTeamModalTitle">Modifier l'équipe</h2>
+      <button class="btn sm" type="button" id="closeEditTeamBtn">Fermer</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid" style="grid-template-columns:1fr 1fr;margin-bottom:0">
+        <div class="field" style="grid-column:1/-1"><label for="etName">Nom</label><input type="text" id="etName"></div>
+        <div class="field"><label for="etG">Gagnés (G)</label><input type="number" id="etG" min="0"></div>
+        <div class="field"><label for="etN">Nuls (N)</label><input type="number" id="etN" min="0"></div>
+        <div class="field"><label for="etP">Perdus (P)</label><input type="number" id="etP" min="0"></div>
+        <div class="field"><label for="etPen">Pénalité pts</label><input type="number" id="etPen" value="0"></div>
+        <div class="field"><label for="etBp">Buts pour (BP)</label><input type="number" id="etBp" min="0"></div>
+        <div class="field"><label for="etBc">Buts contre (BC)</label><input type="number" id="etBc" min="0"></div>
+        <div class="field"><label for="etProg">Progression (+/-)</label><input type="number" id="etProg" value="0"></div>
+        <div class="field" style="justify-content:flex-end">
+          <label style="display:flex;align-items:center;gap:8px;cursor:pointer">
+            <input type="checkbox" id="etIsUs"> Équipe JMI
+          </label>
+        </div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn danger sm" type="button" id="deleteTeamBtn">Supprimer</button>
+      <div style="display:flex;gap:8px">
+        <button class="btn sm" type="button" id="cancelEditTeamBtn">Annuler</button>
+        <button class="btn success sm" type="button" id="saveTeamBtn">Enregistrer</button>
+      </div>
+    </div>
+  </div>
+</div>
 
 <!-- Modale Création de Nouvelle Saison -->
 <div class="modal-backdrop" id="newSeasonModal" role="dialog" aria-modal="true" aria-labelledby="newSeasonModalTitle">
@@ -1020,8 +1054,11 @@ body.readonly-mode #openNewSeasonBtn{display:none !important}
       </div>
     </div>
     <div class="modal-foot">
-      <button class="btn" type="button" id="cancelNewSeasonBtn">Annuler</button>
-      <button class="btn success" type="button" id="confirmNewSeasonBtn">Créer &amp; Archiver la saison actuelle</button>
+      <div></div>
+      <div style="display:flex;gap:10px">
+        <button class="btn" type="button" id="cancelNewSeasonBtn">Annuler</button>
+        <button class="btn success" type="button" id="confirmNewSeasonBtn">Créer &amp; Archiver la saison actuelle</button>
+      </div>
     </div>
   </div>
 </div>
@@ -1034,9 +1071,46 @@ const CLUB_SHORT_NAME = 'JMI';
 const DEFAULT_SEASON_ID = '2026-2027';
 const DEFAULT_DIVISION = 'Prototype JMI';
 
+const PERIOD_LABELS = {
+  all: 'Saison',
+  avant: 'Avant trêve',
+  apres: 'Après trêve'
+};
+
 let currentPeriod = 'all';
 let statsScope = 'season';
 let standingsSortMode = 'points';
+
+function escapeHtml(val) {
+  return String(val ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function csvCell(val) {
+  let s = String(val ?? '');
+  if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+  if (/[;"\n\r]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+  return s;
+}
+
+function isUsClubName(name) {
+  const clean = String(name || '').toUpperCase().trim();
+  if (!clean) return false;
+  return clean === CLUB_SHORT_NAME || /(?:^|[\s\-/])JMI(?:$|[\s\-/])/.test(clean);
+}
+
+function parseMatchDateTs(dateStr) {
+  const s = String(dateStr || '').trim();
+  const fr = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(s);
+  if (fr) return new Date(Number(fr[3]), Number(fr[2]) - 1, Number(fr[1])).getTime();
+  const iso = /^(\d{4})-(\d{2})-(\d{2})/.exec(s);
+  if (iso) return new Date(Number(iso[1]), Number(iso[2]) - 1, Number(iso[3])).getTime();
+  return 0;
+}
 
 function loadSortState() {
   try {
@@ -1058,8 +1132,10 @@ function saveSortState() {
 let sortState = loadSortState();
 let selectedPlayerId = '';
 let editingMatchId = '';
+let editingTeamName = '';
 let currentCompoPhase = 'neutral';
 let selectedCompoMatchId = '';
+let toastTimer = null;
 
 const DEFAULT_PLAYERS = [];
 const DEFAULT_MATCHES = [];
@@ -1085,33 +1161,33 @@ const FORMATIONS = {
     { role:'REM 3',        num:'R3' }
   ],
   '4-4-2-flat': [
-    { id:'GB',   role:'GB', num:1,  neutral:[50,90], off:[50,86], def:[50,92], isGk:true },
-    { id:'DG',   role:'DG', num:3,  neutral:[15,73], off:[12,55], def:[19,78] },
-    { id:'DC_G', role:'DC', num:5,  neutral:[38,76], off:[38,68], def:[40,80] },
-    { id:'DC_D', role:'DC', num:4,  neutral:[62,76], off:[62,68], def:[60,80] },
-    { id:'DD',   role:'DD', num:2,  neutral:[85,73], off:[88,55], def:[81,78] },
-    { id:'MG',   role:'MG', num:11, neutral:[15,49], off:[14,32], def:[18,59] },
-    { id:'MC_G', role:'MC', num:6,  neutral:[38,52], off:[38,44], def:[40,62] },
-    { id:'MC_D', role:'MC', num:8,  neutral:[62,52], off:[62,44], def:[60,62] },
-    { id:'MD',   role:'MD', num:7,  neutral:[85,49], off:[86,32], def:[82,59] },
-    { id:'BU_G', role:'BU', num:10, neutral:[38,21], off:[37,13], def:[40,36] },
-    { id:'BU_D', role:'BU', num:9,  neutral:[62,21], off:[63,13], def:[60,36] },
+    { role:'GB', num:1,  neutral:[50,90], off:[50,86], def:[50,92], isGk:true },
+    { role:'DG', num:3,  neutral:[15,73], off:[12,55], def:[19,78] },
+    { role:'DC', num:5,  neutral:[38,76], off:[38,68], def:[40,80] },
+    { role:'DC', num:4,  neutral:[62,76], off:[62,68], def:[60,80] },
+    { role:'DD', num:2,  neutral:[85,73], off:[88,55], def:[81,78] },
+    { role:'MG', num:11, neutral:[15,49], off:[14,32], def:[18,59] },
+    { role:'MC', num:6,  neutral:[38,52], off:[38,44], def:[40,62] },
+    { role:'MC', num:8,  neutral:[62,52], off:[62,44], def:[60,62] },
+    { role:'MD', num:7,  neutral:[85,49], off:[86,32], def:[82,59] },
+    { role:'BU', num:10, neutral:[38,21], off:[37,13], def:[40,36] },
+    { role:'BU', num:9,  neutral:[62,21], off:[63,13], def:[60,36] },
     { role:'REM 1', num:'R1' },
     { role:'REM 2', num:'R2' },
     { role:'REM 3', num:'R3' }
   ],
   '4-4-2-diamond': [
-    { id:'GB',   role:'GB',  num:1,  neutral:[50,90], off:[50,86], def:[50,92], isGk:true },
-    { id:'DG',   role:'DG',  num:3,  neutral:[15,74], off:[11,54], def:[19,79] },
-    { id:'DC_G', role:'DC',  num:4,  neutral:[38,76], off:[38,68], def:[40,80] },
-    { id:'DC_D', role:'DC',  num:5,  neutral:[62,76], off:[62,68], def:[60,80] },
-    { id:'DD',   role:'DD',  num:2,  neutral:[85,74], off:[89,54], def:[81,79] },
-    { id:'MDC',  role:'MDC', num:6,  neutral:[50,59], off:[50,50], def:[50,66] },
-    { id:'MG',   role:'MG',  num:8,  neutral:[20,46], off:[18,34], def:[24,56] },
-    { id:'MD',   role:'MD',  num:7,  neutral:[80,46], off:[82,34], def:[76,56] },
-    { id:'MOC',  role:'MOC', num:10, neutral:[50,33], off:[50,23], def:[50,45] },
-    { id:'BU_G', role:'BU',  num:9,  neutral:[36,18], off:[35,11], def:[39,33] },
-    { id:'BU_D', role:'BU',  num:11, neutral:[64,18], off:[65,11], def:[61,33] },
+    { role:'GB',  num:1,  neutral:[50,90], off:[50,86], def:[50,92], isGk:true },
+    { role:'DG',  num:3,  neutral:[15,74], off:[11,54], def:[19,79] },
+    { role:'DC',  num:4,  neutral:[38,76], off:[38,68], def:[40,80] },
+    { role:'DC',  num:5,  neutral:[62,76], off:[62,68], def:[60,80] },
+    { role:'DD',  num:2,  neutral:[85,74], off:[89,54], def:[81,79] },
+    { role:'MDC', num:6,  neutral:[50,59], off:[50,50], def:[50,66] },
+    { role:'MG',  num:8,  neutral:[20,46], off:[18,34], def:[24,56] },
+    { role:'MD',  num:7,  neutral:[80,46], off:[82,34], def:[76,56] },
+    { role:'MOC', num:10, neutral:[50,33], off:[50,23], def:[50,45] },
+    { role:'BU',  num:9,  neutral:[36,18], off:[35,11], def:[39,33] },
+    { role:'BU',  num:11, neutral:[64,18], off:[65,11], def:[61,33] },
     { role:'REM 1', num:'R1' },
     { role:'REM 2', num:'R2' },
     { role:'REM 3', num:'R3' }
@@ -1152,12 +1228,12 @@ const FORMATIONS = {
 
 function getClubLogoSvg(t, sizeClass = '') {
   const name = (typeof t === 'string' ? t : (t?.name || '')).toUpperCase();
-  const c1 = (typeof t === 'object' && t?.logo?.[0]) ? t.logo[0] : '#1c82f2';
-  const c2 = (typeof t === 'object' && t?.logo?.[1]) ? t.logo[1] : '#0f172a';
-  const initials = name.includes('JMI') ? 'JMI' : (name.replace(/[^A-Z0-9]/g, '').slice(0, 3) || 'FC');
+  const c1 = (typeof t === 'object' && /^#[0-9a-f]{3,8}$/i.test(t?.logo?.[0] || '')) ? t.logo[0] : '#1c82f2';
+  const c2 = (typeof t === 'object' && /^#[0-9a-f]{3,8}$/i.test(t?.logo?.[1] || '')) ? t.logo[1] : '#0f172a';
+  const initials = isUsClubName(name) ? 'JMI' : (name.replace(/[^A-Z0-9]/g, '').slice(0, 3) || 'FC');
   const svg = `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
     <circle cx="50" cy="50" r="46" fill="${c2}" stroke="${c1}" stroke-width="6"/>
-    <text x="50" y="59" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="24" font-weight="900" fill="#fff">${initials}</text>
+    <text x="50" y="59" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="24" font-weight="900" fill="#fff">${escapeHtml(initials)}</text>
   </svg>`;
   return `<span class="club-badge ${sizeClass}">${svg}</span>`;
 }
@@ -1253,7 +1329,8 @@ function showToast(msg) {
   if (!t) return;
   t.textContent = msg;
   t.classList.add('show');
-  setTimeout(() => t.classList.remove('show'), 2600);
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
 }
 
 function getFilteredMatches() {
@@ -1265,8 +1342,8 @@ function computeStatsForPeriod(periodKey) {
   const ms = (getActiveSeason().matches || []).filter(m => m.status === 'played' && (periodKey === 'all' || (m.period || 'avant') === periodKey));
   let v = 0, n = 0, d = 0, bp = 0, bc = 0, noteSum = 0, noteCnt = 0;
   ms.forEach(m => {
-    bp += m.goalsFor;
-    bc += m.goalsAgainst;
+    bp += Number(m.goalsFor || 0);
+    bc += Number(m.goalsAgainst || 0);
     if (m.goalsFor > m.goalsAgainst) v++;
     else if (m.goalsFor === m.goalsAgainst) n++;
     else d++;
@@ -1344,7 +1421,7 @@ function renderSeasonSelect() {
   const sub = document.getElementById('divisionSubtitle');
   if (sel) {
     const keys = Object.keys(state.seasons).sort().reverse();
-    sel.innerHTML = keys.map(k => `<option value="${k}">${state.seasons[k].label || k}</option>`).join('');
+    sel.innerHTML = keys.map(k => `<option value="${escapeHtml(k)}">${escapeHtml(state.seasons[k].label || k)}</option>`).join('');
     sel.value = state.activeSeasonId;
   }
   const active = getActiveSeason();
@@ -1387,9 +1464,10 @@ function renderKPIs() {
   const rank = [...standings]
     .sort((a,b) => ((b.g*3+b.n-(b.pen||0)) - (a.g*3+a.n-(a.pen||0))) || ((b.bp-b.bc)-(a.bp-a.bc)))
     .findIndex(t => t.isUs) + 1;
+  const periodLabel = PERIOD_LABELS[currentPeriod] || 'Saison';
   grid.innerHTML = `
-    <div class="kpi accent"><div class="lbl">Classement</div><div class="val">${rank ? rank+'e' : '—'}</div><div class="sub">${us ? (us.g*3+us.n-(us.pen||0))+' pts · '+(us.g+us.n+us.p)+' MJ' : 'Saison '+state.activeSeasonId}</div></div>
-    <div class="kpi"><div class="lbl">Bilan (${currentPeriod === 'all' ? 'Saison' : currentPeriod})</div><div class="val">${s.v}V · ${s.n}N · ${s.d}D</div><div class="sub">${s.pts} pts (${s.ppm.toFixed(2)}/m)</div></div>
+    <div class="kpi accent"><div class="lbl">Classement</div><div class="val">${rank ? rank+'e' : '—'}</div><div class="sub">${us ? (us.g*3+us.n-(us.pen||0))+' pts · '+(us.g+us.n+us.p)+' MJ' : 'Saison '+escapeHtml(state.activeSeasonId)}</div></div>
+    <div class="kpi"><div class="lbl">Bilan (${escapeHtml(periodLabel)})</div><div class="val">${s.v}V · ${s.n}N · ${s.d}D</div><div class="sub">${s.pts} pts (${s.ppm.toFixed(2)}/m)</div></div>
     <div class="kpi"><div class="lbl">Attaque (BP)</div><div class="val">${s.bp}</div><div class="sub">${s.mj ? (s.bp/s.mj).toFixed(2) : '0.00'} / match</div></div>
     <div class="kpi"><div class="lbl">Défense (BC)</div><div class="val">${s.bc}</div><div class="sub">${s.mj ? (s.bc/s.mj).toFixed(2) : '0.00'} / match</div></div>
     <div class="kpi"><div class="lbl">Différence</div><div class="val">${s.diff >= 0 ? '+'+s.diff : s.diff}</div><div class="sub">${s.mj} matchs joués</div></div>
@@ -1398,7 +1476,8 @@ function renderKPIs() {
 }
 
 function renderCharts() {
-  const played = getFilteredMatches().filter(m => m.status === 'played');
+  const played = [...getFilteredMatches().filter(m => m.status === 'played')]
+    .sort((a, b) => parseMatchDateTs(a.date) - parseMatchDateTs(b.date));
   const progSvg = document.getElementById('teamProgressChart');
   const goalsSvg = document.getElementById('goalsChart');
 
@@ -1439,7 +1518,7 @@ function renderCharts() {
         ${ptsSeries.map((v, i) => `
           <circle cx="${xOf(i).toFixed(1)}" cy="${yPts(v).toFixed(1)}" r="4" fill="#67b4ff"/>
           <text x="${xOf(i).toFixed(1)}" y="${(yPts(v) - 8).toFixed(1)}" text-anchor="middle" fill="#cfe6ff" font-size="10" font-weight="700">${v} pt</text>
-          <text x="${xOf(i).toFixed(1)}" y="${H - 10}" text-anchor="middle" fill="#9fb4cd" font-size="10">${(played[i].date || '').slice(0,5)}</text>
+          <text x="${xOf(i).toFixed(1)}" y="${H - 10}" text-anchor="middle" fill="#9fb4cd" font-size="10">${escapeHtml((played[i].date || '').slice(0,5))}</text>
         `).join('')}
         ${noteSeries.map((v, i) => v === null ? '' : `
           <circle cx="${xOf(i).toFixed(1)}" cy="${yNote(v).toFixed(1)}" r="3.5" fill="#f3c84b"/>
@@ -1471,7 +1550,7 @@ function renderCharts() {
             <text x="${(cx - barW / 2 - 2).toFixed(1)}" y="${(yG(m.goalsFor) - 5).toFixed(1)}" text-anchor="middle" fill="#9fd0ff" font-size="10" font-weight="700">${m.goalsFor}</text>
             <rect x="${(cx + 2).toFixed(1)}" y="${yG(m.goalsAgainst).toFixed(1)}" width="${barW}" height="${hAg.toFixed(1)}" rx="3" fill="#e5484d"/>
             <text x="${(cx + barW / 2 + 2).toFixed(1)}" y="${(yG(m.goalsAgainst) - 5).toFixed(1)}" text-anchor="middle" fill="#ffb3b6" font-size="10" font-weight="700">${m.goalsAgainst}</text>
-            <text x="${cx.toFixed(1)}" y="${H - 10}" text-anchor="middle" fill="#9fb4cd" font-size="10">${(m.date || '').slice(0,5)}</text>
+            <text x="${cx.toFixed(1)}" y="${H - 10}" text-anchor="middle" fill="#9fb4cd" font-size="10">${escapeHtml((m.date || '').slice(0,5))}</text>
           `;
         }).join('')}
       `;
@@ -1484,7 +1563,7 @@ function renderTreveCompare() {
   const ap = computeStatsForPeriod('apres');
   const card = (title, s) => `
     <div class="treve-card">
-      <h3>${title}</h3>
+      <h3>${escapeHtml(title)}</h3>
       <div class="treve-stat-row"><span>Matchs joués</span><strong>${s.mj} (${s.v}V · ${s.n}N · ${s.d}D)</strong></div>
       <div class="treve-stat-row"><span>Points / match</span><strong>${s.ppm.toFixed(2)} pts</strong></div>
       <div class="treve-stat-row"><span>Buts marqués / encaissés</span><strong>${s.bp} BP / ${s.bc} BC</strong></div>
@@ -1517,7 +1596,7 @@ function renderStandings() {
     const usAtk = byAtk.findIndex(t => t.isUs) + 1;
     const usDef = byDef.findIndex(t => t.isUs) + 1;
     const rows = (arr, unit) => arr.slice(0,3).map((t,i) => `
-      <div class="leader-row"><span><i class="rank-badge rank-${i+1}">${i+1}</i>${t.name}</span><strong>${t[unit]} ${unit.toUpperCase()}</strong></div>
+      <div class="leader-row"><span><i class="rank-badge rank-${i+1}">${i+1}</i>${escapeHtml(t.name)}</span><strong>${t[unit]} ${unit.toUpperCase()}</strong></div>
     `).join('');
     top3Grid.innerHTML = `
       <div class="leader-card"><h3>Top 3 Attaques (BP)</h3>${rows(byAtk,'bp')}<div style="margin-top:8px;font-size:12px;color:#9fd0ff">${CLUB_SHORT_NAME} : <strong>${usAtk ? usAtk+'e attaque' : '—'}</strong></div></div>
@@ -1538,10 +1617,10 @@ function renderStandings() {
       : (t.prog < 0 ? `<span class="prog-down">↓ ${Math.abs(t.prog)}</span>` : '');
     const formHtml = (t.form || []).map(r => `<span class="f-dot ${r}" title="${r==='V'?'Victoire':r==='N'?'Nul':'Défaite'}"></span>`).join('');
     return `
-      <tr class="${t.isUs ? 'highlight-us' : ''} ${zoneCls}" data-team="${t.name}" style="cursor:pointer">
+      <tr class="${t.isUs ? 'highlight-us' : ''} ${zoneCls}" data-team="${escapeHtml(t.name)}" style="cursor:pointer">
         <td>${i+1}</td>
         <td>${progHtml}</td>
-        <td><div class="team-cell">${getClubLogoSvg(t)}<span>${t.name}</span></div></td>
+        <td><div class="team-cell">${getClubLogoSvg(t)}<span>${escapeHtml(t.name)}</span></div></td>
         <td><strong>${t.pts}</strong></td>
         <td>${t.j}</td><td>${t.g}</td><td>${t.n}</td><td>${t.p}</td>
         <td>${t.bp}</td><td>${t.bc}</td><td>${t.diff >= 0 ? '+'+t.diff : t.diff}</td>
@@ -1550,6 +1629,69 @@ function renderStandings() {
     `;
   }).join('');
 }
+
+function openEditTeamModal(teamName) {
+  if (document.body.classList.contains('readonly-mode')) return;
+  const season = getActiveSeason();
+  const team = (season.standings || []).find(t => t.name === teamName);
+  if (!team) return;
+  editingTeamName = team.name;
+  document.getElementById('editTeamModalTitle').textContent = `Modifier — ${team.name}`;
+  document.getElementById('etName').value = team.name;
+  document.getElementById('etG').value = team.g ?? 0;
+  document.getElementById('etN').value = team.n ?? 0;
+  document.getElementById('etP').value = team.p ?? 0;
+  document.getElementById('etPen').value = team.pen ?? 0;
+  document.getElementById('etBp').value = team.bp ?? 0;
+  document.getElementById('etBc').value = team.bc ?? 0;
+  document.getElementById('etProg').value = team.prog ?? 0;
+  document.getElementById('etIsUs').checked = !!team.isUs;
+  document.getElementById('editTeamModal').classList.add('open');
+}
+
+function closeEditTeamModal() {
+  document.getElementById('editTeamModal')?.classList.remove('open');
+  editingTeamName = '';
+}
+
+document.getElementById('standingsTbody')?.addEventListener('click', e => {
+  const tr = e.target.closest('tr[data-team]');
+  if (tr) openEditTeamModal(tr.dataset.team);
+});
+document.getElementById('closeEditTeamBtn')?.addEventListener('click', closeEditTeamModal);
+document.getElementById('cancelEditTeamBtn')?.addEventListener('click', closeEditTeamModal);
+document.getElementById('saveTeamBtn')?.addEventListener('click', () => {
+  const season = getActiveSeason();
+  const standings = season.standings || [];
+  const team = standings.find(t => t.name === editingTeamName);
+  if (!team) return;
+  const newName = normalizeTeamName(document.getElementById('etName').value) || team.name;
+  if (newName !== team.name && standings.some(t => normalizeTeamName(t.name) === newName)) {
+    showToast('Une autre équipe porte déjà ce nom.');
+    return;
+  }
+  team.name = newName;
+  team.g = Math.max(0, Number(document.getElementById('etG').value || 0));
+  team.n = Math.max(0, Number(document.getElementById('etN').value || 0));
+  team.p = Math.max(0, Number(document.getElementById('etP').value || 0));
+  team.pen = Number(document.getElementById('etPen').value || 0);
+  team.bp = Math.max(0, Number(document.getElementById('etBp').value || 0));
+  team.bc = Math.max(0, Number(document.getElementById('etBc').value || 0));
+  team.prog = Number(document.getElementById('etProg').value || 0);
+  team.isUs = !!document.getElementById('etIsUs').checked;
+  saveState();
+  closeEditTeamModal();
+  renderAll();
+  showToast(`Équipe ${team.name} mise à jour.`);
+});
+document.getElementById('deleteTeamBtn')?.addEventListener('click', () => {
+  const season = getActiveSeason();
+  season.standings = (season.standings || []).filter(t => t.name !== editingTeamName);
+  saveState();
+  closeEditTeamModal();
+  renderAll();
+  showToast('Équipe retirée du classement.');
+});
 
 function getPlayerSortValue(p, col) {
   if (col === 'cartons' || col === 'yellow') return (Number(p.yellow || 0) * 10) + Number(p.red || 0);
@@ -1588,17 +1730,17 @@ function renderPlayersTable() {
     const grpCls = p.groupe === 'Groupe 5' ? 'grp-g5' : 'grp-hors';
     const dispoCls = (p.dispo || 'Disponible').includes('Suspendu') ? 'dispo-susp' : 'dispo-ok';
     return `
-      <tr data-pid="${p.id}" style="cursor:pointer">
-        <td><strong>${p.name}</strong></td>
-        <td><span class="grp-badge ${grpCls}">${p.groupe || 'À confirmer'}</span></td>
-        <td>${p.poste1 || '—'}</td>
-        <td>${p.poste2 || '—'}</td>
-        <td>${p.num ? `<span class="num-pill">${p.num}</span>` : '<span style="color:var(--muted)">—</span>'}</td>
+      <tr data-pid="${escapeHtml(p.id)}" style="cursor:pointer">
+        <td><strong>${escapeHtml(p.name)}</strong></td>
+        <td><span class="grp-badge ${grpCls}">${escapeHtml(p.groupe || 'À confirmer')}</span></td>
+        <td>${escapeHtml(p.poste1 || '—')}</td>
+        <td>${escapeHtml(p.poste2 || '—')}</td>
+        <td>${p.num ? `<span class="num-pill">${escapeHtml(p.num)}</span>` : '<span style="color:var(--muted)">—</span>'}</td>
         <td>${p.mj}</td><td>${p.tit}</td><td>${p.remp}</td>
         <td>${p.buts}</td><td>${p.passes}</td><td>${p.passesCles}</td>
         <td>${p.yellow} / ${p.red}</td>
         <td>${noteBadgeHtml(p.avgNote)}</td>
-        <td><span class="dispo-badge ${dispoCls}">${p.dispo || 'Disponible'}</span></td>
+        <td><span class="dispo-badge ${dispoCls}">${escapeHtml(p.dispo || 'Disponible')}</span></td>
         <td>${p.trend === 'up' ? '📈' : (p.trend === 'down' ? '📉' : '➡️')}</td>
       </tr>
     `;
@@ -1622,8 +1764,8 @@ function renderLeaders() {
 
   const listHtml = (arr, fmt) => arr.length ? arr.map((p, i) => `
     <div class="leader-row">
-      <span><i class="rank-badge ${i<3 ? 'rank-'+(i+1) : ''}">${i+1}</i>${p.name}</span>
-      <strong>${fmt(p)}</strong>
+      <span><i class="rank-badge ${i<3 ? 'rank-'+(i+1) : ''}">${i+1}</i>${escapeHtml(p.name)}</span>
+      <strong>${escapeHtml(fmt(p))}</strong>
     </div>`).join('') : '<div style="color:var(--muted);font-size:12.5px">À compléter après saisie des stats</div>';
 
   grid.innerHTML = `
@@ -1640,7 +1782,7 @@ function renderHomeAway() {
     const ms = getFilteredMatches().filter(m => m.status === 'played' && m.venue === venue);
     let v = 0, n = 0, d = 0, bp = 0, bc = 0, ns = 0, nc = 0;
     ms.forEach(m => {
-      bp += m.goalsFor; bc += m.goalsAgainst;
+      bp += Number(m.goalsFor || 0); bc += Number(m.goalsAgainst || 0);
       if (m.goalsFor > m.goalsAgainst) v++;
       else if (m.goalsFor === m.goalsAgainst) n++;
       else d++;
@@ -1655,7 +1797,7 @@ function renderHomeAway() {
   const a = calc('Extérieur');
   const card = (title, s) => `
     <div class="treve-card">
-      <h3>${title}</h3>
+      <h3>${escapeHtml(title)}</h3>
       <div class="treve-stat-row"><span>Matchs joués</span><strong>${s.mj} (${s.v}V · ${s.n}N · ${s.d}D)</strong></div>
       <div class="treve-stat-row"><span>Points pris</span><strong>${s.pts} pts (${s.ppm.toFixed(2)} / match)</strong></div>
       <div class="treve-stat-row"><span>Buts marqués / encaissés</span><strong>${s.bp} BP / ${s.bc} BC</strong></div>
@@ -1679,19 +1821,19 @@ function renderPlayerDetail() {
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
       <div>
         <h3 style="margin:0;font-size:16px;color:#fff">
-          ${p.name}
-          <span class="grp-badge ${grpCls}" style="margin-left:6px">${p.groupe}</span>
-          ${p.num ? `<span class="num-pill" style="margin-left:6px">#${p.num}</span>` : ''}
-          <span style="color:#67b4ff;font-size:13px;margin-left:6px">· ${p.poste}</span>
+          ${escapeHtml(p.name)}
+          <span class="grp-badge ${grpCls}" style="margin-left:6px">${escapeHtml(p.groupe)}</span>
+          ${p.num ? `<span class="num-pill" style="margin-left:6px">#${escapeHtml(p.num)}</span>` : ''}
+          <span style="color:#67b4ff;font-size:13px;margin-left:6px">· ${escapeHtml(p.poste)}</span>
         </h3>
-        <small style="color:var(--muted)">${p.mj} MJ (${p.tit} tit. / ${p.remp} remp.) · ${p.buts}B · ${p.passes}P · ${p.passesCles} passes clés · ${p.yellow}J/${p.red}R · HDM : ${p.motm} · ${p.dispo}${p.obs ? ' · ' + p.obs : ''}</small>
+        <small style="color:var(--muted)">${p.mj} MJ (${p.tit} tit. / ${p.remp} remp.) · ${p.buts}B · ${p.passes}P · ${p.passesCles} passes clés · ${p.yellow}J/${p.red}R · HDM : ${p.motm} · ${escapeHtml(p.dispo)}${p.obs ? ' · ' + escapeHtml(p.obs) : ''}</small>
       </div>
       <div>${noteBadgeHtml(p.avgNote)}</div>
     </div>
     <div class="history-chips">
       ${p.history.length ? p.history.map(h => `
         <div class="h-chip">
-          <strong>${(h.date || '').slice(0,5)} vs ${h.opponent}</strong><br>
+          <strong>${escapeHtml((h.date || '').slice(0,5))} vs ${escapeHtml(h.opponent)}</strong><br>
           ${h.role === 'tit' ? 'Tit.' : 'Remp.'} · Note : <strong>${h.note !== null ? h.note+'/10' : '—'}</strong>
           ${(h.goals || h.assists) ? ` · ${h.goals}B/${h.assists}P` : ''}
         </div>
@@ -1714,7 +1856,7 @@ function renderPlayerComparator() {
   }
   const prevA = selA.value;
   const prevB = selB.value;
-  const opts = stats.map(p => `<option value="${p.id}">${p.name}</option>`).join('');
+  const opts = stats.map(p => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.name)}</option>`).join('');
   selA.innerHTML = opts;
   selB.innerHTML = opts;
   selA.value = stats.some(p => p.id === prevA) ? prevA : (stats[0]?.id || '');
@@ -1725,21 +1867,21 @@ function renderPlayerComparator() {
   if (!a || !b) { box.innerHTML = ''; return; }
   const row = (lbl, va, vb, fmt = x => x) => `
     <div class="cmp-row">
-      <span class="${va > vb ? 'cmp-win' : ''}">${fmt(va)}</span>
-      <span style="color:var(--muted);font-size:12px">${lbl}</span>
-      <span class="${vb > va ? 'cmp-win' : ''}">${fmt(vb)}</span>
+      <span class="${va > vb ? 'cmp-win' : ''}">${escapeHtml(fmt(va))}</span>
+      <span style="color:var(--muted);font-size:12px">${escapeHtml(lbl)}</span>
+      <span class="${vb > va ? 'cmp-win' : ''}">${escapeHtml(fmt(vb))}</span>
     </div>
   `;
   box.innerHTML = `
     <div class="cmp-grid">
       <div class="cmp-card">
-        <div style="font-weight:800;margin-bottom:8px;color:#fff">${a.name} <span style="color:#67b4ff;font-size:12px">(${a.poste})</span></div>
+        <div style="font-weight:800;margin-bottom:8px;color:#fff">${escapeHtml(a.name)} <span style="color:#67b4ff;font-size:12px">(${escapeHtml(a.poste)})</span></div>
         <div class="cmp-row"><span>${a.mj}</span><span style="color:var(--muted);font-size:12px">Matchs</span><span>${a.tit} tit.</span></div>
         <div class="cmp-row"><span>${a.buts}B / ${a.passes}P</span><span style="color:var(--muted);font-size:12px">Décisif</span><span>${a.passesCles} clés</span></div>
         <div class="cmp-row"><span>${a.avgNote ? a.avgNote.toFixed(2)+'/10' : '—'}</span><span style="color:var(--muted);font-size:12px">Note moy.</span><span>${a.yellow}J / ${a.red}R</span></div>
       </div>
       <div class="cmp-card">
-        <div style="font-weight:800;margin-bottom:8px;color:#fff">${b.name} <span style="color:#67b4ff;font-size:12px">(${b.poste})</span></div>
+        <div style="font-weight:800;margin-bottom:8px;color:#fff">${escapeHtml(b.name)} <span style="color:#67b4ff;font-size:12px">(${escapeHtml(b.poste)})</span></div>
         <div class="cmp-row"><span>${b.mj}</span><span style="color:var(--muted);font-size:12px">Matchs</span><span>${b.tit} tit.</span></div>
         <div class="cmp-row"><span>${b.buts}B / ${b.passes}P</span><span style="color:var(--muted);font-size:12px">Décisif</span><span>${b.passesCles} clés</span></div>
         <div class="cmp-row"><span>${b.avgNote ? b.avgNote.toFixed(2)+'/10' : '—'}</span><span style="color:var(--muted);font-size:12px">Note moy.</span><span>${b.yellow}J / ${b.red}R</span></div>
@@ -1797,7 +1939,7 @@ function renderCompo() {
     }
     const optHtml = m => {
       const cnt = getCompoStarterCount(m);
-      return `<option value="${m.id}">${(m.date || '').slice(0,10)} · vs ${m.opponent} (${cnt}/11)</option>`;
+      return `<option value="${escapeHtml(m.id)}">${escapeHtml((m.date || '').slice(0,10))} · vs ${escapeHtml(m.opponent)} (${cnt}/11)</option>`;
     };
     matchSel.innerHTML =
       (upcoming.length ? `<optgroup label="Matchs à venir">${upcoming.map(optHtml).join('')}</optgroup>` : '') +
@@ -1816,13 +1958,13 @@ function renderCompo() {
   const playerOpts = '<option value="">— Choisir un joueur —</option>' +
     activePlayers.map(p => {
       const grpTag = p.groupe === 'Groupe 5' ? 'G5' : 'Hors G5';
-      return `<option value="${p.id}">${p.name} (${grpTag} · ${p.poste1}${p.num ? ' · #'+p.num : ''})</option>`;
+      return `<option value="${escapeHtml(p.id)}">${escapeHtml(p.name)} (${grpTag} · ${escapeHtml(p.poste1)}${p.num ? ' · #'+escapeHtml(p.num) : ''})</option>`;
     }).join('');
 
   selBox.innerHTML = layout.map((pos, idx) => `
     <div class="compo-row">
-      <strong style="font-size:11.5px;color:#9fc7f3">${pos.role}</strong>
-      <span class="num-pill">${pos.num}</span>
+      <strong style="font-size:11.5px;color:#9fc7f3">${escapeHtml(pos.role)}</strong>
+      <span class="num-pill">${escapeHtml(pos.num)}</span>
       <select class="compo-slot-select" data-slot-idx="${idx}">${playerOpts}</select>
     </div>
   `).join('');
@@ -1858,8 +2000,8 @@ function renderPitchNodes() {
     const numDisp = p && p.num ? p.num : pos.num;
     return `
       <div class="pitch-node ${pos.isGk ? 'is-gk' : ''}" style="left:${coords[0]}%;top:${coords[1]}%">
-        <div class="pitch-dot">${numDisp}</div>
-        <div class="pitch-lbl">${label}</div>
+        <div class="pitch-dot">${escapeHtml(numDisp)}</div>
+        <div class="pitch-lbl">${escapeHtml(label)}</div>
       </div>
     `;
   }).join('');
@@ -1887,31 +2029,38 @@ function renderMatchesList(containerId = 'fullMatchList', limit = 99) {
     return `
       <div class="match-card">
         <div class="match-meta">
-          <strong>${m.date}</strong>
-          <span>${m.journey}</span>
+          <strong>${escapeHtml(m.date)}</strong>
+          <span>${escapeHtml(m.journey)}</span>
         </div>
         <div>
           <div class="score-line">
-            <span class="team-name">${homeTeam}</span>
+            <span class="team-name">${escapeHtml(homeTeam)}</span>
             <span class="score-pill ${resCls}">${resTxt}</span>
-            <span class="team-name">${awayTeam}</span>
+            <span class="team-name">${escapeHtml(awayTeam)}</span>
           </div>
           <div class="match-tags">
-            <span class="mini-tag">${m.venue}</span>
+            <span class="mini-tag">${escapeHtml(m.venue)}</span>
             <span class="mini-tag">${(m.period || 'avant') === 'avant' ? 'Phase Aller' : 'Phase Retour'}</span>
             ${compoBadge}
-            ${motmPlayer ? `<span class="mini-tag">⭐ HDM : ${motmPlayer.name}</span>` : ''}
-            ${m.coachNote ? `<span class="mini-tag">${m.coachNote}</span>` : ''}
+            ${motmPlayer ? `<span class="mini-tag">⭐ HDM : ${escapeHtml(motmPlayer.name)}</span>` : ''}
+            ${m.coachNote ? `<span class="mini-tag">${escapeHtml(m.coachNote)}</span>` : ''}
           </div>
         </div>
         <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">
-          ${isUp ? `<button class="btn primary sm" onclick="openMatchCompo('${m.id}')">Faire la compo</button>` : ''}
-          <button class="btn sm edit-only-btn" onclick="openMatchInEditor('${m.id}')">Saisir / Modifier</button>
+          ${isUp ? `<button class="btn primary sm js-match-compo" data-mid="${escapeHtml(m.id)}">Faire la compo</button>` : ''}
+          <button class="btn sm edit-only-btn js-match-edit" data-mid="${escapeHtml(m.id)}">Saisir / Modifier</button>
         </div>
       </div>
     `;
   }).join('');
 }
+
+document.getElementById('fullMatchList')?.addEventListener('click', e => {
+  const compoBtn = e.target.closest('.js-match-compo');
+  if (compoBtn) { openMatchCompo(compoBtn.dataset.mid); return; }
+  const editBtn = e.target.closest('.js-match-edit');
+  if (editBtn) { openMatchInEditor(editBtn.dataset.mid); }
+});
 
 function openMatchInEditor(matchId) {
   editingMatchId = matchId;
@@ -1921,50 +2070,52 @@ function openMatchInEditor(matchId) {
 
 function renderEditorSelect() {
   const sel = document.getElementById('editorMatchSelect');
+  const delBtn = document.getElementById('deleteMatchBtn');
   if (!sel) return;
   const matches = getActiveSeason().matches || [];
-  if (!matches.length) {
-    sel.innerHTML = '<option value="">Aucun match</option>';
-    const tbody = document.getElementById('editorPlayersTbody');
-    if (tbody) tbody.innerHTML = '<tr><td colspan="8" style="color:var(--muted)">Aucun match pour cette saison.</td></tr>';
-    return;
-  }
-  sel.innerHTML = matches.map(m => `<option value="${m.id}">${(m.date || '').slice(0,10)} · ${m.opponent} (${m.status === 'played' ? m.goalsFor+'-'+m.goalsAgainst : 'À venir'})</option>`).join('');
-  if (!matches.some(m => m.id === editingMatchId)) {
-    editingMatchId = matches[0]?.id || '';
-  }
-  sel.value = editingMatchId;
-  loadMatchIntoEditor(editingMatchId);
+  const exists = matches.some(m => m.id === editingMatchId);
+  if (!editingMatchId && matches.length) editingMatchId = matches[0].id;
+
+  sel.innerHTML =
+    `<option value="__new__">+ Nouveau match</option>` +
+    matches.map(m => `<option value="${escapeHtml(m.id)}">${escapeHtml((m.date || '').slice(0,10))} · ${escapeHtml(m.opponent)} (${m.status === 'played' ? m.goalsFor+'-'+m.goalsAgainst : 'À venir'})</option>`).join('');
+
+  sel.value = exists ? editingMatchId : '__new__';
+  if (delBtn) delBtn.style.display = exists ? 'inline-flex' : 'none';
+  loadMatchIntoEditor(exists ? editingMatchId : null);
 }
 
 function loadMatchIntoEditor(matchId) {
-  const m = (getActiveSeason().matches || []).find(x => x.id === matchId);
-  if (!m) return;
-  document.getElementById('edJourney').value = m.journey || '';
-  document.getElementById('edDate').value = m.date || '';
-  document.getElementById('edOpponent').value = m.opponent || '';
-  document.getElementById('edVenue').value = m.venue || 'Domicile';
-  document.getElementById('edPeriod').value = m.period || 'avant';
-  document.getElementById('edStatus').value = m.status || 'played';
-  document.getElementById('edGoalsFor').value = m.goalsFor ?? 0;
-  document.getElementById('edGoalsAgainst').value = m.goalsAgainst ?? 0;
-  document.getElementById('edCoachNote').value = m.coachNote || '';
+  const m = matchId ? (getActiveSeason().matches || []).find(x => x.id === matchId) : null;
+  document.getElementById('edJourney').value = m?.journey || '';
+  document.getElementById('edDate').value = m?.date || new Date().toLocaleDateString('fr-FR');
+  document.getElementById('edOpponent').value = m?.opponent || '';
+  document.getElementById('edVenue').value = m?.venue || 'Domicile';
+  document.getElementById('edPeriod').value = m?.period || 'avant';
+  document.getElementById('edStatus').value = m?.status || 'played';
+  document.getElementById('edGoalsFor').value = m?.goalsFor ?? 0;
+  document.getElementById('edGoalsAgainst').value = m?.goalsAgainst ?? 0;
+  document.getElementById('edCoachNote').value = m?.coachNote || '';
 
   const activePlayers = getActivePlayers();
   const motmSel = document.getElementById('edMotm');
   if (motmSel) {
-    motmSel.innerHTML = '<option value="">— Aucun —</option>' + activePlayers.map(p => `<option value="${p.id}">${p.name}</option>`).join('');
-    motmSel.value = m.motm || '';
+    motmSel.innerHTML = '<option value="">— Aucun —</option>' + activePlayers.map(p => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.name)}</option>`).join('');
+    motmSel.value = m?.motm || '';
   }
 
   const tbody = document.getElementById('editorPlayersTbody');
   if (!tbody) return;
+  if (!activePlayers.length) {
+    tbody.innerHTML = '<tr><td colspan="8" style="color:var(--muted)">Ajoutez des joueurs dans l\'onglet Effectif pour saisir leurs notes.</td></tr>';
+    return;
+  }
   tbody.innerHTML = activePlayers.map(p => {
-    const r = (m.records || {})[p.id] || { role:'abs', note:'', goals:0, assists:0, keyPasses:0, yellow:0, red:0 };
+    const r = (m?.records || {})[p.id] || { role:'abs', note:'', goals:0, assists:0, keyPasses:0, yellow:0, red:0 };
     const posteLbl = (p.poste1 || '') + (p.poste2 ? ' / ' + p.poste2 : '');
     return `
-      <tr data-ed-pid="${p.id}">
-        <td><strong>${p.name}</strong>${posteLbl ? ` <small style="color:var(--muted)">(${posteLbl})</small>` : ''}</td>
+      <tr data-ed-pid="${escapeHtml(p.id)}">
+        <td><strong>${escapeHtml(p.name)}</strong>${posteLbl ? ` <small style="color:var(--muted)">(${escapeHtml(posteLbl)})</small>` : ''}</td>
         <td>
           <select class="ed-role">
             <option value="abs" ${r.role === 'abs' ? 'selected' : ''}>Absent</option>
@@ -1972,12 +2123,12 @@ function loadMatchIntoEditor(matchId) {
             <option value="remp" ${r.role === 'remp' ? 'selected' : ''}>Remplaçant</option>
           </select>
         </td>
-        <td><input type="number" class="ed-note" min="0" max="10" step="0.5" value="${r.note ?? ''}" placeholder="—"></td>
-        <td><input type="number" class="ed-goals" min="0" value="${r.goals ?? 0}"></td>
-        <td><input type="number" class="ed-assists" min="0" value="${r.assists ?? 0}"></td>
-        <td><input type="number" class="ed-kp" min="0" value="${r.keyPasses ?? 0}"></td>
-        <td><input type="number" class="ed-yellow" min="0" max="2" value="${r.yellow ?? 0}"></td>
-        <td><input type="number" class="ed-red" min="0" max="1" value="${r.red ?? 0}"></td>
+        <td><input type="number" class="ed-note" min="0" max="10" step="0.5" value="${escapeHtml(r.note ?? '')}" placeholder="—"></td>
+        <td><input type="number" class="ed-goals" min="0" value="${Number(r.goals ?? 0)}"></td>
+        <td><input type="number" class="ed-assists" min="0" value="${Number(r.assists ?? 0)}"></td>
+        <td><input type="number" class="ed-kp" min="0" value="${Number(r.keyPasses ?? 0)}"></td>
+        <td><input type="number" class="ed-yellow" min="0" max="2" value="${Number(r.yellow ?? 0)}"></td>
+        <td><input type="number" class="ed-red" min="0" max="1" value="${Number(r.red ?? 0)}"></td>
       </tr>
     `;
   }).join('');
@@ -1988,11 +2139,11 @@ document.getElementById('exportCsvBtn')?.addEventListener('click', () => {
   computePlayerStats().forEach(p => {
     rows.push([p.name, p.groupe, p.poste1, p.poste2, p.num, p.mj, p.tit, p.remp, p.buts, p.passes, p.passesCles, p.yellow, p.red, p.avgNote ? p.avgNote.toFixed(2) : '', p.dispo, p.obs || '']);
   });
-  const csv = rows.map(r => r.join(';')).join('\n');
-  const blob = new Blob([csv], { type:'text/csv;charset=utf-8;' });
+  const csv = rows.map(r => r.map(csvCell).join(';')).join('\r\n');
+  const blob = new Blob(['\uFEFF' + csv], { type:'text/csv;charset=utf-8;' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = 'stats-jmi.csv';
+  a.download = `stats-jmi-${state.activeSeasonId}.csv`;
   a.click();
   showToast('Export CSV généré !');
 });
@@ -2094,6 +2245,7 @@ document.getElementById('statsScopeSelect')?.addEventListener('change', e => {
 });
 document.getElementById('seasonSelect')?.addEventListener('change', e => {
   state.activeSeasonId = e.target.value;
+  editingMatchId = '';
   saveState();
   renderAll();
   showToast('Saison chargée : ' + state.activeSeasonId);
@@ -2109,7 +2261,7 @@ function renderNewSeasonChecklists() {
     clubsBox.innerHTML = state.masterClubs.map((c, idx) => `
       <label class="check-item">
         <input type="checkbox" class="ns-club-chk" value="${idx}" ${activeClubNames.has(c.name.toUpperCase()) || c.isUs ? 'checked' : ''}>
-        <span>${c.name}</span>
+        <span>${escapeHtml(c.name)}</span>
       </label>
     `).join('');
   }
@@ -2118,8 +2270,8 @@ function renderNewSeasonChecklists() {
   if (playersBox) {
     playersBox.innerHTML = state.masterPlayers.map(p => `
       <label class="check-item">
-        <input type="checkbox" class="ns-player-chk" value="${p.id}" ${activePlayerIds.has(p.id) ? 'checked' : ''}>
-        <span>${p.name} <small style="color:var(--muted)">(${p.poste1 || '?'})</small></span>
+        <input type="checkbox" class="ns-player-chk" value="${escapeHtml(p.id)}" ${activePlayerIds.has(p.id) ? 'checked' : ''}>
+        <span>${escapeHtml(p.name)} <small style="color:var(--muted)">(${escapeHtml(p.poste1 || '?')})</small></span>
       </label>
     `).join('');
   }
@@ -2164,7 +2316,7 @@ document.getElementById('nsAddClubBtn')?.addEventListener('click', () => {
   const name = (inp?.value || '').trim().toUpperCase();
   if (!name) return;
   if (!state.masterClubs.some(c => c.name.toUpperCase() === name)) {
-    state.masterClubs.push({ name, isUs: name.includes(CLUB_SHORT_NAME), logo: ['#1c82f2', '#0f172a'] });
+    state.masterClubs.push({ name, isUs: isUsClubName(name), logo: ['#1c82f2', '#0f172a'] });
     saveState();
   }
   inp.value = '';
@@ -2240,6 +2392,7 @@ document.getElementById('confirmNewSeasonBtn')?.addEventListener('click', () => 
     compo: { system:'4-2-3-1', slots:{} }
   };
   state.activeSeasonId = label;
+  editingMatchId = '';
   saveState();
   closeNewSeasonModal();
   renderAll();
@@ -2276,16 +2429,29 @@ document.getElementById('clearCompoBtn')?.addEventListener('click', () => {
   showToast('Composition réinitialisée pour ce match.');
 });
 document.getElementById('editorMatchSelect')?.addEventListener('change', e => {
-  editingMatchId = e.target.value;
-  loadMatchIntoEditor(editingMatchId);
+  const val = e.target.value;
+  editingMatchId = val === '__new__' ? '' : val;
+  document.getElementById('deleteMatchBtn').style.display = val === '__new__' ? 'none' : 'inline-flex';
+  loadMatchIntoEditor(editingMatchId || null);
+});
+document.getElementById('deleteMatchBtn')?.addEventListener('click', () => {
+  const season = getActiveSeason();
+  const idx = (season.matches || []).findIndex(x => x.id === editingMatchId);
+  if (idx === -1) return;
+  if (!window.confirm('Supprimer définitivement ce match ?')) return;
+  season.matches.splice(idx, 1);
+  editingMatchId = '';
+  saveState();
+  renderAll();
+  showToast('Match supprimé.');
 });
 document.getElementById('saveMatchBtn')?.addEventListener('click', () => {
   const season = getActiveSeason();
   season.matches = season.matches || [];
-  let m = season.matches.find(x => x.id === editingMatchId);
+  let m = editingMatchId ? season.matches.find(x => x.id === editingMatchId) : null;
   if (!m) {
     m = { id: 'm_' + Date.now(), records: {} };
-    season.matches.push(m);
+    season.matches.unshift(m);
     editingMatchId = m.id;
   }
   m.journey = document.getElementById('edJourney').value.trim() || 'Match JMI';
@@ -2294,8 +2460,8 @@ document.getElementById('saveMatchBtn')?.addEventListener('click', () => {
   m.venue = document.getElementById('edVenue').value;
   m.period = document.getElementById('edPeriod').value;
   m.status = document.getElementById('edStatus').value;
-  m.goalsFor = Number(document.getElementById('edGoalsFor').value || 0);
-  m.goalsAgainst = Number(document.getElementById('edGoalsAgainst').value || 0);
+  m.goalsFor = Math.max(0, Number(document.getElementById('edGoalsFor').value || 0));
+  m.goalsAgainst = Math.max(0, Number(document.getElementById('edGoalsAgainst').value || 0));
   m.motm = document.getElementById('edMotm').value;
   m.coachNote = document.getElementById('edCoachNote').value.trim();
   const records = {};
@@ -2306,12 +2472,12 @@ document.getElementById('saveMatchBtn')?.addEventListener('click', () => {
     const noteRaw = tr.querySelector('.ed-note').value;
     records[pid] = {
       role,
-      note: noteRaw === '' ? null : Number(noteRaw),
-      goals: Number(tr.querySelector('.ed-goals').value || 0),
-      assists: Number(tr.querySelector('.ed-assists').value || 0),
-      keyPasses: Number(tr.querySelector('.ed-kp').value || 0),
-      yellow: Number(tr.querySelector('.ed-yellow').value || 0),
-      red: Number(tr.querySelector('.ed-red').value || 0)
+      note: noteRaw === '' ? null : Math.min(10, Math.max(0, Number(noteRaw))),
+      goals: Math.max(0, Number(tr.querySelector('.ed-goals').value || 0)),
+      assists: Math.max(0, Number(tr.querySelector('.ed-assists').value || 0)),
+      keyPasses: Math.max(0, Number(tr.querySelector('.ed-kp').value || 0)),
+      yellow: Math.max(0, Number(tr.querySelector('.ed-yellow').value || 0)),
+      red: Math.max(0, Number(tr.querySelector('.ed-red').value || 0))
     };
   });
   m.records = records;
@@ -2319,24 +2485,18 @@ document.getElementById('saveMatchBtn')?.addEventListener('click', () => {
   renderAll();
   showToast('Match enregistré avec succès !');
 });
-document.getElementById('newMatchFromListBtn')?.addEventListener('click', () => {
-  editingMatchId = 'm_' + Date.now();
-  document.getElementById('edJourney').value = '';
-  document.getElementById('edDate').value = '';
-  document.getElementById('edOpponent').value = '';
-  document.getElementById('edGoalsFor').value = 0;
-  document.getElementById('edGoalsAgainst').value = 0;
-  document.getElementById('edCoachNote').value = '';
+function startNewMatchEditor() {
+  editingMatchId = '';
+  renderEditorSelect();
   switchView('editor');
-});
-document.getElementById('openNewMatchBtn')?.addEventListener('click', () => {
-  editingMatchId = 'm_' + Date.now();
-  switchView('editor');
-});
+}
+document.getElementById('newMatchFromListBtn')?.addEventListener('click', startNewMatchEditor);
+document.getElementById('openNewMatchBtn')?.addEventListener('click', startNewMatchEditor);
 document.getElementById('resetDemoBtn')?.addEventListener('click', () => {
   localStorage.removeItem(STORAGE_KEY);
   localStorage.removeItem(SORT_STORAGE_KEY);
   sortState = { col: 'avgNote', dir: 'desc' };
+  editingMatchId = '';
   syncSortHeadersUI();
   state = buildInitialState();
   saveState();
@@ -2394,7 +2554,7 @@ function applyMyFFFStandingsUpdate(season, parsed) {
   const upsertClub = (name, gf, ga) => {
     let team = season.standings.find(t => normalizeTeamName(t.name) === name);
     if (!team) {
-      team = { name, g: 0, n: 0, p: 0, bp: 0, bc: 0, pen: 0, isUs: name.includes(CLUB_SHORT_NAME), prog: 0, form: [], logo: ['#1c82f2', '#0f172a'] };
+      team = { name, g: 0, n: 0, p: 0, bp: 0, bc: 0, pen: 0, isUs: isUsClubName(name), prog: 0, form: [], logo: ['#1c82f2', '#0f172a'] };
       season.standings.push(team);
     }
     team.bp = Number(team.bp || 0) + gf;
@@ -2418,7 +2578,7 @@ document.getElementById('parseMyFFFBtn')?.addEventListener('click', () => {
   const season = getActiveSeason();
   applyMyFFFStandingsUpdate(season, parsed);
 
-  const usIsHome = parsed.home.includes(CLUB_SHORT_NAME);
+  const usIsHome = isUsClubName(parsed.home);
   const opponent = usIsHome ? parsed.away : parsed.home;
   const venue = usIsHome ? 'Domicile' : 'Extérieur';
   const goalsFor = usIsHome ? parsed.homeGoals : parsed.awayGoals;
@@ -2466,7 +2626,7 @@ document.getElementById('addStandingsTeamBtn')?.addEventListener('click', () => 
     showToast('Cette équipe est déjà dans le classement.');
     return;
   }
-  season.standings.push({ name: clean, g: 0, n: 0, p: 0, bp: 0, bc: 0, pen: 0, isUs: clean.includes(CLUB_SHORT_NAME), prog: 0, form: [], logo: ['#1c82f2', '#0f172a'] });
+  season.standings.push({ name: clean, g: 0, n: 0, p: 0, bp: 0, bc: 0, pen: 0, isUs: isUsClubName(clean), prog: 0, form: [], logo: ['#1c82f2', '#0f172a'] });
   saveState();
   renderAll();
   showToast(`${clean} ajoutée au classement.`);
