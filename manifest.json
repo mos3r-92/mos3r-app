@@ -1,0 +1,11 @@
+{
+  "name": "MOS3R FC 5 — Coach",
+  "short_name": "MOS3R FC 5",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#081321",
+  "theme_color": "#1c82f2",
+  "icons": [
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
