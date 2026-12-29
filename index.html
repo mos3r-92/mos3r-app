@@ -31,6 +31,7 @@ main{max-width:1280px;margin:auto;padding:22px 16px 46px}
 .btn{
   border:1px solid #36577b;background:#152c46;color:#eaf4ff;padding:9px 13px;border-radius:10px;
   font:inherit;font-size:13px;font-weight:700;cursor:pointer;transition:.18s ease;display:inline-flex;align-items:center;gap:6px;
+  text-decoration:none;
 }
 .btn:hover{border-color:#74b9ff;transform:translateY(-1px)}
 .btn.primary{background:linear-gradient(135deg,#2188ff,#0759c5);border-color:#5ba8ff;color:#fff}
@@ -60,13 +61,12 @@ main{max-width:1280px;margin:auto;padding:22px 16px 46px}
 
 .panel{background:linear-gradient(180deg,rgba(20,39,60,.96),rgba(12,27,43,.96));border:1px solid var(--border);border-radius:18px;padding:18px;margin-bottom:16px}
 .panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
-.panel-head h2{margin:0;font-size:17px}
+.panel-head h2,.panel-head h3{margin:0;font-size:17px}
 .panel-head small{color:var(--muted);font-size:12px}
-.grid-2{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;margin-bottom:16px}
+.grid-2{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;margin-bottom:16px}
 .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:16px}
 
 /* Calendrier Entraînements */
-.cal-toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
 .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-bottom:14px}
 .cal-day{
   background:#0a1829;border:1px solid #223b58;border-radius:11px;padding:8px;min-height:84px;
@@ -81,16 +81,17 @@ main{max-width:1280px;margin:auto;padding:22px 16px 46px}
 .cal-tag.vendredi{background:rgba(36,200,120,.22);color:#86efac}
 .cal-tag.saved{background:rgba(243,200,75,.2);color:#fde68a}
 
-/* Codes couleurs statuts */
-.status-sel{border-radius:8px;padding:6px 8px;font-weight:800;font-size:12px;border:1px solid transparent}
-.st-present{background:rgba(36,200,120,.2);color:#86efac;border-color:rgba(36,200,120,.5)}
-.st-retard{background:rgba(243,200,75,.2);color:#fde68a;border-color:rgba(243,200,75,.55)}
-.st-absent{background:rgba(229,72,77,.22);color:#fca5a5;border-color:rgba(229,72,77,.55)}
+/* Codes couleurs statuts & pastilles triables */
+.status-sel,.status-chip{
+  border-radius:8px;padding:5px 8px;font-weight:800;font-size:12px;border:1px solid transparent;
+  display:inline-flex;align-items:center;gap:4px;cursor:pointer;
+}
+.status-chip.active-filter{outline:2px solid #fff}
+.st-present,.st-dispo{background:rgba(36,200,120,.2);color:#86efac;border-color:rgba(36,200,120,.5)}
+.st-retard,.st-incertain{background:rgba(243,200,75,.2);color:#fde68a;border-color:rgba(243,200,75,.55)}
+.st-absent,.st-indispo{background:rgba(229,72,77,.22);color:#fca5a5;border-color:rgba(229,72,77,.55)}
 .st-blesse{background:rgba(168,85,247,.22);color:#e9d5ff;border-color:rgba(168,85,247,.55)}
-.st-dispo{background:rgba(36,200,120,.2);color:#86efac;border-color:rgba(36,200,120,.5)}
 .st-select{background:rgba(28,130,242,.25);color:#93c5fd;border-color:rgba(59,130,246,.6)}
-.st-incertain{background:rgba(243,200,75,.2);color:#fde68a;border-color:rgba(243,200,75,.55)}
-.st-indispo{background:rgba(229,72,77,.22);color:#fca5a5;border-color:rgba(229,72,77,.55)}
 
 .grp-badge{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:800}
 .grp-g5{background:rgba(28,130,242,.22);color:#93c5fd;border:1px solid rgba(59,130,246,.5)}
@@ -99,14 +100,33 @@ main{max-width:1280px;margin:auto;padding:22px 16px 46px}
 .table-wrap{overflow-x:auto;border-radius:12px;border:1px solid #253f5e}
 table{width:100%;border-collapse:collapse;background:#0a1829;font-size:13px}
 th,td{padding:9px 10px;text-align:left;border-bottom:1px solid #1b314b;white-space:nowrap}
-th{background:#10233a;color:#9fc7f3;font-size:11px;font-weight:800;text-transform:uppercase}
+th{background:#10233a;color:#9fc7f3;font-size:11px;font-weight:800;text-transform:uppercase;user-select:none}
+th.sortable{cursor:pointer}
+th.sortable:hover{color:#fff}
+th[data-order="asc"]::after{content:" ▲";color:#67b4ff}
+th[data-order="desc"]::after{content:" ▼";color:#67b4ff}
 tr:hover td{background:rgba(28,113,216,.08)}
+tr.highlight-us td{background:rgba(28,130,242,.18);font-weight:700}
+
+.team-cell{display:flex;align-items:center;gap:9px}
+.club-badge{
+  width:28px;height:28px;flex-shrink:0;border-radius:50%;display:inline-grid;place-items:center;
+  background:radial-gradient(circle at 30% 30%,#1b3554,#091626);border:1px solid rgba(255,255,255,.16);
+  padding:2px;overflow:hidden;
+}
+.club-badge svg{width:100%;height:100%;display:block}
 
 .form-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-bottom:14px}
 .field{display:flex;flex-direction:column;gap:4px}
 .field label{font-size:11.5px;font-weight:700;color:#b5cae3}
 input,select,textarea{background:#0a1829;border:1px solid #2e4d70;color:#fff;border-radius:9px;padding:8px 10px;font:inherit;font-size:13px}
-.msg-area{width:100%;min-height:140px;margin-top:8px;resize:vertical}
+.msg-area{width:100%;min-height:135px;margin-top:8px;resize:vertical}
+
+.dispatch-box{
+  background:#0a1829;border:1px solid #254162;border-radius:12px;padding:12px;margin-top:10px;
+  display:grid;gap:10px;
+}
+.dispatch-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 
 /* Compo */
 .tactic-layout{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;align-items:start}
@@ -141,7 +161,7 @@ input,select,textarea{background:#0a1829;border:1px solid #2e4d70;color:#fff;bor
   <header class="topbar">
     <div class="title-group">
       <h1>JMI <span style="color:#67b4ff">·</span> SUIVI COACH &amp; STATS</h1>
-      <p id="divisionSubtitle">Prototype JMI · Entraînements Mardi/Vendredi, Dispos Week-end &amp; Compo dynamique</p>
+      <p id="divisionSubtitle">Prototype JMI · Entraînements Mardi/Vendredi, Dispos Week-end, Compo &amp; Contacts</p>
     </div>
     <div class="top-actions">
       <select id="seasonSelect" class="btn sm"></select>
@@ -157,8 +177,9 @@ input,select,textarea{background:#0a1829;border:1px solid #2e4d70;color:#fff;bor
 
   <nav class="nav-tabs" role="tablist">
     <button class="nav-tab" role="tab" aria-selected="true" data-view="overview">Vue d'ensemble</button>
-    <button class="nav-tab" role="tab" aria-selected="false" data-view="training">Entraînements (Calendrier)</button>
+    <button class="nav-tab" role="tab" aria-selected="false" data-view="training">Entraînements</button>
     <button class="nav-tab" role="tab" aria-selected="false" data-view="matches">Matchs &amp; Résultats</button>
+    <button class="nav-tab" role="tab" aria-selected="false" data-view="contacts">Infos Joueurs</button>
     <button class="nav-tab" role="tab" aria-selected="false" data-view="standings">Classement JMI</button>
     <button class="nav-tab" role="tab" aria-selected="false" data-view="players">Effectif &amp; Stats</button>
     <button class="nav-tab" role="tab" aria-selected="false" data-view="editor">Saisir / Modifier match</button>
@@ -173,13 +194,13 @@ input,select,textarea{background:#0a1829;border:1px solid #2e4d70;color:#fff;bor
     <div class="grid-3" id="leadersGrid"></div>
   </section>
 
-  <!-- ONGLET ENTRAÎNEMENTS (CALENDRIER + CLASSEMENT + GROUPES) -->
+  <!-- ENTRAÎNEMENTS -->
   <section class="view" id="view-training">
     <div class="panel">
       <div class="panel-head">
         <div>
           <h2>Calendrier Entraînements (Mardi &amp; Vendredi)</h2>
-          <small>Cliquez sur une séance pour basculer entre le Mardi et le Vendredi et saisir les présences</small>
+          <small>Cliquez sur une séance pour basculer entre le Mardi et le Vendredi</small>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
           <button class="btn sm" id="prevWeekBtn">← Semaine préc.</button>
@@ -196,7 +217,14 @@ input,select,textarea{background:#0a1829;border:1px solid #2e4d70;color:#fff;bor
       <div class="panel-head">
         <div>
           <h2 id="trainSessionTitle">Feuille de présence</h2>
-          <small>Codes couleurs : <span class="status-sel st-present">Présent</span> <span class="status-sel st-retard">Retard</span> <span class="status-sel st-absent">Absent</span> <span class="status-sel st-blesse">Blessé</span></small>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:6px">
+            <small style="color:var(--muted)">Filtrer / trier par pastille :</small>
+            <button type="button" class="status-chip st-present train-chip" data-status="Présent">Présent</button>
+            <button type="button" class="status-chip st-retard train-chip" data-status="Retard">Retard</button>
+            <button type="button" class="status-chip st-absent train-chip" data-status="Absent">Absent</button>
+            <button type="button" class="status-chip st-blesse train-chip" data-status="Blessé">Blessé</button>
+            <button type="button" class="btn sm" id="clearTrainChipBtn">Tous</button>
+          </div>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
           <select id="trainGroupFilter">
@@ -211,15 +239,16 @@ input,select,textarea{background:#0a1829;border:1px solid #2e4d70;color:#fff;bor
       <div class="kpi-grid" style="grid-template-columns:repeat(4,1fr)" id="trainKpis"></div>
 
       <div class="table-wrap">
-        <table>
+        <table id="trainTable">
           <thead>
             <tr>
-              <th>Joueur</th>
-              <th>Groupe</th>
-              <th>Statut séance</th>
+              <th class="sortable" data-sort="name">Joueur</th>
+              <th class="sortable" data-sort="groupe">Groupe</th>
+              <th class="sortable" data-sort="status">Statut séance</th>
               <th>Motif / Note</th>
-              <th>Assiduité</th>
-              <th>Série abs.</th>
+              <th class="sortable" data-sort="rate">Assiduité</th>
+              <th class="sortable" data-sort="streak">Série abs.</th>
+              <th>Relance</th>
             </tr>
           </thead>
           <tbody id="trainTbody"></tbody>
@@ -230,15 +259,26 @@ input,select,textarea{background:#0a1829;border:1px solid #2e4d70;color:#fff;bor
     <div class="grid-2">
       <div class="panel">
         <div class="panel-head">
-          <h2>Message automatique Entraînement</h2>
-          <button class="btn primary sm" id="copyTrainMsgBtn">Copier</button>
+          <h2>Messages &amp; Envoi Entraînement</h2>
+          <button class="btn primary sm" id="copyTrainMsgBtn">Copier message groupe</button>
         </div>
         <select id="trainMsgTpl">
           <option value="convoc">Convocation / Rappel séance (Mardi ou Vendredi)</option>
           <option value="recap">Récapitulatif présences &amp; absents</option>
-          <option value="relance">Relance joueurs sans réponse / absents</option>
+          <option value="relance">Relance joueurs absents / blessés</option>
         </select>
         <textarea id="trainMsgOut" class="msg-area" readonly></textarea>
+        <div class="dispatch-box">
+          <div class="dispatch-actions">
+            <select id="trainRecipientSelect" style="flex:1 1 200px"></select>
+            <a class="btn success sm" id="trainWaLink" target="_blank" rel="noopener noreferrer">WhatsApp joueur</a>
+            <a class="btn sm" id="trainSmsLink">SMS joueur</a>
+          </div>
+          <div class="dispatch-actions">
+            <button type="button" class="btn sm" id="copyTrainAbsPhonesBtn">Copier numéros Absents / Blessés</button>
+            <small id="trainPhonesPreview" style="color:var(--muted)"></small>
+          </div>
+        </div>
       </div>
 
       <div class="panel">
@@ -256,13 +296,13 @@ input,select,textarea{background:#0a1829;border:1px solid #2e4d70;color:#fff;bor
     </div>
   </section>
 
-  <!-- ONGLET MATCHS & RÉSULTATS + SOUS-ONGLETS (RÉSULTATS / DISPOS / COMPO) -->
+  <!-- MATCHS & RÉSULTATS -->
   <section class="view" id="view-matches">
     <div class="panel">
       <div class="panel-head">
         <div>
           <h2>Matchs &amp; Résultats</h2>
-          <small>Gérez les résultats, les disponibilités du week-end et la composition liée</small>
+          <small>Résultats, disponibilités du week-end et composition liée</small>
         </div>
         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
           <label for="weekendMatchSelect" style="font-size:12px;color:#9fc7f3;font-weight:700">Match actif :</label>
@@ -276,17 +316,21 @@ input,select,textarea{background:#0a1829;border:1px solid #2e4d70;color:#fff;bor
         <button class="sub-tab" aria-selected="false" data-subview="tactics">Compo &amp; Tactique</button>
       </div>
 
-      <!-- SOUS-ONGLET 1 : RÉSULTATS -->
       <div class="subview active" id="subview-results">
         <div id="fullMatchList"></div>
       </div>
 
-      <!-- SOUS-ONGLET 2 : DISPOS WEEK-END -->
       <div class="subview" id="subview-avail">
         <div class="panel-head">
           <div>
             <h3>Disponibilités du week-end</h3>
-            <small><span class="status-sel st-dispo">Dispo</span> <span class="status-sel st-select">Sélectionné</span> <span class="status-sel st-incertain">Incertain</span> <span class="status-sel st-indispo">Indispo</span></small>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:6px">
+              <button type="button" class="status-chip st-dispo avail-chip" data-status="Dispo">Dispo</button>
+              <button type="button" class="status-chip st-select avail-chip" data-status="Sélectionné">Sélectionné</button>
+              <button type="button" class="status-chip st-incertain avail-chip" data-status="Incertain">Incertain</button>
+              <button type="button" class="status-chip st-indispo avail-chip" data-status="Indispo">Indispo</button>
+              <button type="button" class="btn sm" id="clearAvailChipBtn">Tous</button>
+            </div>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
             <select id="availGroupFilter">
@@ -299,20 +343,40 @@ input,select,textarea{background:#0a1829;border:1px solid #2e4d70;color:#fff;bor
         </div>
         <div class="kpi-grid" style="grid-template-columns:repeat(4,1fr)" id="availKpis"></div>
         <div class="table-wrap" style="margin-bottom:14px">
-          <table>
-            <thead><tr><th>Joueur</th><th>Groupe</th><th>Poste</th><th>Dispo week-end</th><th>Commentaire</th></tr></thead>
+          <table id="availTable">
+            <thead>
+              <tr>
+                <th class="sortable" data-sort="name">Joueur</th>
+                <th class="sortable" data-sort="groupe">Groupe</th>
+                <th class="sortable" data-sort="poste">Poste</th>
+                <th class="sortable" data-sort="status">Dispo week-end</th>
+                <th>Commentaire</th>
+                <th>Relance</th>
+              </tr>
+            </thead>
             <tbody id="availTbody"></tbody>
           </table>
         </div>
         <div class="grid-2">
           <div class="panel" style="margin:0">
-            <div class="panel-head"><h3>Message automatique Match</h3><button class="btn primary sm" id="copyAvailMsgBtn">Copier</button></div>
+            <div class="panel-head"><h3>Messages &amp; Envoi Match</h3><button class="btn primary sm" id="copyAvailMsgBtn">Copier message groupe</button></div>
             <select id="availMsgTpl">
               <option value="poll">Sondage disponibilités week-end</option>
               <option value="callup">Convocation groupe retenu</option>
               <option value="staff">Point staff (Incertains &amp; Indispos)</option>
             </select>
             <textarea id="availMsgOut" class="msg-area" readonly></textarea>
+            <div class="dispatch-box">
+              <div class="dispatch-actions">
+                <select id="availRecipientSelect" style="flex:1 1 200px"></select>
+                <a class="btn success sm" id="availWaLink" target="_blank" rel="noopener noreferrer">WhatsApp joueur</a>
+                <a class="btn sm" id="availSmsLink">SMS joueur</a>
+              </div>
+              <div class="dispatch-actions">
+                <button type="button" class="btn sm" id="copyAvailPhonesBtn">Copier numéros Dispos / Sélect.</button>
+                <small id="availPhonesPreview" style="color:var(--muted)"></small>
+              </div>
+            </div>
           </div>
           <div class="panel" style="margin:0">
             <h3>Récapitulatif rapide</h3>
@@ -321,12 +385,11 @@ input,select,textarea{background:#0a1829;border:1px solid #2e4d70;color:#fff;bor
         </div>
       </div>
 
-      <!-- SOUS-ONGLET 3 : COMPO & TACTIQUE (LIÉE AUX DISPOS DU MATCH) -->
       <div class="subview" id="subview-tactics">
         <div class="panel-head">
           <div>
             <h3>Compo &amp; Tactique du match</h3>
-            <small>Liste filtrée automatiquement sur les joueurs disponibles du week-end</small>
+            <small>Filtrée automatiquement sur les joueurs disponibles du week-end</small>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
             <label style="font-size:12.5px;display:flex;align-items:center;gap:6px;cursor:pointer">
@@ -360,6 +423,64 @@ input,select,textarea{background:#0a1829;border:1px solid #2e4d70;color:#fff;bor
             <div id="compoSelectors"></div>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INFOS JOUEURS (CONTACTS & TÉLÉPHONES) -->
+  <section class="view" id="view-contacts">
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>Infos Joueurs — Contacts &amp; Téléphones</h2>
+          <small>Renseignez Nom, Prénom et Téléphone (format FR ex. 06 12 34 56 78) pour les relances WhatsApp / SMS</small>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <select id="contactGroupFilter">
+            <option value="all">Tous les groupes</option>
+            <option value="Groupe 5">Groupe 5</option>
+            <option value="Hors Groupe 5">Hors Groupe 5</option>
+          </select>
+          <input type="search" id="contactSearch" placeholder="Rechercher un joueur...">
+          <button class="btn success sm" id="saveContactsBtn">Enregistrer les contacts</button>
+        </div>
+      </div>
+
+      <div class="form-grid" style="grid-template-columns:1fr 1fr 1fr 150px 130px auto;align-items:end">
+        <div class="field"><label for="newContactLast">Nom</label><input type="text" id="newContactLast" placeholder="Ex: Dupont"></div>
+        <div class="field"><label for="newContactFirst">Prénom</label><input type="text" id="newContactFirst" placeholder="Ex: Lucas"></div>
+        <div class="field"><label for="newContactPhone">Téléphone</label><input type="tel" id="newContactPhone" placeholder="06 12 34 56 78"></div>
+        <div class="field">
+          <label for="newContactGroup">Groupe</label>
+          <select id="newContactGroup">
+            <option value="Groupe 5">Groupe 5</option>
+            <option value="Hors Groupe 5">Hors Groupe 5</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="newContactChannel">Canal</label>
+          <select id="newContactChannel">
+            <option value="whatsapp">WhatsApp</option>
+            <option value="sms">SMS</option>
+          </select>
+        </div>
+        <button type="button" class="btn primary" id="addContactBtn">+ Ajouter</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Nom</th>
+              <th>Prénom</th>
+              <th>Téléphone</th>
+              <th>Groupe</th>
+              <th>Canal</th>
+              <th>Envoi direct</th>
+            </tr>
+          </thead>
+          <tbody id="contactsTbody"></tbody>
+        </table>
       </div>
     </div>
   </section>
@@ -495,9 +616,9 @@ function buildInitialState() {
         players: [],
         matches: [{id:'m-default',journey:'J12',date:'03/01/2027',opponent:'Prochain adversaire',venue:'Domicile',status:'upcoming',goalsFor:0,goalsAgainst:0}],
         standings: [{name:'MOS3R FC 5',g:3,n:4,p:3,bp:20,bc:23,isUs:true}],
-        trainings: {}, // key: YYYY-MM-DD -> { records: { pid: { status, note } } }
-        matchAvail: {}, // key: matchId -> { records: { pid: { status, note } } }
-        composByMatch: {} // key: matchId -> { system, slots: {} }
+        trainings: {},
+        matchAvail: {},
+        composByMatch: {}
       }
     }
   };
@@ -508,23 +629,42 @@ let weekOffset = 0;
 let selectedTrainDate = null;
 let selectedMatchId = null;
 let currentCompoPhase = 'neutral';
+let trainSort = { col: 'name', dir: 'asc', chipFilter: '' };
+let availSort = { col: 'name', dir: 'asc', chipFilter: '' };
 let toastTimer = null;
 
 function esc(v){return String(v??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));}
 function showToast(msg){
   const t=document.getElementById('toast');
   t.textContent=msg;t.classList.add('show');
-  clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2400);
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2500);
+}
+
+function normalizePhoneFr(raw) {
+  const digits = String(raw || '').replace(/\D+/g, '');
+  if (!digits) return '';
+  if (digits.startsWith('33')) return digits;
+  if (digits.startsWith('0') && digits.length === 10) return '33' + digits.slice(1);
+  return digits;
+}
+
+function splitPlayerName(p) {
+  if (p.lastName || p.firstName) return { lastName: p.lastName || '', firstName: p.firstName || '' };
+  const parts = String(p.name || '').trim().split(/\s+/);
+  return { lastName: parts[0] || '', firstName: parts.slice(1).join(' ') };
+}
+
+function buildDirectMessageUrl(player, text, channel = 'whatsapp') {
+  const phone = normalizePhoneFr(player?.phone);
+  if (!phone) return '';
+  const enc = encodeURIComponent(text || '');
+  return channel === 'sms' ? `sms:+${phone}?body=${enc}` : `https://wa.me/${phone}?text=${enc}`;
 }
 
 function loadState(){
   try{
     const raw = localStorage.getItem(STORAGE_KEY);
-    if(raw){
-      const parsed = JSON.parse(raw);
-      if(parsed?.seasons) return parsed;
-    }
-    // Import automatique de l'ancien stockage multi-saisons si présent
+    if(raw){ const parsed = JSON.parse(raw); if(parsed?.seasons) return parsed; }
     const oldRaw = localStorage.getItem('jmi_coach_tracker_v1_multiseason');
     if(oldRaw){
       const old = JSON.parse(oldRaw);
@@ -535,7 +675,7 @@ function loadState(){
           seasons[k] = {
             label: s.label || k,
             division: s.division || 'Prototype JMI',
-            players: (old.masterPlayers||[]).filter(p=>ids.has(p.id)),
+            players: (old.masterPlayers||[]).filter(p=>ids.has(p.id)).map(p=>({...p,phone:p.phone||'',channel:p.channel||'whatsapp',...splitPlayerName(p)})),
             matches: s.matches?.length ? s.matches : [{id:'m-default',journey:'J12',date:'03/01/2027',opponent:'Adversaire',venue:'Domicile',status:'upcoming',goalsFor:0,goalsAgainst:0}],
             standings: s.standings || [],
             trainings: {},
@@ -565,9 +705,8 @@ function getMondayOfWeek(offset=0){
   mon.setHours(0,0,0,0);
   return mon;
 }
-function findNextTrainingDate(targetDow){ // 2=Mardi, 5=Vendredi
-  const d = new Date();
-  d.setHours(0,0,0,0);
+function findNextTrainingDate(targetDow){
+  const d = new Date(); d.setHours(0,0,0,0);
   for(let i=0;i<14;i++){
     const cand = new Date(d.getFullYear(),d.getMonth(),d.getDate()+i);
     if(cand.getDay()===targetDow) return toIsoDate(cand);
@@ -583,12 +722,21 @@ function statusClass(val){
   return map[val] || '';
 }
 
+function sortRows(rows, sortState, rankMap){
+  const factor = sortState.dir === 'desc' ? -1 : 1;
+  return [...rows].sort((a,b)=>{
+    if(sortState.col==='status') return ((rankMap[a.status]||9)-(rankMap[b.status]||9))*factor;
+    if(sortState.col==='rate'||sortState.col==='streak') return ((a[sortState.col]??-1)-(b[sortState.col]??-1))*factor;
+    return String(a[sortState.col]||'').localeCompare(String(b[sortState.col]||''),'fr')*factor;
+  });
+}
+
 function renderSeasonSelect(){
   const sel = document.getElementById('seasonSelect');
   const keys = Object.keys(state.seasons);
   sel.innerHTML = keys.map(k=>`<option value="${esc(k)}">${esc(state.seasons[k].label||k)}</option>`).join('');
   sel.value = state.activeSeasonId;
-  document.getElementById('divisionSubtitle').textContent = `${getSeason().division} · Entraînements Mardi/Vendredi, Dispos Week-end & Compo`;
+  document.getElementById('divisionSubtitle').textContent = `${getSeason().division} · Entraînements Mardi/Vendredi, Dispos Week-end, Compo & Contacts`;
 }
 
 function renderKPIs(){
@@ -596,7 +744,6 @@ function renderKPIs(){
   const played = s.matches.filter(m=>m.status==='played');
   let v=0,n=0,d=0,bp=0,bc=0;
   played.forEach(m=>{bp+=+m.goalsFor||0;bc+=+m.goalsAgainst||0;if(m.goalsFor>m.goalsAgainst)v++;else if(m.goalsFor===m.goalsAgainst)n++;else d++;});
-  const trainCount = Object.keys(s.trainings).length;
   const activeMatch = getActiveMatch();
   const availRecs = Object.values(s.matchAvail[activeMatch?.id]?.records || {});
   const dispoCnt = availRecs.filter(r=>r.status==='Dispo'||r.status==='Sélectionné').length;
@@ -604,9 +751,9 @@ function renderKPIs(){
     <div class="kpi accent"><div class="lbl">Effectif</div><div class="val">${s.players.length}</div><div class="sub">joueurs actifs</div></div>
     <div class="kpi"><div class="lbl">Bilan</div><div class="val">${v}V·${n}N·${d}D</div><div class="sub">${played.length} matchs</div></div>
     <div class="kpi"><div class="lbl">Buts</div><div class="val">${bp} / ${bc}</div><div class="sub">BP / BC</div></div>
-    <div class="kpi"><div class="lbl">Séances</div><div class="val">${trainCount}</div><div class="sub">enregistrées</div></div>
+    <div class="kpi"><div class="lbl">Séances</div><div class="val">${Object.keys(s.trainings).length}</div><div class="sub">enregistrées</div></div>
     <div class="kpi"><div class="lbl">Dispos Match</div><div class="val">${dispoCnt}</div><div class="sub">${esc(activeMatch?.opponent||'—')}</div></div>
-    <div class="kpi"><div class="lbl">Saison</div><div class="val">${esc(s.label)}</div><div class="sub">sauvegarde locale</div></div>
+    <div class="kpi"><div class="lbl">Saison</div><div class="val">${esc(s.label)}</div><div class="sub">localStorage</div></div>
   `;
 }
 
@@ -651,6 +798,12 @@ function computeAttendanceStats(){
   }).sort((a,b)=>b.rate-a.rate || b.present-a.present);
 }
 
+function updateSortHeaders(tableId, sortState){
+  document.querySelectorAll(`#${tableId} th.sortable`).forEach(th=>{
+    th.dataset.order = th.dataset.sort === sortState.col ? sortState.dir : '';
+  });
+}
+
 function renderTraining(){
   const s = getSeason();
   if(!selectedTrainDate) selectedTrainDate = findNextTrainingDate(2);
@@ -669,8 +822,8 @@ function renderTraining(){
     calHtml += `<div class="cal-day ${isTrain?'is-train':''} ${iso===selectedTrainDate?'is-selected':''}" data-date="${iso}">
       <div class="cal-day-top"><span>${dayNames[i]}</span><span>${d.getDate()}/${d.getMonth()+1}</span></div>
       <div>
-        ${dow===2?'<span class="cal-tag mardi">Entraînement Mardi</span>':''}
-        ${dow===5?'<span class="cal-tag vendredi">Entraînement Vendredi</span>':''}
+        ${dow===2?'<span class="cal-tag mardi">Mardi</span>':''}
+        ${dow===5?'<span class="cal-tag vendredi">Vendredi</span>':''}
         ${saved?'<span class="cal-tag saved">Saisi</span>':''}
       </div>
     </div>`;
@@ -681,60 +834,79 @@ function renderTraining(){
   const dowLabel = dtObj.getDay()===2?'Mardi':(dtObj.getDay()===5?'Vendredi':dtObj.toLocaleDateString('fr-FR',{weekday:'long'}));
   document.getElementById('trainSessionTitle').textContent = `Feuille de présence — ${dowLabel} ${dtObj.toLocaleDateString('fr-FR')}`;
 
+  document.querySelectorAll('.train-chip').forEach(c=>c.classList.toggle('active-filter',c.dataset.status===trainSort.chipFilter));
+
   const grpFilter = document.getElementById('trainGroupFilter').value;
   const sessionRecs = s.trainings[selectedTrainDate]?.records || {};
   const attMap = Object.fromEntries(computeAttendanceStats().map(x=>[x.player.id,x]));
 
-  const filteredPlayers = s.players.filter(p=>grpFilter==='all'||(p.groupe||'Groupe 5')===grpFilter);
-  document.getElementById('trainTbody').innerHTML = filteredPlayers.length ? filteredPlayers.map(p=>{
-    const rec = sessionRecs[p.id] || {status:'Présent',note:''};
-    const att = attMap[p.id] || {present:0,total:0,rate:0,streak:0};
-    return `<tr data-pid="${esc(p.id)}">
-      <td><strong>${esc(p.name)}</strong></td>
-      <td><span class="grp-badge ${p.groupe==='Hors Groupe 5'?'grp-hors':'grp-g5'}">${esc(p.groupe||'Groupe 5')}</span></td>
-      <td>
-        <select class="status-sel ${statusClass(rec.status)} tr-status">
-          ${['Présent','Retard','Absent','Blessé'].map(o=>`<option ${rec.status===o?'selected':''}>${o}</option>`).join('')}
-        </select>
-      </td>
-      <td><input type="text" class="tr-note" value="${esc(rec.note||'')}" placeholder="Motif..."></td>
-      <td>${att.total?att.rate+'% ('+att.present+'/'+att.total+')':'—'}</td>
-      <td>${att.streak?`<span class="status-sel st-absent">${att.streak} abs</span>`:'—'}</td>
-    </tr>`;
-  }).join('') : '<tr><td colspan="6" style="text-align:center;color:var(--muted)">Aucun joueur dans ce groupe</td></tr>';
+  let rows = s.players
+    .filter(p=>grpFilter==='all'||(p.groupe||'Groupe 5')===grpFilter)
+    .map(p=>{
+      const rec = sessionRecs[p.id] || {status:'Présent',note:''};
+      const att = attMap[p.id] || {present:0,total:0,rate:-1,streak:0};
+      return { id:p.id, name:p.name, groupe:p.groupe||'Groupe 5', status:rec.status, note:rec.note||'', rate:att.rate, total:att.total, present:att.present, streak:att.streak, phone:p.phone||'', channel:p.channel||'whatsapp' };
+    });
 
-  const vals = filteredPlayers.map(p=>(sessionRecs[p.id]?.status)||'Présent');
+  if(trainSort.chipFilter) rows = rows.filter(r=>r.status===trainSort.chipFilter);
+  rows = sortRows(rows, trainSort, {'Absent':1,'Blessé':2,'Retard':3,'Présent':4});
+  updateSortHeaders('trainTable', trainSort);
+
+  document.getElementById('trainTbody').innerHTML = rows.length ? rows.map(r=>`
+    <tr data-pid="${esc(r.id)}">
+      <td><strong>${esc(r.name)}</strong></td>
+      <td><span class="grp-badge ${r.groupe==='Hors Groupe 5'?'grp-hors':'grp-g5'}">${esc(r.groupe)}</span></td>
+      <td><select class="status-sel ${statusClass(r.status)} tr-status">${['Présent','Retard','Absent','Blessé'].map(o=>`<option ${r.status===o?'selected':''}>${o}</option>`).join('')}</select></td>
+      <td><input type="text" class="tr-note" value="${esc(r.note)}" placeholder="Motif..."></td>
+      <td>${r.total?r.rate+'% ('+r.present+'/'+r.total+')':'—'}</td>
+      <td>${r.streak?`<span class="status-sel st-absent">${r.streak} abs</span>`:'—'}</td>
+      <td><button type="button" class="btn sm" data-pick-train="${esc(r.id)}">Relancer</button></td>
+    </tr>`).join('') : '<tr><td colspan="7" style="text-align:center;color:var(--muted)">Aucun joueur</td></tr>';
+
+  const allInGroup = s.players.filter(p=>grpFilter==='all'||(p.groupe||'Groupe 5')===grpFilter).map(p=>(sessionRecs[p.id]?.status)||'Présent');
   document.getElementById('trainKpis').innerHTML = `
-    <div class="kpi"><div class="lbl">Présents</div><div class="val" style="color:#86efac">${vals.filter(v=>v==='Présent').length}</div><div class="sub">sur ${filteredPlayers.length}</div></div>
-    <div class="kpi"><div class="lbl">Retards</div><div class="val" style="color:#fde68a">${vals.filter(v=>v==='Retard').length}</div><div class="sub">séance</div></div>
-    <div class="kpi"><div class="lbl">Absents</div><div class="val" style="color:#fca5a5">${vals.filter(v=>v==='Absent').length}</div><div class="sub">séance</div></div>
-    <div class="kpi"><div class="lbl">Blessés</div><div class="val" style="color:#e9d5ff">${vals.filter(v=>v==='Blessé').length}</div><div class="sub">infirmerie</div></div>
+    <div class="kpi"><div class="lbl">Présents</div><div class="val" style="color:#86efac">${allInGroup.filter(v=>v==='Présent').length}</div><div class="sub">sur ${allInGroup.length}</div></div>
+    <div class="kpi"><div class="lbl">Retards</div><div class="val" style="color:#fde68a">${allInGroup.filter(v=>v==='Retard').length}</div><div class="sub">séance</div></div>
+    <div class="kpi"><div class="lbl">Absents</div><div class="val" style="color:#fca5a5">${allInGroup.filter(v=>v==='Absent').length}</div><div class="sub">séance</div></div>
+    <div class="kpi"><div class="lbl">Blessés</div><div class="val" style="color:#e9d5ff">${allInGroup.filter(v=>v==='Blessé').length}</div><div class="sub">infirmerie</div></div>
   `;
 
-  // Classement assiduité
   const rankRows = computeAttendanceStats().filter(x=>grpFilter==='all'||(x.player.groupe||'Groupe 5')===grpFilter);
   document.getElementById('attendanceRankTbody').innerHTML = rankRows.map((x,i)=>`
-    <tr>
-      <td>${i+1}</td><td><strong>${esc(x.player.name)}</strong></td>
-      <td><span class="grp-badge ${x.player.groupe==='Hors Groupe 5'?'grp-hors':'grp-g5'}">${esc(x.player.groupe||'Groupe 5')}</span></td>
-      <td>${x.present}/${x.total}</td><td><strong>${x.rate}%</strong></td><td>${x.streak||'—'}</td>
-    </tr>`).join('');
+    <tr><td>${i+1}</td><td><strong>${esc(x.player.name)}</strong></td><td><span class="grp-badge ${x.player.groupe==='Hors Groupe 5'?'grp-hors':'grp-g5'}">${esc(x.player.groupe||'Groupe 5')}</span></td><td>${x.present}/${x.total}</td><td><strong>${x.rate}%</strong></td><td>${x.streak||'—'}</td></tr>`).join('');
 
-  buildTrainMessage(filteredPlayers, sessionRecs, `${dowLabel} ${dtObj.toLocaleDateString('fr-FR')}`);
+  buildTrainDispatch(s.players, sessionRecs, `${dowLabel} ${dtObj.toLocaleDateString('fr-FR')}`);
 }
 
-function buildTrainMessage(players, recs, label){
+function buildTrainDispatch(players, recs, label){
   const tpl = document.getElementById('trainMsgTpl').value;
-  const abs = players.filter(p=>recs[p.id]?.status==='Absent').map(p=>p.name);
-  const bls = players.filter(p=>recs[p.id]?.status==='Blessé').map(p=>p.name);
-  const ret = players.filter(p=>recs[p.id]?.status==='Retard').map(p=>p.name);
-  if(tpl==='convoc'){
-    document.getElementById('trainMsgOut').value = `⚽ Entraînement (${label}) : merci de confirmer votre présence (Présent / Retard / Absent / Blessé).`;
-  } else if(tpl==='recap'){
-    document.getElementById('trainMsgOut').value = `📋 Récap entraînement (${label}) :\n- Absents : ${abs.join(', ')||'Aucun'}\n- Blessés : ${bls.join(', ')||'Aucun'}\n- Retards : ${ret.join(', ')||'Aucun'}`;
-  } else {
-    document.getElementById('trainMsgOut').value = `⏰ Relance (${label}) : merci aux absents/joueurs sans retour (${abs.join(', ')||'tous notés'}) de prévenir le staff.`;
-  }
+  const absPlayers = players.filter(p=>(recs[p.id]?.status)==='Absent'||(recs[p.id]?.status)==='Blessé');
+  const absNames = players.filter(p=>recs[p.id]?.status==='Absent').map(p=>p.name);
+  const blsNames = players.filter(p=>recs[p.id]?.status==='Blessé').map(p=>p.name);
+  const retNames = players.filter(p=>recs[p.id]?.status==='Retard').map(p=>p.name);
+
+  let msg = '';
+  if(tpl==='convoc') msg = `⚽ Entraînement (${label}) : merci de confirmer votre présence (Présent / Retard / Absent / Blessé).`;
+  else if(tpl==='recap') msg = `📋 Récap entraînement (${label}) :\n- Absents : ${absNames.join(', ')||'Aucun'}\n- Blessés : ${blsNames.join(', ')||'Aucun'}\n- Retards : ${retNames.join(', ')||'Aucun'}`;
+  else msg = `⏰ Relance (${label}) : merci de nous faire un retour rapide pour la séance (${absPlayers.map(p=>p.name).join(', ')||'tous notés'}).`;
+
+  const out = document.getElementById('trainMsgOut');
+  out.value = msg;
+
+  const sel = document.getElementById('trainRecipientSelect');
+  const prevVal = sel.value;
+  sel.innerHTML = players.map(p=>`<option value="${esc(p.id)}">${esc(p.name)} ${p.phone?'('+esc(p.phone)+')':'(sans tél.)'}</option>`).join('');
+  if(prevVal && players.some(p=>p.id===prevVal)) sel.value = prevVal;
+  const target = players.find(p=>p.id===sel.value) || players[0];
+
+  const wa = document.getElementById('trainWaLink');
+  const sms = document.getElementById('trainSmsLink');
+  wa.href = buildDirectMessageUrl(target, msg, 'whatsapp') || '#';
+  sms.href = buildDirectMessageUrl(target, msg, 'sms') || '#';
+
+  const phones = absPlayers.map(p=>p.phone).filter(Boolean);
+  document.getElementById('trainPhonesPreview').textContent = phones.length ? `${phones.length} numéro(s) prêt(s)` : 'Aucun numéro renseigné';
+  document.getElementById('copyTrainAbsPhonesBtn').dataset.phones = phones.join(', ');
 }
 
 function getActiveMatch(){
@@ -750,7 +922,6 @@ function renderMatchesTab(){
   const active = getActiveMatch();
   if(active) sel.value = active.id;
 
-  // Résultats
   document.getElementById('fullMatchList').innerHTML = s.matches.map(m=>{
     const cls = m.status!=='played'?'res-A':(m.goalsFor>m.goalsAgainst?'res-V':(m.goalsFor===m.goalsAgainst?'res-N':'res-D'));
     return `<div class="match-card">
@@ -767,26 +938,32 @@ function renderMatchesTab(){
 function renderAvail(match){
   if(!match) return;
   const s = getSeason();
+  document.querySelectorAll('.avail-chip').forEach(c=>c.classList.toggle('active-filter',c.dataset.status===availSort.chipFilter));
   const grp = document.getElementById('availGroupFilter').value;
   const recs = s.matchAvail[match.id]?.records || {};
-  const list = s.players.filter(p=>grp==='all'||(p.groupe||'Groupe 5')===grp);
 
-  document.getElementById('availTbody').innerHTML = list.map(p=>{
-    const rec = recs[p.id] || {status:'Dispo',note:''};
-    return `<tr data-pid="${esc(p.id)}">
-      <td><strong>${esc(p.name)}</strong></td>
-      <td><span class="grp-badge ${p.groupe==='Hors Groupe 5'?'grp-hors':'grp-g5'}">${esc(p.groupe||'Groupe 5')}</span></td>
-      <td>${esc(p.poste1||'—')}</td>
-      <td>
-        <select class="status-sel ${statusClass(rec.status)} av-status">
-          ${['Dispo','Sélectionné','Incertain','Indispo'].map(o=>`<option ${rec.status===o?'selected':''}>${o}</option>`).join('')}
-        </select>
-      </td>
-      <td><input type="text" class="av-note" value="${esc(rec.note||'')}" placeholder="Commentaire..."></td>
-    </tr>`;
-  }).join('');
+  let list = s.players
+    .filter(p=>grp==='all'||(p.groupe||'Groupe 5')===grp)
+    .map(p=>{
+      const rec = recs[p.id] || {status:'Dispo',note:''};
+      return { id:p.id, name:p.name, groupe:p.groupe||'Groupe 5', poste:p.poste1||'—', status:rec.status, note:rec.note||'', phone:p.phone||'' };
+    });
 
-  const statuses = list.map(p=>(recs[p.id]?.status)||'Dispo');
+  if(availSort.chipFilter) list = list.filter(r=>r.status===availSort.chipFilter);
+  list = sortRows(list, availSort, {'Indispo':1,'Incertain':2,'Dispo':3,'Sélectionné':4});
+  updateSortHeaders('availTable', availSort);
+
+  document.getElementById('availTbody').innerHTML = list.map(r=>`
+    <tr data-pid="${esc(r.id)}">
+      <td><strong>${esc(r.name)}</strong></td>
+      <td><span class="grp-badge ${r.groupe==='Hors Groupe 5'?'grp-hors':'grp-g5'}">${esc(r.groupe)}</span></td>
+      <td>${esc(r.poste)}</td>
+      <td><select class="status-sel ${statusClass(r.status)} av-status">${['Dispo','Sélectionné','Incertain','Indispo'].map(o=>`<option ${r.status===o?'selected':''}>${o}</option>`).join('')}</select></td>
+      <td><input type="text" class="av-note" value="${esc(r.note)}" placeholder="Commentaire..."></td>
+      <td><button type="button" class="btn sm" data-pick-avail="${esc(r.id)}">Relancer</button></td>
+    </tr>`).join('');
+
+  const statuses = list.map(r=>r.status);
   document.getElementById('availKpis').innerHTML = `
     <div class="kpi"><div class="lbl">Dispos</div><div class="val" style="color:#86efac">${statuses.filter(x=>x==='Dispo').length}</div><div class="sub">week-end</div></div>
     <div class="kpi"><div class="lbl">Sélectionnés</div><div class="val" style="color:#93c5fd">${statuses.filter(x=>x==='Sélectionné').length}</div><div class="sub">groupe</div></div>
@@ -794,18 +971,33 @@ function renderAvail(match){
     <div class="kpi"><div class="lbl">Indispos</div><div class="val" style="color:#fca5a5">${statuses.filter(x=>x==='Indispo').length}</div><div class="sub">forfait</div></div>
   `;
 
-  const by = st => list.filter(p=>((recs[p.id]?.status)||'Dispo')===st).map(p=>p.name);
+  const by = st => s.players.filter(p=>((recs[p.id]?.status)||'Dispo')===st);
+  const okList = [...by('Sélectionné'), ...by('Dispo')];
   document.getElementById('availSummaryBox').innerHTML = `
-    <div>✅ <strong>Dispos / Sélectionnés :</strong> ${[...by('Sélectionné'),...by('Dispo')].join(', ')||'Aucun'}</div>
-    <div>⚠️ <strong>Incertains :</strong> ${by('Incertain').join(', ')||'Aucun'}</div>
-    <div>❌ <strong>Indispos :</strong> ${by('Indispo').join(', ')||'Aucun'}</div>
+    <div>✅ <strong>Dispos / Sélectionnés :</strong> ${okList.map(p=>p.name).join(', ')||'Aucun'}</div>
+    <div>⚠️ <strong>Incertains :</strong> ${by('Incertain').map(p=>p.name).join(', ')||'Aucun'}</div>
+    <div>❌ <strong>Indispos :</strong> ${by('Indispo').map(p=>p.name).join(', ')||'Aucun'}</div>
   `;
 
   const tpl = document.getElementById('availMsgTpl').value;
   const label = `${match.journey||'Match'} vs ${match.opponent||''} (${match.date||''})`;
-  if(tpl==='poll') document.getElementById('availMsgOut').value = `⚽ Dispos pour ${label} : merci de répondre Dispo / Incertain / Indispo.`;
-  else if(tpl==='callup') document.getElementById('availMsgOut').value = `✅ Groupe ${label} :\n${[...by('Sélectionné'),...by('Dispo')].map(n=>'- '+n).join('\n')||'À définir'}`;
-  else document.getElementById('availMsgOut').value = `📋 Point staff ${label} :\n- Incertains : ${by('Incertain').join(', ')||'Aucun'}\n- Indispos : ${by('Indispo').join(', ')||'Aucun'}`;
+  let msg = '';
+  if(tpl==='poll') msg = `⚽ Dispos pour ${label} : merci de répondre Dispo / Incertain / Indispo.`;
+  else if(tpl==='callup') msg = `✅ Groupe ${label} :\n${okList.map(p=>'- '+p.name).join('\n')||'À définir'}`;
+  else msg = `📋 Point staff ${label} :\n- Incertains : ${by('Incertain').map(p=>p.name).join(', ')||'Aucun'}\n- Indispos : ${by('Indispo').map(p=>p.name).join(', ')||'Aucun'}`;
+  document.getElementById('availMsgOut').value = msg;
+
+  const sel = document.getElementById('availRecipientSelect');
+  const prev = sel.value;
+  sel.innerHTML = s.players.map(p=>`<option value="${esc(p.id)}">${esc(p.name)} ${p.phone?'('+esc(p.phone)+')':'(sans tél.)'}</option>`).join('');
+  if(prev && s.players.some(p=>p.id===prev)) sel.value = prev;
+  const target = s.players.find(p=>p.id===sel.value) || s.players[0];
+  document.getElementById('availWaLink').href = buildDirectMessageUrl(target, msg, 'whatsapp') || '#';
+  document.getElementById('availSmsLink').href = buildDirectMessageUrl(target, msg, 'sms') || '#';
+
+  const phones = okList.map(p=>p.phone).filter(Boolean);
+  document.getElementById('availPhonesPreview').textContent = phones.length ? `${phones.length} numéro(s) prêt(s)` : 'Aucun numéro renseigné';
+  document.getElementById('copyAvailPhonesBtn').dataset.phones = phones.join(', ');
 }
 
 function renderCompo(match){
@@ -843,10 +1035,39 @@ function renderCompo(match){
     </div>`).join('');
 }
 
+function renderContacts(){
+  const s = getSeason();
+  const q = (document.getElementById('contactSearch').value||'').toLowerCase();
+  const grp = document.getElementById('contactGroupFilter').value;
+  const rows = s.players.filter(p=>{
+    if(grp!=='all' && (p.groupe||'Groupe 5')!==grp) return false;
+    const {lastName,firstName} = splitPlayerName(p);
+    return !q || `${p.name} ${lastName} ${firstName} ${p.phone||''}`.toLowerCase().includes(q);
+  });
+  document.getElementById('contactsTbody').innerHTML = rows.length ? rows.map(p=>{
+    const {lastName,firstName} = splitPlayerName(p);
+    const ch = p.channel || 'whatsapp';
+    const waUrl = buildDirectMessageUrl(p, `Salut ${firstName || p.name}, petit point JMI.`, 'whatsapp');
+    const smsUrl = buildDirectMessageUrl(p, `Salut ${firstName || p.name}, petit point JMI.`, 'sms');
+    return `<tr data-pid="${esc(p.id)}">
+      <td><input type="text" class="ct-last" value="${esc(lastName)}" placeholder="Nom"></td>
+      <td><input type="text" class="ct-first" value="${esc(firstName)}" placeholder="Prénom"></td>
+      <td><input type="tel" class="ct-phone" value="${esc(p.phone||'')}" placeholder="06 12 34 56 78"></td>
+      <td><select class="ct-group"><option ${p.groupe==='Groupe 5'?'selected':''}>Groupe 5</option><option ${p.groupe==='Hors Groupe 5'?'selected':''}>Hors Groupe 5</option></select></td>
+      <td><select class="ct-channel"><option value="whatsapp" ${ch==='whatsapp'?'selected':''}>WhatsApp</option><option value="sms" ${ch==='sms'?'selected':''}>SMS</option></select></td>
+      <td style="display:flex;gap:6px">
+        ${waUrl?`<a class="btn success sm" href="${esc(waUrl)}" target="_blank" rel="noopener noreferrer">WA</a>`:'<span style="color:var(--muted)">—</span>'}
+        ${smsUrl?`<a class="btn sm" href="${esc(smsUrl)}">SMS</a>`:''}
+      </td>
+    </tr>`;
+  }).join('') : '<tr><td colspan="6" style="text-align:center;color:var(--muted)">Aucun joueur</td></tr>';
+}
+
 function renderStandings(){
   const list = [...getSeason().standings].sort((a,b)=>(b.g*3+b.n)-(a.g*3+a.n));
   document.getElementById('standingsTbody').innerHTML = list.map((t,i)=>`
-    <tr class="${t.isUs?'highlight-us':''}"><td>${i+1}</td><td>${esc(t.name)}</td><td><strong>${t.g*3+t.n}</strong></td><td>${t.g+t.n+t.p}</td><td>${t.g}</td><td>${t.n}</td><td>${t.p}</td><td>${t.bp}</td><td>${t.bc}</td><td>${t.bp-t.bc}</td></tr>`).join('');
+    <tr class="${t.isUs?'highlight-us':''}"><td>${i+1}</td><td><div class="team-cell"><span class="club-badge" data-team="${esc(t.name)}"></span><span>${esc(t.name)}</span></div></td><td><strong>${t.g*3+t.n}</strong></td><td>${t.g+t.n+t.p}</td><td>${t.g}</td><td>${t.n}</td><td>${t.p}</td><td>${t.bp}</td><td>${t.bc}</td><td>${t.bp-t.bc}</td></tr>`).join('');
+  window.__paintMos3rLogos?.();
 }
 
 function renderPlayers(){
@@ -870,7 +1091,7 @@ function renderLeaders(){
 
 function renderAll(){
   renderSeasonSelect(); renderKPIs(); renderCharts(); renderLeaders();
-  renderTraining(); renderMatchesTab(); renderStandings(); renderPlayers();
+  renderTraining(); renderMatchesTab(); renderContacts(); renderStandings(); renderPlayers();
 }
 
 function switchView(v){
@@ -887,7 +1108,7 @@ function bind(){
   document.querySelectorAll('.sub-tab').forEach(b=>b.addEventListener('click',()=>switchSubView(b.dataset.subview)));
   document.getElementById('seasonSelect').addEventListener('change',e=>{state.activeSeasonId=e.target.value;saveState();renderAll();});
 
-  // Calendrier entraînements
+  // Calendrier & tri Entraînements
   document.getElementById('prevWeekBtn').addEventListener('click',()=>{weekOffset--;renderTraining();});
   document.getElementById('nextWeekBtn').addEventListener('click',()=>{weekOffset++;renderTraining();});
   document.getElementById('jumpNextTueBtn').addEventListener('click',()=>{weekOffset=0;selectedTrainDate=findNextTrainingDate(2);renderTraining();});
@@ -896,31 +1117,76 @@ function bind(){
     const card=e.target.closest('.cal-day'); if(!card) return;
     selectedTrainDate=card.dataset.date; renderTraining();
   });
+  document.querySelectorAll('.train-chip').forEach(chip=>chip.addEventListener('click',()=>{
+    const st = chip.dataset.status;
+    trainSort.chipFilter = trainSort.chipFilter === st ? '' : st;
+    trainSort.col = 'status';
+    renderTraining();
+  }));
+  document.getElementById('clearTrainChipBtn').addEventListener('click',()=>{trainSort.chipFilter='';renderTraining();});
+  document.querySelectorAll('#trainTable th.sortable').forEach(th=>th.addEventListener('click',()=>{
+    const col = th.dataset.sort;
+    trainSort.dir = (trainSort.col===col && trainSort.dir==='asc') ? 'desc' : 'asc';
+    trainSort.col = col;
+    renderTraining();
+  }));
   document.getElementById('trainGroupFilter').addEventListener('change',renderTraining);
   document.getElementById('trainMsgTpl').addEventListener('change',renderTraining);
+  document.getElementById('trainRecipientSelect').addEventListener('change',renderTraining);
   document.getElementById('trainTbody').addEventListener('change',e=>{
     if(e.target.classList.contains('tr-status')) e.target.className='status-sel '+statusClass(e.target.value)+' tr-status';
   });
+  document.getElementById('trainTbody').addEventListener('click',e=>{
+    const btn = e.target.closest('[data-pick-train]'); if(!btn) return;
+    document.getElementById('trainRecipientSelect').value = btn.dataset.pickTrain;
+    renderTraining();
+    showToast('Destinataire sélectionné');
+  });
   document.getElementById('saveTrainingBtn').addEventListener('click',()=>{
-    const s=getSeason();
-    const records={};
+    const s=getSeason(), records={};
     document.querySelectorAll('#trainTbody tr[data-pid]').forEach(tr=>{
       records[tr.dataset.pid]={status:tr.querySelector('.tr-status').value,note:tr.querySelector('.tr-note').value.trim()};
     });
     s.trainings[selectedTrainDate]={records};
-    saveState(); renderKPIs(); renderLeaders(); renderTraining(); showToast('Présences entraînement enregistrées');
+    saveState(); renderKPIs(); renderLeaders(); renderTraining(); showToast('Présences enregistrées');
   });
   document.getElementById('copyTrainMsgBtn').addEventListener('click',async()=>{
     await navigator.clipboard?.writeText(document.getElementById('trainMsgOut').value);
-    showToast('Message entraînement copié');
+    showToast('Message groupe copié');
+  });
+  document.getElementById('copyTrainAbsPhonesBtn').addEventListener('click',async e=>{
+    const phones = e.currentTarget.dataset.phones || '';
+    if(!phones){showToast('Aucun numéro à copier');return;}
+    await navigator.clipboard?.writeText(phones);
+    showToast('Numéros absents/blessés copiés');
   });
 
-  // Matchs / Dispos / Compo
+  // Matchs / Dispos / tri / Compo
   document.getElementById('weekendMatchSelect').addEventListener('change',e=>{selectedMatchId=e.target.value;renderMatchesTab();renderKPIs();});
+  document.querySelectorAll('.avail-chip').forEach(chip=>chip.addEventListener('click',()=>{
+    const st = chip.dataset.status;
+    availSort.chipFilter = availSort.chipFilter === st ? '' : st;
+    availSort.col = 'status';
+    renderAvail(getActiveMatch());
+  }));
+  document.getElementById('clearAvailChipBtn').addEventListener('click',()=>{availSort.chipFilter='';renderAvail(getActiveMatch());});
+  document.querySelectorAll('#availTable th.sortable').forEach(th=>th.addEventListener('click',()=>{
+    const col = th.dataset.sort;
+    availSort.dir = (availSort.col===col && availSort.dir==='asc') ? 'desc' : 'asc';
+    availSort.col = col;
+    renderAvail(getActiveMatch());
+  }));
   document.getElementById('availGroupFilter').addEventListener('change',()=>renderAvail(getActiveMatch()));
   document.getElementById('availMsgTpl').addEventListener('change',()=>renderAvail(getActiveMatch()));
+  document.getElementById('availRecipientSelect').addEventListener('change',()=>renderAvail(getActiveMatch()));
   document.getElementById('availTbody').addEventListener('change',e=>{
     if(e.target.classList.contains('av-status')) e.target.className='status-sel '+statusClass(e.target.value)+' av-status';
+  });
+  document.getElementById('availTbody').addEventListener('click',e=>{
+    const btn = e.target.closest('[data-pick-avail]'); if(!btn) return;
+    document.getElementById('availRecipientSelect').value = btn.dataset.pickAvail;
+    renderAvail(getActiveMatch());
+    showToast('Destinataire sélectionné');
   });
   document.getElementById('saveAvailBtn').addEventListener('click',()=>{
     const s=getSeason(), m=getActiveMatch(); if(!m) return;
@@ -933,7 +1199,13 @@ function bind(){
   });
   document.getElementById('copyAvailMsgBtn').addEventListener('click',async()=>{
     await navigator.clipboard?.writeText(document.getElementById('availMsgOut').value);
-    showToast('Message match copié');
+    showToast('Message groupe copié');
+  });
+  document.getElementById('copyAvailPhonesBtn').addEventListener('click',async e=>{
+    const phones = e.currentTarget.dataset.phones || '';
+    if(!phones){showToast('Aucun numéro à copier');return;}
+    await navigator.clipboard?.writeText(phones);
+    showToast('Numéros dispos copiés');
   });
   document.getElementById('fullMatchList').addEventListener('click',e=>{
     const btn=e.target.closest('[data-open-avail]'); if(!btn) return;
@@ -959,6 +1231,48 @@ function bind(){
   document.getElementById('clearCompoBtn').addEventListener('click',()=>{
     const s=getSeason(), m=getActiveMatch(); if(!m) return;
     s.composByMatch[m.id].slots={}; saveState(); renderCompo(m);
+  });
+
+  // Infos Joueurs (Contacts)
+  document.getElementById('contactSearch').addEventListener('input',renderContacts);
+  document.getElementById('contactGroupFilter').addEventListener('change',renderContacts);
+  document.getElementById('addContactBtn').addEventListener('click',()=>{
+    const last = document.getElementById('newContactLast').value.trim();
+    const first = document.getElementById('newContactFirst').value.trim();
+    const phone = document.getElementById('newContactPhone').value.trim();
+    const groupe = document.getElementById('newContactGroup').value;
+    const channel = document.getElementById('newContactChannel').value;
+    if(!last && !first){showToast('Renseignez au moins un nom ou prénom');return;}
+    const s = getSeason();
+    s.players.push({
+      id: 'p-' + Date.now(),
+      name: `${last} ${first}`.trim(),
+      lastName: last,
+      firstName: first,
+      phone,
+      groupe,
+      channel,
+      poste1: '—',
+      num: ''
+    });
+    document.getElementById('newContactLast').value='';
+    document.getElementById('newContactFirst').value='';
+    document.getElementById('newContactPhone').value='';
+    saveState(); renderAll(); showToast('Joueur ajouté');
+  });
+  document.getElementById('saveContactsBtn').addEventListener('click',()=>{
+    const s = getSeason();
+    const map = Object.fromEntries(s.players.map(p=>[p.id,p]));
+    document.querySelectorAll('#contactsTbody tr[data-pid]').forEach(tr=>{
+      const p = map[tr.dataset.pid]; if(!p) return;
+      p.lastName = tr.querySelector('.ct-last').value.trim();
+      p.firstName = tr.querySelector('.ct-first').value.trim();
+      p.name = `${p.lastName} ${p.firstName}`.trim() || p.name;
+      p.phone = tr.querySelector('.ct-phone').value.trim();
+      p.groupe = tr.querySelector('.ct-group').value;
+      p.channel = tr.querySelector('.ct-channel').value;
+    });
+    saveState(); renderAll(); showToast('Contacts enregistrés');
   });
 
   // Éditeur match
@@ -992,14 +1306,11 @@ function bind(){
     const r=new FileReader(); r.onload=()=>{
       try{
         const d=JSON.parse(r.result);
-        if(d?.seasons){state=d;}
-        else if(d?.masterPlayers && d?.seasons){
-          const seasons={};
-          Object.entries(d.seasons).forEach(([k,s])=>{
-            const ids=new Set(s.playerIds||(d.masterPlayers||[]).map(p=>p.id));
-            seasons[k]={label:s.label||k,division:s.division||'Prototype JMI',players:(d.masterPlayers||[]).filter(p=>ids.has(p.id)),matches:s.matches||[],standings:s.standings||[],trainings:{},matchAvail:{},composByMatch:{}};
+        if(d?.seasons){
+          Object.values(d.seasons).forEach(sec=>{
+            sec.players = (sec.players||[]).map(p=>({...p,phone:p.phone||'',channel:p.channel||'whatsapp',...splitPlayerName(p)}));
           });
-          state={activeSeasonId:d.activeSeasonId||Object.keys(seasons)[0],seasons};
+          state=d;
         }
         saveState(); renderAll(); showToast('JSON importé');
       }catch{showToast('JSON invalide');}
@@ -1013,6 +1324,32 @@ function bind(){
 
 bind();
 renderAll();
+</script>
+<script>
+(function(){
+  if (window.__mos3rLogosReady) return;
+  window.__mos3rLogosReady = true;
+  const SHEET = './Gemini_Generated_Image.jpeg';
+  const MAP = {
+    'MOS3R': [0,0], 'REVENTIN': [0,1], 'SEYSSUEL': [0,2], 'SAINT MAURICE': [0,3], 'ST MAURICE': [0,3],
+    'CHEYSSIEU': [1,0], 'ARTAS': [1,1], 'VAREZE': [1,2], 'BEAUVOIR': [1,3],
+    'ESTRABLIN': [2,0], 'EYZIN': [2,1], 'AGNIN': [2,2], 'AGNIGN': [2,2]
+  };
+  function paint() {
+    document.querySelectorAll('#standingsTbody .club-badge').forEach(badge => {
+      const txt = (badge.dataset.team || badge.closest('tr')?.innerText || '').toUpperCase();
+      const key = Object.keys(MAP).find(k => txt.includes(k));
+      if (!key || badge.dataset.done) return;
+      const [r,c] = MAP[key];
+      badge.dataset.done = '1';
+      badge.innerHTML = '';
+      badge.style.padding = '0';
+      badge.style.background = `url("${SHEET}") ${(c/3)*100}% ${(r/2)*100}% / 400% 300% no-repeat`;
+    });
+  }
+  window.__paintMos3rLogos = paint;
+  paint();
+})();
 </script>
 </body>
 </html>
