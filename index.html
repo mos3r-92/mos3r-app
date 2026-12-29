@@ -278,6 +278,12 @@ input,select,textarea{background:#0a1829;border:1px solid #2e4d70;color:#fff;bor
             <button type="button" class="btn sm" id="copyTrainAbsPhonesBtn">Copier numéros Absents / Blessés</button>
             <small id="trainPhonesPreview" style="color:var(--muted)"></small>
           </div>
+          <div class="dispatch-actions">
+            <button type="button" class="btn primary sm" id="queueAllTrainBtn">Tout relancer (Absents / Blessés / Retards)</button>
+            <button type="button" class="btn success sm" id="nextTrainQueueBtn">Ouvrir le suivant →</button>
+            <button type="button" class="btn sm" id="clearTrainQueueBtn">Vider la file</button>
+          </div>
+          <div id="trainQueueList" style="display:grid;gap:6px"></div>
         </div>
       </div>
 
@@ -376,6 +382,12 @@ input,select,textarea{background:#0a1829;border:1px solid #2e4d70;color:#fff;bor
                 <button type="button" class="btn sm" id="copyAvailPhonesBtn">Copier numéros Dispos / Sélect.</button>
                 <small id="availPhonesPreview" style="color:var(--muted)"></small>
               </div>
+              <div class="dispatch-actions">
+                <button type="button" class="btn primary sm" id="queueAllAvailBtn">Tout relancer (Incertains / Indispos)</button>
+                <button type="button" class="btn success sm" id="nextAvailQueueBtn">Ouvrir le suivant →</button>
+                <button type="button" class="btn sm" id="clearAvailQueueBtn">Vider la file</button>
+              </div>
+              <div id="availQueueList" style="display:grid;gap:6px"></div>
             </div>
           </div>
           <div class="panel" style="margin:0">
@@ -631,6 +643,8 @@ let selectedMatchId = null;
 let currentCompoPhase = 'neutral';
 let trainSort = { col: 'name', dir: 'asc', chipFilter: '' };
 let availSort = { col: 'name', dir: 'asc', chipFilter: '' };
+let trainQueue = [];
+let availQueue = [];
 let toastTimer = null;
 
 function esc(v){return String(v??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));}
@@ -804,6 +818,51 @@ function updateSortHeaders(tableId, sortState){
   });
 }
 
+function renderQueue(list, boxId, msgInputId, prefix) {
+  const box = document.getElementById(boxId);
+  if (!box) return;
+  if (!list.length) {
+    box.innerHTML = '<small style="color:var(--muted)">Aucun joueur dans la file de relance.</small>';
+    return;
+  }
+  const msg = document.getElementById(msgInputId)?.value || '';
+  box.innerHTML = list.map((item, idx) => {
+    const wa = buildDirectMessageUrl(item, msg, 'whatsapp');
+    const sms = buildDirectMessageUrl(item, msg, 'sms');
+    return `
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 10px;border-radius:8px;background:${item.sent ? 'rgba(36,200,120,.14)' : '#102237'};border:1px solid ${item.sent ? '#24c878' : '#294566'}">
+        <label style="display:flex;align-items:center;gap:8px;cursor:pointer">
+          <input type="checkbox" ${item.checked ? 'checked' : ''} data-toggle-q="${prefix}" data-idx="${idx}">
+          <span><strong>${esc(item.name)}</strong> <small style="color:var(--muted)">(${esc(item.status)} · ${esc(item.phone || 'sans tél.')})</small></span>
+        </label>
+        <div style="display:flex;gap:6px;align-items:center">
+          ${wa ? `<a class="btn success sm" href="${esc(wa)}" target="_blank" rel="noopener noreferrer" data-send-q="${prefix}" data-idx="${idx}">WhatsApp</a>` : ''}
+          ${sms ? `<a class="btn sm" href="${esc(sms)}" data-send-q="${prefix}" data-idx="${idx}">SMS</a>` : ''}
+          ${item.sent ? '<small style="color:#86efac;font-weight:700">Ouvert</small>' : ''}
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function openNextInQueue(list, boxId, msgInputId, prefix) {
+  if (!list.length) {
+    showToast('La file est vide. Clique d’abord sur « Tout relancer ».');
+    return;
+  }
+  const msg = document.getElementById(msgInputId)?.value || '';
+  const idx = list.findIndex(item => item.checked && !item.sent && normalizePhoneFr(item.phone));
+  if (idx === -1) {
+    showToast('Plus aucun joueur coché avec numéro à relancer.');
+    return;
+  }
+  const item = list[idx];
+  const url = buildDirectMessageUrl(item, msg, 'whatsapp');
+  item.sent = true;
+  renderQueue(list, boxId, msgInputId, prefix);
+  window.open(url, '_blank', 'noopener,noreferrer');
+  showToast(`Ouverture WhatsApp : ${item.name}`);
+}
+
 function renderTraining(){
   const s = getSeason();
   if(!selectedTrainDate) selectedTrainDate = findNextTrainingDate(2);
@@ -890,8 +949,7 @@ function buildTrainDispatch(players, recs, label){
   else if(tpl==='recap') msg = `📋 Récap entraînement (${label}) :\n- Absents : ${absNames.join(', ')||'Aucun'}\n- Blessés : ${blsNames.join(', ')||'Aucun'}\n- Retards : ${retNames.join(', ')||'Aucun'}`;
   else msg = `⏰ Relance (${label}) : merci de nous faire un retour rapide pour la séance (${absPlayers.map(p=>p.name).join(', ')||'tous notés'}).`;
 
-  const out = document.getElementById('trainMsgOut');
-  out.value = msg;
+  document.getElementById('trainMsgOut').value = msg;
 
   const sel = document.getElementById('trainRecipientSelect');
   const prevVal = sel.value;
@@ -899,14 +957,14 @@ function buildTrainDispatch(players, recs, label){
   if(prevVal && players.some(p=>p.id===prevVal)) sel.value = prevVal;
   const target = players.find(p=>p.id===sel.value) || players[0];
 
-  const wa = document.getElementById('trainWaLink');
-  const sms = document.getElementById('trainSmsLink');
-  wa.href = buildDirectMessageUrl(target, msg, 'whatsapp') || '#';
-  sms.href = buildDirectMessageUrl(target, msg, 'sms') || '#';
+  document.getElementById('trainWaLink').href = buildDirectMessageUrl(target, msg, 'whatsapp') || '#';
+  document.getElementById('trainSmsLink').href = buildDirectMessageUrl(target, msg, 'sms') || '#';
 
   const phones = absPlayers.map(p=>p.phone).filter(Boolean);
   document.getElementById('trainPhonesPreview').textContent = phones.length ? `${phones.length} numéro(s) prêt(s)` : 'Aucun numéro renseigné';
   document.getElementById('copyTrainAbsPhonesBtn').dataset.phones = phones.join(', ');
+
+  renderQueue(trainQueue, 'trainQueueList', 'trainMsgOut', 'train');
 }
 
 function getActiveMatch(){
@@ -998,6 +1056,8 @@ function renderAvail(match){
   const phones = okList.map(p=>p.phone).filter(Boolean);
   document.getElementById('availPhonesPreview').textContent = phones.length ? `${phones.length} numéro(s) prêt(s)` : 'Aucun numéro renseigné';
   document.getElementById('copyAvailPhonesBtn').dataset.phones = phones.join(', ');
+
+  renderQueue(availQueue, 'availQueueList', 'availMsgOut', 'avail');
 }
 
 function renderCompo(match){
@@ -1159,6 +1219,50 @@ function bind(){
     if(!phones){showToast('Aucun numéro à copier');return;}
     await navigator.clipboard?.writeText(phones);
     showToast('Numéros absents/blessés copiés');
+  });
+
+  // Files de relance « Tout relancer » + « Ouvrir le suivant »
+  document.getElementById('queueAllTrainBtn').addEventListener('click',()=>{
+    const s=getSeason(), recs=s.trainings[selectedTrainDate]?.records||{};
+    trainQueue = s.players
+      .map(p=>({id:p.id,name:p.name,phone:p.phone||'',status:recs[p.id]?.status||'Présent',checked:true,sent:false}))
+      .filter(x=>['Absent','Blessé','Retard'].includes(x.status));
+    renderQueue(trainQueue,'trainQueueList','trainMsgOut','train');
+    showToast(`${trainQueue.length} joueur(s) ajouté(s) à la file`);
+  });
+  document.getElementById('nextTrainQueueBtn').addEventListener('click',()=>{
+    openNextInQueue(trainQueue,'trainQueueList','trainMsgOut','train');
+  });
+  document.getElementById('clearTrainQueueBtn').addEventListener('click',()=>{
+    trainQueue=[]; renderQueue(trainQueue,'trainQueueList','trainMsgOut','train');
+  });
+  document.getElementById('queueAllAvailBtn').addEventListener('click',()=>{
+    const s=getSeason(), m=getActiveMatch(), recs=s.matchAvail[m?.id]?.records||{};
+    availQueue = s.players
+      .map(p=>({id:p.id,name:p.name,phone:p.phone||'',status:recs[p.id]?.status||'Dispo',checked:true,sent:false}))
+      .filter(x=>['Incertain','Indispo'].includes(x.status));
+    renderQueue(availQueue,'availQueueList','availMsgOut','avail');
+    showToast(`${availQueue.length} joueur(s) ajouté(s) à la file`);
+  });
+  document.getElementById('nextAvailQueueBtn').addEventListener('click',()=>{
+    openNextInQueue(availQueue,'availQueueList','availMsgOut','avail');
+  });
+  document.getElementById('clearAvailQueueBtn').addEventListener('click',()=>{
+    availQueue=[]; renderQueue(availQueue,'availQueueList','availMsgOut','avail');
+  });
+  ['trainQueueList','availQueueList'].forEach(boxId=>{
+    document.getElementById(boxId).addEventListener('click',e=>{
+      const sendBtn=e.target.closest('[data-send-q]'); if(!sendBtn) return;
+      const isTrain = sendBtn.dataset.sendQ==='train';
+      const list = isTrain ? trainQueue : availQueue;
+      list[+sendBtn.dataset.idx].sent = true;
+      renderQueue(list, boxId, isTrain?'trainMsgOut':'availMsgOut', sendBtn.dataset.sendQ);
+    });
+    document.getElementById(boxId).addEventListener('change',e=>{
+      const cb=e.target.closest('[data-toggle-q]'); if(!cb) return;
+      const list = cb.dataset.toggleQ==='train' ? trainQueue : availQueue;
+      list[+cb.dataset.idx].checked = cb.checked;
+    });
   });
 
   // Matchs / Dispos / tri / Compo
