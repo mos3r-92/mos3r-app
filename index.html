@@ -4,11 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>JMI — Tableau de Bord Coach &amp; Suivi Dynamique</title>
+<link rel="icon" href="./ogosmos3r.png.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#1c82f2">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="apple-touch-icon" href="icon-512.png">
@@ -152,19 +154,40 @@ input,select,textarea{background:#0a1829;border:1px solid #2e4d70;color:#fff;bor
 .chart-box{background:#0a1829;border:1px solid #223b58;border-radius:13px;padding:12px}
 .chart-svg{width:100%;height:180px;display:block}
 
+/* Modale Pré-saison */
+.ps-overlay{position:fixed;inset:0;background:rgba(4,12,24,.78);display:none;align-items:center;justify-content:center;z-index:9999;padding:16px}
+.ps-overlay.open{display:flex}
+.ps-modal{background:#0d1f35;border:1px solid #26486e;border-radius:14px;width:min(760px,100%);max-height:85vh;display:flex;flex-direction:column;color:#e6f0ff;box-shadow:0 20px 60px rgba(0,0,0,.55)}
+.ps-head{padding:14px 18px;border-bottom:1px solid #1e3a5c;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.ps-body{padding:14px 18px;overflow:auto;display:flex;flex-direction:column;gap:10px}
+.ps-filters{display:flex;gap:8px;flex-wrap:wrap}
+.ps-row{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;background:#122944;border:1px solid #1f3f63;border-radius:10px;padding:10px 12px}
+.ps-row small{color:#8fb2d9;display:block;font-size:12px}
+.ps-badge{font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;text-transform:uppercase;letter-spacing:.3px}
+.ps-conserve{background:#123f2a;color:#6ef0a8;border:1px solid #247850}
+.ps-incertain{background:#4a3510;color:#ffd06b;border:1px solid #8a621c}
+.ps-essai{background:#15365e;color:#7cc0ff;border:1px solid #2f6db5}
+.ps-depart{background:#4a1a22;color:#ff8ea1;border:1px solid #8c2e3d}
+
 @media(max-width:1024px){.kpi-grid{grid-template-columns:repeat(3,1fr)}.grid-2,.grid-3,.tactic-layout{grid-template-columns:1fr}.cal-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:640px){.kpi-grid{grid-template-columns:repeat(2,1fr)}.form-grid{grid-template-columns:1fr}.match-card{grid-template-columns:1fr}}
+@media(max-width:640px){.kpi-grid{grid-template-columns:repeat(2,1fr)}.form-grid{grid-template-columns:1fr}.match-card{grid-template-columns:1fr}.ps-row{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <main>
   <header class="topbar">
-    <div class="title-group">
-      <h1>JMI <span style="color:#67b4ff">·</span> SUIVI COACH &amp; STATS</h1>
-      <p id="divisionSubtitle">Prototype JMI · Entraînements Mardi/Vendredi, Dispos Week-end, Compo &amp; Contacts</p>
+    <div style="display:flex;align-items:center;gap:12px">
+      <span class="club-badge" style="width:46px;height:46px;background:#0b1b2e;padding:0">
+        <img src="./ogosmos3r.png.png" alt="MOS3R Football Club" style="width:100%;height:100%;object-fit:contain;display:block" onerror="this.src='./logos/mos3r.png';this.onerror=()=>this.parentElement.style.display='none'">
+      </span>
+      <div class="title-group">
+        <h1>JMI <span style="color:#67b4ff">·</span> SUIVI COACH &amp; STATS</h1>
+        <p id="divisionSubtitle">Prototype JMI · Entraînements Mardi/Vendredi, Dispos Week-end, Compo &amp; Contacts</p>
+      </div>
     </div>
     <div class="top-actions">
       <select id="seasonSelect" class="btn sm"></select>
+      <button class="btn" id="openPreseasonBtn">Pré-saison</button>
       <button class="btn primary" id="openNewMatchBtn">+ Saisir un match</button>
       <button class="btn" id="exportJsonBtn">Export JSON</button>
       <button class="btn" id="importJsonBtn">Import JSON</button>
@@ -553,6 +576,32 @@ input,select,textarea{background:#0a1829;border:1px solid #2e4d70;color:#fff;bor
   </section>
 </main>
 
+<!-- MODALE PRÉ-SAISON & MULTI-SAISONS -->
+<div id="psOverlay" class="ps-overlay" aria-hidden="true">
+  <div class="ps-modal">
+    <div class="ps-head">
+      <div>
+        <strong id="psTitle" style="font-size:16px">Pré-saison &amp; Effectif</strong>
+        <div id="psSubtitle" style="font-size:12px;color:#8fb2d9"></div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <button type="button" class="btn primary sm" id="psCloneBtn">Cloner vers saison suivante</button>
+        <button type="button" class="btn sm" id="psCloseBtn">Fermer</button>
+      </div>
+    </div>
+    <div class="ps-body">
+      <div class="ps-filters">
+        <button type="button" class="btn sm" data-ps-filter="all">Tous</button>
+        <button type="button" class="btn sm" data-ps-filter="conserve">Conservés</button>
+        <button type="button" class="btn sm" data-ps-filter="incertain">Incertains</button>
+        <button type="button" class="btn sm" data-ps-filter="essai">Essais</button>
+        <button type="button" class="btn sm" data-ps-filter="depart">Départs</button>
+      </div>
+      <div id="psList"></div>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script>
@@ -625,6 +674,7 @@ function buildInitialState() {
       [DEFAULT_SEASON]: {
         label: DEFAULT_SEASON,
         division: 'Senior D5 · Poule G',
+        archived: false,
         players: [],
         matches: [{id:'m-default',journey:'J12',date:'03/01/2027',opponent:'Prochain adversaire',venue:'Domicile',status:'upcoming',goalsFor:0,goalsAgainst:0}],
         standings: [{name:'MOS3R FC 5',g:3,n:4,p:3,bp:20,bc:23,isUs:true}],
@@ -645,6 +695,7 @@ let trainSort = { col: 'name', dir: 'asc', chipFilter: '' };
 let availSort = { col: 'name', dir: 'asc', chipFilter: '' };
 let trainQueue = [];
 let availQueue = [];
+let preseasonFilter = 'all';
 let toastTimer = null;
 
 function esc(v){return String(v??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));}
@@ -689,6 +740,7 @@ function loadState(){
           seasons[k] = {
             label: s.label || k,
             division: s.division || 'Prototype JMI',
+            archived: false,
             players: (old.masterPlayers||[]).filter(p=>ids.has(p.id)).map(p=>({...p,phone:p.phone||'',channel:p.channel||'whatsapp',...splitPlayerName(p)})),
             matches: s.matches?.length ? s.matches : [{id:'m-default',journey:'J12',date:'03/01/2027',opponent:'Adversaire',venue:'Domicile',status:'upcoming',goalsFor:0,goalsAgainst:0}],
             standings: s.standings || [],
@@ -727,6 +779,11 @@ function findNextTrainingDate(targetDow){
   }
   return toIsoDate(d);
 }
+function nextSeasonLabel(label){
+  const m = String(label || '').match(/^(\d{4})-(\d{4})$/);
+  if (!m) return '2027-2028';
+  return `${Number(m[1]) + 1}-${Number(m[2]) + 1}`;
+}
 
 function statusClass(val){
   const map = {
@@ -748,9 +805,13 @@ function sortRows(rows, sortState, rankMap){
 function renderSeasonSelect(){
   const sel = document.getElementById('seasonSelect');
   const keys = Object.keys(state.seasons);
-  sel.innerHTML = keys.map(k=>`<option value="${esc(k)}">${esc(state.seasons[k].label||k)}</option>`).join('');
+  sel.innerHTML = keys.map(k=>{
+    const sec = state.seasons[k];
+    return `<option value="${esc(k)}">${esc(sec.label||k)}${sec.archived?' (Arch.)':''}</option>`;
+  }).join('');
   sel.value = state.activeSeasonId;
-  document.getElementById('divisionSubtitle').textContent = `${getSeason().division} · Entraînements Mardi/Vendredi, Dispos Week-end, Compo & Contacts`;
+  const s = getSeason();
+  document.getElementById('divisionSubtitle').textContent = `${s.division}${s.archived?' · Archivée':''} · Entraînements Mardi/Vendredi, Dispos Week-end, Compo & Contacts`;
 }
 
 function renderKPIs(){
@@ -767,7 +828,7 @@ function renderKPIs(){
     <div class="kpi"><div class="lbl">Buts</div><div class="val">${bp} / ${bc}</div><div class="sub">BP / BC</div></div>
     <div class="kpi"><div class="lbl">Séances</div><div class="val">${Object.keys(s.trainings).length}</div><div class="sub">enregistrées</div></div>
     <div class="kpi"><div class="lbl">Dispos Match</div><div class="val">${dispoCnt}</div><div class="sub">${esc(activeMatch?.opponent||'—')}</div></div>
-    <div class="kpi"><div class="lbl">Saison</div><div class="val">${esc(s.label)}</div><div class="sub">localStorage</div></div>
+    <div class="kpi"><div class="lbl">Saison</div><div class="val">${esc(s.label)}</div><div class="sub">${s.archived?'Archivée':'localStorage'}</div></div>
   `;
 }
 
@@ -1149,6 +1210,49 @@ function renderLeaders(){
   `;
 }
 
+const PS_META = {
+  conserve:  { label: 'Conservé',  cls: 'ps-conserve' },
+  incertain: { label: 'Incertain', cls: 'ps-incertain' },
+  essai:     { label: 'Essai',     cls: 'ps-essai' },
+  depart:    { label: 'Départ',    cls: 'ps-depart' }
+};
+
+function renderPreseasonModal(){
+  const s = getSeason();
+  const listEl = document.getElementById('psList');
+  document.getElementById('psTitle').textContent = `Pré-saison · ${s.label || state.activeSeasonId}${s.archived ? ' (Archivée)' : ''}`;
+  document.getElementById('psSubtitle').textContent = `${s.players.length} joueur(s) · Filtre : ${preseasonFilter === 'all' ? 'Tous' : (PS_META[preseasonFilter]?.label || preseasonFilter)}`;
+
+  const filtered = s.players.filter(p => {
+    const st = p.preseasonStatus || 'conserve';
+    return preseasonFilter === 'all' || st === preseasonFilter;
+  });
+
+  if (!filtered.length) {
+    listEl.innerHTML = `<div style="color:#8fb2d9;font-size:13px;padding:12px">Aucun joueur dans ce filtre. Ajoutez-en dans Infos Joueurs ou importez votre JSON.</div>`;
+    return;
+  }
+
+  listEl.innerHTML = filtered.map(p => {
+    const st = p.preseasonStatus || 'conserve';
+    const meta = PS_META[st] || PS_META.conserve;
+    return `
+      <div class="ps-row">
+        <div>
+          <strong>${esc(p.name)}</strong>
+          <small>${esc(p.groupe || 'Groupe 5')} · ${esc(p.phone || 'Sans téléphone')}</small>
+        </div>
+        <span class="ps-badge ${meta.cls}">${meta.label}</span>
+        <select class="ps-select" data-pid="${esc(p.id)}" ${s.archived ? 'disabled' : ''}>
+          <option value="conserve"  ${st === 'conserve'  ? 'selected' : ''}>Conservé</option>
+          <option value="incertain" ${st === 'incertain' ? 'selected' : ''}>Incertain</option>
+          <option value="essai"     ${st === 'essai'     ? 'selected' : ''}>Essai</option>
+          <option value="depart"    ${st === 'depart'    ? 'selected' : ''}>Départ</option>
+        </select>
+      </div>`;
+  }).join('');
+}
+
 function renderAll(){
   renderSeasonSelect(); renderKPIs(); renderCharts(); renderLeaders();
   renderTraining(); renderMatchesTab(); renderContacts(); renderStandings(); renderPlayers();
@@ -1166,7 +1270,58 @@ function switchSubView(sv){
 function bind(){
   document.querySelectorAll('.nav-tab').forEach(b=>b.addEventListener('click',()=>switchView(b.dataset.view)));
   document.querySelectorAll('.sub-tab').forEach(b=>b.addEventListener('click',()=>switchSubView(b.dataset.subview)));
-  document.getElementById('seasonSelect').addEventListener('change',e=>{state.activeSeasonId=e.target.value;saveState();renderAll();});
+  document.getElementById('seasonSelect').addEventListener('change',e=>{state.activeSeasonId=e.target.value;selectedMatchId=null;saveState();renderAll();});
+
+  // Pré-saison & clonage multi-saisons
+  document.getElementById('openPreseasonBtn').addEventListener('click',()=>{
+    document.getElementById('psOverlay').classList.add('open');
+    renderPreseasonModal();
+  });
+  document.getElementById('psCloseBtn').addEventListener('click',()=>{
+    document.getElementById('psOverlay').classList.remove('open');
+  });
+  document.getElementById('psOverlay').addEventListener('click',e=>{
+    if(e.target.id==='psOverlay') e.currentTarget.classList.remove('open');
+  });
+  document.querySelectorAll('[data-ps-filter]').forEach(b=>b.addEventListener('click',()=>{
+    preseasonFilter = b.dataset.psFilter;
+    renderPreseasonModal();
+  }));
+  document.getElementById('psList').addEventListener('change',e=>{
+    const sel = e.target.closest('.ps-select'); if(!sel) return;
+    const p = getSeason().players.find(pl=>pl.id===sel.dataset.pid);
+    if(p){ p.preseasonStatus = sel.value; saveState(); renderPreseasonModal(); showToast('Statut pré-saison mis à jour'); }
+  });
+  document.getElementById('psCloneBtn').addEventListener('click',()=>{
+    const curKey = state.activeSeasonId;
+    const cur = getSeason();
+    const nextKey = (prompt('Nom de la nouvelle saison :', nextSeasonLabel(cur.label || curKey)) || '').trim();
+    if(!nextKey || !/^\d{4}-\d{4}$/.test(nextKey)) return;
+    if(state.seasons[nextKey] && !confirm(`La saison ${nextKey} existe déjà. La remplacer ?`)) return;
+
+    const keptPlayers = cur.players
+      .filter(p => (p.preseasonStatus || 'conserve') !== 'depart')
+      .map(p => ({ ...p, preseasonStatus: p.preseasonStatus === 'essai' ? 'essai' : 'conserve' }));
+
+    cur.archived = true;
+    state.seasons[nextKey] = {
+      label: nextKey,
+      division: cur.division || 'Senior D5 · Poule G',
+      archived: false,
+      players: keptPlayers,
+      matches: [{id:'m-'+Date.now(),journey:'J1',date:'',opponent:'À définir',venue:'Domicile',status:'upcoming',goalsFor:0,goalsAgainst:0}],
+      standings: cur.standings.map(t=>({...t,g:0,n:0,p:0,bp:0,bc:0})),
+      trainings: {},
+      matchAvail: {},
+      composByMatch: {}
+    };
+    state.activeSeasonId = nextKey;
+    selectedMatchId = null;
+    saveState();
+    renderAll();
+    renderPreseasonModal();
+    showToast(`Saison ${nextKey} créée (${keptPlayers.length} joueurs)`);
+  });
 
   // Calendrier & tri Entraînements
   document.getElementById('prevWeekBtn').addEventListener('click',()=>{weekOffset--;renderTraining();});
@@ -1356,6 +1511,7 @@ function bind(){
       phone,
       groupe,
       channel,
+      preseasonStatus: 'conserve',
       poste1: '—',
       num: ''
     });
@@ -1412,7 +1568,7 @@ function bind(){
         const d=JSON.parse(r.result);
         if(d?.seasons){
           Object.values(d.seasons).forEach(sec=>{
-            sec.players = (sec.players||[]).map(p=>({...p,phone:p.phone||'',channel:p.channel||'whatsapp',...splitPlayerName(p)}));
+            sec.players = (sec.players||[]).map(p=>({...p,phone:p.phone||'',channel:p.channel||'whatsapp',preseasonStatus:p.preseasonStatus||'conserve',...splitPlayerName(p)}));
           });
           state=d;
         }
@@ -1431,26 +1587,48 @@ renderAll();
 </script>
 <script>
 (function(){
-  if (window.__mos3rLogosReady) return;
-  window.__mos3rLogosReady = true;
-  const SHEET = './Gemini_Generated_Image.jpeg';
-  const MAP = {
-    'MOS3R': [0,0], 'REVENTIN': [0,1], 'SEYSSUEL': [0,2], 'SAINT MAURICE': [0,3], 'ST MAURICE': [0,3],
-    'CHEYSSIEU': [1,0], 'ARTAS': [1,1], 'VAREZE': [1,2], 'BEAUVOIR': [1,3],
-    'ESTRABLIN': [2,0], 'EYZIN': [2,1], 'AGNIN': [2,2], 'AGNIGN': [2,2]
+  const CANDIDATES = {
+    'MOS3R':         ['./ogosmos3r.png.png', './logos/mos3r.png', './logos/ogosmos3r.png.png'],
+    'REVENTIN':      ['./logosreventin.png.png', './logos/reventin.png', './logos/logosreventin.png.png'],
+    'SEYSSUEL':      ['./logosseyssuel.png.png', './logos/seyssuel.png', './logos/logosseyssuel.png.png'],
+    'SAINT MAURICE': ['./logossaint-maurice.png.png', './logos/saint-maurice.png', './logos/logossaint-maurice.png.png'],
+    'ST MAURICE':    ['./logossaint-maurice.png.png', './logos/saint-maurice.png', './logos/logossaint-maurice.png.png'],
+    'CHEYSSIEU':     ['./logoscheyssieu.png.png', './logos/cheyssieu.png', './logos/logoscheyssieu.png.png'],
+    'ARTAS':         ['./logosartas.png.png', './logos/artas.png', './logos/logosartas.png.png'],
+    'VAREZE':        ['./logosvareze.png.png', './logos/vareze.png', './logos/logosvareze.png.png'],
+    'BEAUVOIR':      ['./logosbeauvoir.png.png', './logos/beauvoir.png', './logos/logosbeauvoir.png.png'],
+    'ESTRABLIN':     ['./logosestrablin.png.png', './logos/estrablin.png', './logos/logosestrablin.png.png'],
+    'EYZIN':         ['./logoseyzin.png.png', './logos/eyzin.png', './logos/logoseyzin.png.png'],
+    'AGNIN':         ['./logosagnin.png.png', './logos/agnin.png', './logos/logosagnin.png.png']
   };
+
+  function setNextCandidate(img, list, idx) {
+    if (idx >= list.length) {
+      img.parentElement.style.background = '#152c46';
+      img.remove();
+      return;
+    }
+    img.dataset.idx = String(idx);
+    img.src = list[idx];
+  }
+
   function paint() {
     document.querySelectorAll('#standingsTbody .club-badge').forEach(badge => {
       const txt = (badge.dataset.team || badge.closest('tr')?.innerText || '').toUpperCase();
-      const key = Object.keys(MAP).find(k => txt.includes(k));
-      if (!key || badge.dataset.done) return;
-      const [r,c] = MAP[key];
-      badge.dataset.done = '1';
-      badge.innerHTML = '';
+      const key = Object.keys(CANDIDATES).find(k => txt.includes(k));
+      if (!key) return;
+      if (badge.dataset.logoKey === key && badge.querySelector('img')) return;
+      const list = CANDIDATES[key];
+      badge.dataset.logoKey = key;
       badge.style.padding = '0';
-      badge.style.background = `url("${SHEET}") ${(c/3)*100}% ${(r/2)*100}% / 400% 300% no-repeat`;
+      badge.style.background = '#0b1b2e';
+      badge.innerHTML = `<img alt="${key}" style="width:100%;height:100%;object-fit:contain;display:block">`;
+      const img = badge.querySelector('img');
+      img.onerror = () => setNextCandidate(img, list, Number(img.dataset.idx || 0) + 1);
+      setNextCandidate(img, list, 0);
     });
   }
+
   window.__paintMos3rLogos = paint;
   paint();
 })();
