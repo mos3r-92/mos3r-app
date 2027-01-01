@@ -140,7 +140,7 @@ input,select,textarea{background:#0a1829;border:1px solid #2e4d70;color:#fff;bor
 .pitch-lbl{background:rgba(8,19,33,.9);color:#edf5ff;border:1px solid rgba(103,180,255,.45);border-radius:6px;padding:2px 6px;font-size:10px;font-weight:700;white-space:nowrap}
 .compo-row{display:grid;grid-template-columns:82px 44px 1fr;gap:8px;align-items:center;padding:6px 8px;border-bottom:1px solid #1b314b}
 
-.match-card{background:#0b1b2e;border:1px solid #264160;border-radius:14px;padding:13px 16px;display:grid;grid-template-columns:140px 1fr auto;gap:14px;align-items:center;margin-bottom:10px}
+.match-card{background:#0b1b2e;border:1px solid #264160;border-radius:14px;padding:13px 16px;display:grid;grid-template-columns:165px 1fr auto;gap:14px;align-items:center;margin-bottom:10px}
 .score-pill{padding:4px 12px;border-radius:9px;font-weight:900;background:#172e49;border:1px solid #355880}
 .res-V{background:rgba(36,200,120,.18);border-color:#24c878;color:#7ff2b5}
 .res-N{background:rgba(243,200,75,.18);border-color:#f3c84b;color:#ffe28a}
@@ -182,7 +182,7 @@ input,select,textarea{background:#0a1829;border:1px solid #2e4d70;color:#fff;bor
       </span>
       <div class="title-group">
         <h1>JMI <span style="color:#67b4ff">·</span> SUIVI COACH &amp; STATS</h1>
-        <p id="divisionSubtitle">Prototype JMI · Entraînements Mardi/Vendredi, Dispos Week-end, Compo &amp; Contacts</p>
+        <p id="divisionSubtitle">Senior D5 · Poule G · Entraînements Mardi/Vendredi, Dispos Week-end, Compo &amp; Contacts</p>
       </div>
     </div>
     <div class="top-actions">
@@ -424,7 +424,7 @@ input,select,textarea{background:#0a1829;border:1px solid #2e4d70;color:#fff;bor
         <div class="panel-head">
           <div>
             <h3>Compo &amp; Tactique du match</h3>
-            <small>Filtrée automatiquement sur les joueurs disponibles du week-end</small>
+            <small>Filtrée automatiquement sur les joueurs disponibles du week-end · Numéros liés au poste</small>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
             <label style="font-size:12.5px;display:flex;align-items:center;gap:6px;cursor:pointer">
@@ -549,7 +549,7 @@ input,select,textarea{background:#0a1829;border:1px solid #2e4d70;color:#fff;bor
       </div>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>Joueur</th><th>Groupe</th><th>Poste</th><th>N°</th><th>Matchs</th><th>Buts</th><th>PD</th><th>Note</th></tr></thead>
+          <thead><tr><th>Joueur</th><th>Groupe</th><th>Poste</th><th>Obs.</th><th>Matchs</th><th>Buts</th><th>PD</th><th>Note</th></tr></thead>
           <tbody id="playersTbody"></tbody>
         </table>
       </div>
@@ -584,7 +584,8 @@ input,select,textarea{background:#0a1829;border:1px solid #2e4d70;color:#fff;bor
         <strong id="psTitle" style="font-size:16px">Pré-saison &amp; Effectif</strong>
         <div id="psSubtitle" style="font-size:12px;color:#8fb2d9"></div>
       </div>
-      <div style="display:flex;gap:8px;align-items:center">
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <button type="button" class="btn sm" id="psRemindUncertainBtn">Relancer incertains</button>
         <button type="button" class="btn primary sm" id="psCloneBtn">Cloner vers saison suivante</button>
         <button type="button" class="btn sm" id="psCloseBtn">Fermer</button>
       </div>
@@ -598,6 +599,16 @@ input,select,textarea{background:#0a1829;border:1px solid #2e4d70;color:#fff;bor
         <button type="button" class="btn sm" data-ps-filter="depart">Départs</button>
       </div>
       <div id="psList"></div>
+      <div id="psDispatchBox" class="dispatch-box" style="display:none">
+        <div class="dispatch-actions">
+          <strong id="psDispatchTitle" style="font-size:13px">Relance Incertains</strong>
+          <button type="button" class="btn sm" id="psCopyPhonesBtn">Copier numéros</button>
+          <button type="button" class="btn success sm" id="psNextQueueBtn">Ouvrir le suivant →</button>
+          <button type="button" class="btn sm" id="psHideDispatchBtn">Masquer</button>
+        </div>
+        <textarea id="psMsgOut" class="msg-area" style="min-height:84px"></textarea>
+        <div id="psQueueList" style="display:grid;gap:6px"></div>
+      </div>
     </div>
   </div>
 </div>
@@ -675,12 +686,89 @@ function buildInitialState() {
         label: DEFAULT_SEASON,
         division: 'Senior D5 · Poule G',
         archived: false,
-        players: [],
-        matches: [{id:'m-default',journey:'J12',date:'03/01/2027',opponent:'Prochain adversaire',venue:'Domicile',status:'upcoming',goalsFor:0,goalsAgainst:0}],
-        standings: [{name:'MOS3R FC 5',g:3,n:4,p:3,bp:20,bc:23,isUs:true}],
-        trainings: {},
-        matchAvail: {},
-        composByMatch: {}
+        players: [
+          {id:'noe',name:'Noe B.',groupe:'Hors Groupe 5',poste1:'AD',poste2:'BU',obs:'',lastName:'Noe',firstName:'B.',phone:'',channel:'whatsapp',preseasonStatus:'conserve'},
+          {id:'johanny',name:'Johanny R. (Richard)',groupe:'Hors Groupe 5',poste1:'DG',poste2:'DC',obs:'',lastName:'Johanny',firstName:'R. (Richard)',phone:'',channel:'whatsapp',preseasonStatus:'conserve'},
+          {id:'jerome',name:'Jerome S.',groupe:'Hors Groupe 5',poste1:'MC',poste2:'',obs:'',lastName:'Jerome',firstName:'S.',phone:'',channel:'whatsapp',preseasonStatus:'conserve'},
+          {id:'rayan',name:'Rayan A.',groupe:'Groupe 5',poste1:'MOC',poste2:'MC',obs:'',lastName:'Rayan',firstName:'A.',phone:'0689010212',channel:'whatsapp',preseasonStatus:'conserve'},
+          {id:'enzo_s',name:'Enzo S.',groupe:'Groupe 5',poste1:'AG',poste2:'DG',obs:'',lastName:'Enzo',firstName:'S.',phone:'0689010213',channel:'whatsapp',preseasonStatus:'conserve'},
+          {id:'kenzo',name:'Kenzo V.',groupe:'Hors Groupe 5',poste1:'MOC',poste2:'MC',obs:'',lastName:'Kenzo',firstName:'V.',phone:'',channel:'whatsapp',preseasonStatus:'conserve'},
+          {id:'marvyn',name:'Marvyn L. (C)',groupe:'Groupe 5',poste1:'MDC',poste2:'MC',obs:'Capitaine',lastName:'Marvyn',firstName:'L. (C)',phone:'0766620375',channel:'whatsapp',preseasonStatus:'conserve'},
+          {id:'valentin',name:'Valentin B. (Bline)',groupe:'Groupe 5',poste1:'BU',poste2:'MOC',obs:'Poste à corriger',lastName:'Valentin',firstName:'B. (Bline)',phone:'',channel:'whatsapp',preseasonStatus:'conserve'},
+          {id:'davy',name:'Davy T.',groupe:'Groupe 5',poste1:'DG',poste2:'MG',obs:'',lastName:'Davy',firstName:'T.',phone:'0689010210',channel:'whatsapp',preseasonStatus:'conserve'},
+          {id:'mathieu',name:'Mathieu F. (Mat)',groupe:'Hors Groupe 5',poste1:'MC',poste2:'',obs:'',lastName:'Mathieu',firstName:'F. (Mat)',phone:'',channel:'whatsapp',preseasonStatus:'conserve'},
+          {id:'mbaye',name:'Mbaye F. (Fall)',groupe:'Groupe 5',poste1:'DD',poste2:'',obs:'',lastName:'Mbaye',firstName:'F. (Fall)',phone:'',channel:'whatsapp',preseasonStatus:'conserve'},
+          {id:'djani',name:'Djany D. (Gianni)',groupe:'Groupe 5',poste1:'MC',poste2:'MDC',obs:'',lastName:'Djany',firstName:'D. (Gianni)',phone:'',channel:'whatsapp',preseasonStatus:'conserve'},
+          {id:'romain',name:'Romain D.',groupe:'Groupe 5',poste1:'MG',poste2:'AG',obs:'A dépanné en GB',lastName:'Romain',firstName:'D.',phone:'',channel:'whatsapp',preseasonStatus:'conserve'},
+          {id:'yasin',name:'Yasin O. (Yass)',groupe:'Groupe 5',poste1:'MDC',poste2:'MC',obs:'A dépanné en GB',lastName:'Yasin',firstName:'O. (Yass)',phone:'',channel:'whatsapp',preseasonStatus:'conserve'},
+          {id:'jd',name:'Jean Daniel C. (JD)',groupe:'Groupe 5',poste1:'DC',poste2:'DD',obs:'',lastName:'Jean',firstName:'Daniel C. (JD)',phone:'',channel:'whatsapp',preseasonStatus:'conserve'},
+          {id:'johan',name:'Johan V.',groupe:'Groupe 5',poste1:'MDC',poste2:'MC / DC',obs:'',lastName:'Johan',firstName:'V.',phone:'',channel:'whatsapp',preseasonStatus:'conserve'},
+          {id:'maxime',name:'Maxime O.',groupe:'Groupe 5',poste1:'DG',poste2:'DC',obs:'',lastName:'Maxime',firstName:'O.',phone:'',channel:'whatsapp',preseasonStatus:'conserve'},
+          {id:'enzo',name:'Enzo C.',groupe:'Hors Groupe 5',poste1:'DC',poste2:'',obs:'',lastName:'Enzo',firstName:'C.',phone:'',channel:'whatsapp',preseasonStatus:'conserve'},
+          {id:'lucas',name:'Lucas V.',groupe:'Groupe 5',poste1:'AG',poste2:'',obs:'Suspendu J12 · Retour J13',lastName:'Lucas',firstName:'V.',phone:'',channel:'whatsapp',preseasonStatus:'conserve'},
+          {id:'lenaic',name:'Lenaic M.',groupe:'Hors Groupe 5',poste1:'G',poste2:'',obs:'A dépanné en GB',lastName:'Lenaic',firstName:'M.',phone:'',channel:'whatsapp',preseasonStatus:'conserve'},
+          {id:'estevan',name:'Estevan F.',groupe:'Hors Groupe 5',poste1:'AG',poste2:'MG',obs:'',lastName:'Estevan',firstName:'F.',phone:'',channel:'whatsapp',preseasonStatus:'conserve'},
+          {id:'sasha',name:'Sasha R. (Ruiz)',groupe:'Groupe 5',poste1:'DG',poste2:'',obs:'',lastName:'Sasha',firstName:'R. (Ruiz)',phone:'',channel:'whatsapp',preseasonStatus:'conserve'},
+          {id:'victor',name:'Victor B.',groupe:'Groupe 5',poste1:'DC',poste2:'',obs:'',lastName:'Victor',firstName:'B.',phone:'',channel:'whatsapp',preseasonStatus:'conserve'},
+          {id:'tino',name:'Tino V.',groupe:'Groupe 5',poste1:'MOC',poste2:'MC',obs:'',lastName:'Tino',firstName:'V.',phone:'',channel:'whatsapp',preseasonStatus:'conserve'},
+          {id:'julien',name:'Julien B.',groupe:'Groupe 5',poste1:'BU',poste2:'MOC',obs:'',lastName:'Julien',firstName:'B.',phone:'',channel:'whatsapp',preseasonStatus:'conserve'},
+          {id:'thomas',name:'Thomas G.',groupe:'Groupe 5',poste1:'MD',poste2:'DD',obs:'A dépanné en GB',lastName:'Thomas',firstName:'G.',phone:'',channel:'whatsapp',preseasonStatus:'conserve'},
+          {id:'tristan',name:'Tristan D.',groupe:'Hors Groupe 5',poste1:'MG',poste2:'MD',obs:'',lastName:'Tristan',firstName:'D.',phone:'',channel:'whatsapp',preseasonStatus:'conserve'},
+          {id:'kevin',name:'Kevin A.',groupe:'Groupe 5',poste1:'AD',poste2:'BU',obs:'',lastName:'Kevin',firstName:'A.',phone:'',channel:'whatsapp',preseasonStatus:'conserve'},
+          {id:'khalil',name:'Khalil K. (Khamila)',groupe:'Groupe 5',poste1:'BU',poste2:'AD',obs:'',lastName:'Khalil',firstName:'K. (Khamila)',phone:'',channel:'whatsapp',preseasonStatus:'conserve'},
+          {id:'antho',name:'Anthony S. (Antho)',groupe:'Hors Groupe 5',poste1:'DD',poste2:'',obs:'Hors Groupe 5',lastName:'Anthony',firstName:'S. (Antho)',phone:'',channel:'whatsapp',preseasonStatus:'conserve'},
+          {id:'alexandre',name:'Alexandre B.',groupe:'Hors Groupe 5',poste1:'MC',poste2:'BU',obs:'',lastName:'Alexandre',firstName:'B.',phone:'',channel:'whatsapp',preseasonStatus:'conserve'},
+          {id:'sylvain',name:'Sylvain',groupe:'Hors Groupe 5',poste1:'MDC',poste2:'',obs:'Poste à confirmer',lastName:'Sylvain',firstName:'',phone:'',channel:'whatsapp',preseasonStatus:'conserve'}
+        ],
+        matches: [
+          {id:'m_j12',journey:'Journée 12 · D5 Poule G',date:'24/01/2027 14h30',opponent:'VAREZE FC 4',venue:'Extérieur',status:'upcoming',goalsFor:0,goalsAgainst:0},
+          {id:'m_j13',journey:'Journée 13 · D5 Poule G',date:'31/01/2027 14h30',opponent:'ARTAS CHARANTONNAY 3',venue:'Domicile',status:'upcoming',goalsFor:0,goalsAgainst:0},
+          {id:'m_j14',journey:'Journée 14 · D5 Poule G',date:'07/02/2027 12h30',opponent:'BEAUVOIR ROYAS 2',venue:'Extérieur',status:'upcoming',goalsFor:0,goalsAgainst:0},
+          {id:'m_j15',journey:'Journée 15 · D5 Poule G',date:'28/02/2027 13h00',opponent:'CHEYSSIEU AM.S.',venue:'Domicile',status:'upcoming',goalsFor:0,goalsAgainst:0},
+          {id:'m_j16',journey:'Journée 16 · D5 Poule G',date:'07/03/2027 13h00',opponent:'SEYSSUELLOIS FO',venue:'Domicile',status:'upcoming',goalsFor:0,goalsAgainst:0},
+          {id:'m_j17',journey:'Journée 17 · D5 Poule G',date:'21/03/2027 15h00',opponent:'EYZIN ST SORLIN FC 2',venue:'Extérieur',status:'upcoming',goalsFor:0,goalsAgainst:0},
+          {id:'m_j19',journey:'Journée 19 · D5 Poule G',date:'11/04/2027 15h00',opponent:"ASC - INTER D'AGNIN",venue:'Extérieur',status:'upcoming',goalsFor:0,goalsAgainst:0},
+          {id:'m_j20',journey:'Journée 20 · D5 Poule G',date:'25/04/2027 13h00',opponent:'ST MAURICE EXIL AM.L 3',venue:'Domicile',status:'upcoming',goalsFor:0,goalsAgainst:0},
+          {id:'m_j21',journey:'Journée 21 · D5 Poule G',date:'02/05/2027 15h00',opponent:'REVENTIN US 2',venue:'Extérieur',status:'upcoming',goalsFor:0,goalsAgainst:0},
+          {id:'m_j22',journey:'Journée 22 · D5 Poule G',date:'23/05/2027 11h00',opponent:'ESTRABLIN 4',venue:'Domicile',status:'upcoming',goalsFor:0,goalsAgainst:0},
+          {id:'m_j11',journey:'Journée 11 · D5 Poule G',date:'13/12/2026',opponent:'REVENTIN US 2',venue:'Domicile',status:'played',goalsFor:2,goalsAgainst:2},
+          {id:'m_j10',journey:'Journée 10 · D5 Poule G',date:'06/12/2026',opponent:'ST MAURICE EXIL AM.L 3',venue:'Extérieur',status:'played',goalsFor:4,goalsAgainst:3},
+          {id:'m_j6',journey:'Journée 6 · D5 Poule G',date:'25/10/2026',opponent:'SEYSSUELLOIS FO',venue:'Extérieur',status:'played',goalsFor:1,goalsAgainst:1},
+          {id:'m_j5',journey:'Journée 5 · D5 Poule G',date:'18/10/2026',opponent:'CHEYSSIEU AM.S.',venue:'Extérieur',status:'played',goalsFor:3,goalsAgainst:2},
+          {id:'m_j4',journey:'Journée 4 · D5 Poule G',date:'04/10/2026',opponent:'BEAUVOIR ROYAS 2',venue:'Domicile',status:'played',goalsFor:4,goalsAgainst:2},
+          {id:'m_j3',journey:'Journée 3 · D5 Poule G',date:'27/09/2026',opponent:'ARTAS CHARANTONNAY 3',venue:'Extérieur',status:'played',goalsFor:1,goalsAgainst:6},
+          {id:'m_j2',journey:'Journée 2 · D5 Poule G',date:'20/09/2026',opponent:'VAREZE FC 4',venue:'Domicile',status:'played',goalsFor:3,goalsAgainst:4}
+        ],
+        standings: [
+          {name:'REVENTIN US 2',g:8,n:2,p:0,bp:35,bc:12,isUs:false},
+          {name:'SEYSSUELLOIS FO',g:5,n:4,p:1,bp:37,bc:16,isUs:false},
+          {name:'ST MAURICE EXIL AM.L 3',g:6,n:1,p:3,bp:32,bc:28,isUs:false},
+          {name:'CHEYSSIEU AM.S.',g:6,n:0,p:4,bp:28,bc:23,isUs:false},
+          {name:'ARTAS CHARANTONNAY 3',g:5,n:1,p:3,bp:26,bc:21,isUs:false},
+          {name:'MOS3R FC 5',g:3,n:4,p:3,bp:20,bc:23,isUs:true},
+          {name:'VAREZE FC 4',g:3,n:3,p:4,bp:18,bc:31,isUs:false},
+          {name:'BEAUVOIR ROYAS 2',g:2,n:3,p:5,bp:17,bc:25,isUs:false},
+          {name:'ESTRABLIN 4',g:2,n:2,p:6,bp:22,bc:31,isUs:false},
+          {name:'EYZIN ST SORLIN FC 2',g:2,n:1,p:7,bp:12,bc:28,isUs:false},
+          {name:"ASC - INTER D'AGNIN",g:1,n:3,p:6,bp:17,bc:26,isUs:false}
+        ],
+        trainings: {
+          '2026-11-19': {records:{noe:{status:'Absent',note:''},johanny:{status:'Absent',note:''},jerome:{status:'Absent',note:''},enzo_s:{status:'Absent',note:''},valentin:{status:'Absent',note:''},davy:{status:'Absent',note:''}}},
+          '2026-11-23': {records:{noe:{status:'Blessé',note:''}}},
+          '2026-12-31': {records:{rayan:{status:'Retard',note:''},marvyn:{status:'Retard',note:''},davy:{status:'Retard',note:''},djani:{status:'Retard',note:''}}}
+        },
+        matchAvail: {
+          m_j12: {
+            records: {
+              davy:{status:'Incertain',note:''},
+              marvyn:{status:'Incertain',note:''},
+              noe:{status:'Incertain',note:''}
+            }
+          }
+        },
+        composByMatch: {
+          m_j12: {system:'4-3-3',slots:{}}
+        }
       }
     }
   };
@@ -689,12 +777,13 @@ function buildInitialState() {
 let state = loadState();
 let weekOffset = 0;
 let selectedTrainDate = null;
-let selectedMatchId = null;
+let selectedMatchId = 'm_j12';
 let currentCompoPhase = 'neutral';
 let trainSort = { col: 'name', dir: 'asc', chipFilter: '' };
 let availSort = { col: 'name', dir: 'asc', chipFilter: '' };
 let trainQueue = [];
 let availQueue = [];
+let psQueue = [];
 let preseasonFilter = 'all';
 let toastTimer = null;
 
@@ -730,28 +819,6 @@ function loadState(){
   try{
     const raw = localStorage.getItem(STORAGE_KEY);
     if(raw){ const parsed = JSON.parse(raw); if(parsed?.seasons) return parsed; }
-    const oldRaw = localStorage.getItem('jmi_coach_tracker_v1_multiseason');
-    if(oldRaw){
-      const old = JSON.parse(oldRaw);
-      if(old?.seasons){
-        const seasons = {};
-        Object.entries(old.seasons).forEach(([k,s])=>{
-          const ids = new Set(s.playerIds || (old.masterPlayers||[]).map(p=>p.id));
-          seasons[k] = {
-            label: s.label || k,
-            division: s.division || 'Prototype JMI',
-            archived: false,
-            players: (old.masterPlayers||[]).filter(p=>ids.has(p.id)).map(p=>({...p,phone:p.phone||'',channel:p.channel||'whatsapp',...splitPlayerName(p)})),
-            matches: s.matches?.length ? s.matches : [{id:'m-default',journey:'J12',date:'03/01/2027',opponent:'Adversaire',venue:'Domicile',status:'upcoming',goalsFor:0,goalsAgainst:0}],
-            standings: s.standings || [],
-            trainings: {},
-            matchAvail: {},
-            composByMatch: { default: s.compo || { system:'4-2-3-1', slots:{} } }
-          };
-        });
-        return { activeSeasonId: old.activeSeasonId || Object.keys(seasons)[0], seasons };
-      }
-    }
   }catch(e){}
   return buildInitialState();
 }
@@ -833,7 +900,7 @@ function renderKPIs(){
 }
 
 function renderCharts(){
-  const played = getSeason().matches.filter(m=>m.status==='played');
+  const played = getSeason().matches.filter(m=>m.status==='played').slice().reverse();
   const pSvg = document.getElementById('teamProgressChart');
   const gSvg = document.getElementById('goalsChart');
   if(!played.length){
@@ -907,7 +974,7 @@ function renderQueue(list, boxId, msgInputId, prefix) {
 
 function openNextInQueue(list, boxId, msgInputId, prefix) {
   if (!list.length) {
-    showToast('La file est vide. Clique d’abord sur « Tout relancer ».');
+    showToast('La file est vide.');
     return;
   }
   const msg = document.getElementById(msgInputId)?.value || '';
@@ -1140,7 +1207,7 @@ function renderCompo(match){
     const [x,y] = f[currentCompoPhase];
     const p = s.players.find(pl=>pl.id===compo.slots[i]);
     return `<div class="pitch-node ${f.isGk?'is-gk':''}" style="left:${x}%;top:${y}%">
-      <div class="pitch-dot">${esc(p?(p.num||f.num):f.num)}</div>
+      <div class="pitch-dot">${esc(f.num)}</div>
       <div class="pitch-lbl">${esc(p?p.name:f.role)}</div>
     </div>`;
   }).join('');
@@ -1197,7 +1264,7 @@ function renderPlayers(){
   const g = document.getElementById('groupFilter').value;
   const rows = s.players.filter(p=>(g==='all'||(p.groupe||'Groupe 5')===g)&&(!q||p.name.toLowerCase().includes(q)));
   document.getElementById('playersTbody').innerHTML = rows.map(p=>`
-    <tr><td><strong>${esc(p.name)}</strong></td><td><span class="grp-badge ${p.groupe==='Hors Groupe 5'?'grp-hors':'grp-g5'}">${esc(p.groupe||'Groupe 5')}</span></td><td>${esc(p.poste1||'—')}</td><td>${esc(p.num||'—')}</td><td>0</td><td>0</td><td>0</td><td>—</td></tr>`).join('');
+    <tr><td><strong>${esc(p.name)}</strong></td><td><span class="grp-badge ${p.groupe==='Hors Groupe 5'?'grp-hors':'grp-g5'}">${esc(p.groupe||'Groupe 5')}</span></td><td>${esc(p.poste1||'—')}</td><td>${esc(p.obs||'—')}</td><td>0</td><td>0</td><td>0</td><td>—</td></tr>`).join('');
 }
 
 function renderLeaders(){
@@ -1216,6 +1283,37 @@ const PS_META = {
   essai:     { label: 'Essai',     cls: 'ps-essai' },
   depart:    { label: 'Départ',    cls: 'ps-depart' }
 };
+
+function renderPsDispatch() {
+  const s = getSeason();
+  const box = document.getElementById('psDispatchBox');
+  const uncertain = s.players.filter(p => (p.preseasonStatus || 'conserve') === 'incertain');
+  const label = s.label || state.activeSeasonId;
+  const msgEl = document.getElementById('psMsgOut');
+  if (!msgEl.dataset.touched) {
+    msgEl.value = `⚽ Pré-saison JMI (${label}) : peux-tu nous confirmer ta décision (conservé / départ) pour la reprise ?`;
+  }
+
+  const phones = uncertain.map(p => p.phone).filter(Boolean);
+  document.getElementById('psDispatchTitle').textContent =
+    `Relance Incertains (${uncertain.length} joueur(s) · ${phones.length} tél.)`;
+  document.getElementById('psCopyPhonesBtn').dataset.phones = phones.join(', ');
+
+  psQueue = uncertain.map(p => {
+    const prev = psQueue.find(q => q.id === p.id);
+    return {
+      id: p.id,
+      name: p.name,
+      phone: p.phone || '',
+      status: 'Incertain',
+      checked: prev ? prev.checked : true,
+      sent: prev ? prev.sent : false
+    };
+  });
+
+  renderQueue(psQueue, 'psQueueList', 'psMsgOut', 'ps');
+  box.style.display = 'grid';
+}
 
 function renderPreseasonModal(){
   const s = getSeason();
@@ -1272,7 +1370,7 @@ function bind(){
   document.querySelectorAll('.sub-tab').forEach(b=>b.addEventListener('click',()=>switchSubView(b.dataset.subview)));
   document.getElementById('seasonSelect').addEventListener('change',e=>{state.activeSeasonId=e.target.value;selectedMatchId=null;saveState();renderAll();});
 
-  // Pré-saison & clonage multi-saisons
+  // Pré-saison, relance incertains & clonage multi-saisons
   document.getElementById('openPreseasonBtn').addEventListener('click',()=>{
     document.getElementById('psOverlay').classList.add('open');
     renderPreseasonModal();
@@ -1290,7 +1388,42 @@ function bind(){
   document.getElementById('psList').addEventListener('change',e=>{
     const sel = e.target.closest('.ps-select'); if(!sel) return;
     const p = getSeason().players.find(pl=>pl.id===sel.dataset.pid);
-    if(p){ p.preseasonStatus = sel.value; saveState(); renderPreseasonModal(); showToast('Statut pré-saison mis à jour'); }
+    if(p){
+      p.preseasonStatus = sel.value;
+      saveState();
+      renderPreseasonModal();
+      if(document.getElementById('psDispatchBox').style.display !== 'none') renderPsDispatch();
+      showToast('Statut pré-saison mis à jour');
+    }
+  });
+  document.getElementById('psRemindUncertainBtn').addEventListener('click',()=>{
+    document.getElementById('psMsgOut').dataset.touched = '';
+    renderPsDispatch();
+  });
+  document.getElementById('psHideDispatchBtn').addEventListener('click',()=>{
+    document.getElementById('psDispatchBox').style.display = 'none';
+  });
+  document.getElementById('psCopyPhonesBtn').addEventListener('click',async e=>{
+    const phones = e.currentTarget.dataset.phones || '';
+    if(!phones){showToast('Aucun numéro renseigné chez les incertains');return;}
+    await navigator.clipboard?.writeText(phones);
+    showToast('Numéros des incertains copiés');
+  });
+  document.getElementById('psNextQueueBtn').addEventListener('click',()=>{
+    openNextInQueue(psQueue,'psQueueList','psMsgOut','ps');
+  });
+  document.getElementById('psQueueList').addEventListener('click',e=>{
+    const sendBtn=e.target.closest('[data-send-q]'); if(!sendBtn) return;
+    const idx=+sendBtn.dataset.idx;
+    if(psQueue[idx]){psQueue[idx].sent=true;renderQueue(psQueue,'psQueueList','psMsgOut','ps');}
+  });
+  document.getElementById('psQueueList').addEventListener('change',e=>{
+    const cb=e.target.closest('[data-toggle-q]'); if(!cb) return;
+    const idx=+cb.dataset.idx;
+    if(psQueue[idx]) psQueue[idx].checked=cb.checked;
+  });
+  document.getElementById('psMsgOut').addEventListener('input',e=>{
+    e.currentTarget.dataset.touched='1';
   });
   document.getElementById('psCloneBtn').addEventListener('click',()=>{
     const curKey = state.activeSeasonId;
@@ -1317,6 +1450,8 @@ function bind(){
     };
     state.activeSeasonId = nextKey;
     selectedMatchId = null;
+    psQueue = [];
+    document.getElementById('psDispatchBox').style.display = 'none';
     saveState();
     renderAll();
     renderPreseasonModal();
@@ -1513,7 +1648,7 @@ function bind(){
       channel,
       preseasonStatus: 'conserve',
       poste1: '—',
-      num: ''
+      obs: ''
     });
     document.getElementById('newContactLast').value='';
     document.getElementById('newContactFirst').value='';
@@ -1568,7 +1703,7 @@ function bind(){
         const d=JSON.parse(r.result);
         if(d?.seasons){
           Object.values(d.seasons).forEach(sec=>{
-            sec.players = (sec.players||[]).map(p=>({...p,phone:p.phone||'',channel:p.channel||'whatsapp',preseasonStatus:p.preseasonStatus||'conserve',...splitPlayerName(p)}));
+            sec.players = (sec.players||[]).map(p=>({...p,phone:p.phone||'',channel:p.channel||'whatsapp',preseasonStatus:p.preseasonStatus||'conserve',obs:p.obs||'',...splitPlayerName(p)}));
           });
           state=d;
         }
@@ -1577,7 +1712,7 @@ function bind(){
     }; r.readAsText(f);
   });
   document.getElementById('resetDemoBtn').addEventListener('click',()=>{
-    if(!confirm('Réinitialiser les données locales ?')) return;
+    if(!confirm('Réinitialiser avec les données de base JMI 2026-2027 ?')) return;
     state=buildInitialState(); saveState(); renderAll(); showToast('Réinitialisé');
   });
 }
