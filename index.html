@@ -66,6 +66,7 @@ main{max-width:1280px;margin:auto;padding:22px 16px 46px}
 .panel-head h2,.panel-head h3{margin:0;font-size:17px}
 .panel-head small{color:var(--muted);font-size:12px}
 .grid-2{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;margin-bottom:16px}
+.grid-2-equal{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:16px}
 .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:16px}
 
 /* Calendrier Entraînements */
@@ -108,7 +109,24 @@ th.sortable:hover{color:#fff}
 th[data-order="asc"]::after{content:" ▲";color:#67b4ff}
 th[data-order="desc"]::after{content:" ▼";color:#67b4ff}
 tr:hover td{background:rgba(28,113,216,.08)}
-tr.highlight-us td{background:rgba(28,130,242,.18);font-weight:700}
+tr.zone-top td{background:rgba(36,200,120,.08);border-bottom-color:rgba(36,200,120,.25)}
+tr.zone-top-end td{border-bottom:2px solid rgba(36,200,120,.65)}
+tr.zone-bot-start td{border-top:2px solid rgba(229,72,77,.65)}
+tr.zone-bot td{background:rgba(229,72,77,.09);border-bottom-color:rgba(229,72,77,.25)}
+tr.highlight-us td{background:rgba(28,130,242,.22);font-weight:700;outline:1px solid rgba(103,180,255,.35)}
+
+.form-pills{display:inline-flex;gap:4px;align-items:center}
+.form-pill{
+  width:20px;height:20px;border-radius:6px;display:inline-grid;place-items:center;
+  font-size:10.5px;font-weight:900;line-height:1;
+}
+.form-V{background:rgba(36,200,120,.24);color:#86efac;border:1px solid rgba(36,200,120,.6)}
+.form-N{background:rgba(243,200,75,.24);color:#fde68a;border:1px solid rgba(243,200,75,.6)}
+.form-D{background:rgba(229,72,77,.24);color:#fca5a5;border:1px solid rgba(229,72,77,.6)}
+.form-X{background:rgba(159,180,205,.15);color:#cbd5e1;border:1px solid rgba(159,180,205,.35)}
+
+.legend-inline{display:flex;gap:12px;flex-wrap:wrap;align-items:center;font-size:12px;color:var(--muted)}
+.legend-dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:5px}
 
 .team-cell{display:flex;align-items:center;gap:9px}
 .club-badge{
@@ -169,7 +187,7 @@ input,select,textarea{background:#0a1829;border:1px solid #2e4d70;color:#fff;bor
 .ps-essai{background:#15365e;color:#7cc0ff;border:1px solid #2f6db5}
 .ps-depart{background:#4a1a22;color:#ff8ea1;border:1px solid #8c2e3d}
 
-@media(max-width:1024px){.kpi-grid{grid-template-columns:repeat(3,1fr)}.grid-2,.grid-3,.tactic-layout{grid-template-columns:1fr}.cal-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:1024px){.kpi-grid{grid-template-columns:repeat(3,1fr)}.grid-2,.grid-2-equal,.grid-3,.tactic-layout{grid-template-columns:1fr}.cal-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:640px){.kpi-grid{grid-template-columns:repeat(2,1fr)}.form-grid{grid-template-columns:1fr}.match-card{grid-template-columns:1fr}.ps-row{grid-template-columns:1fr}}
 </style>
 </head>
@@ -523,12 +541,50 @@ input,select,textarea{background:#0a1829;border:1px solid #2e4d70;color:#fff;bor
   <!-- CLASSEMENT -->
   <section class="view" id="view-standings">
     <div class="panel">
-      <div class="panel-head"><h2>Classement JMI</h2></div>
+      <div class="panel-head">
+        <h2>Classement JMI</h2>
+        <div class="legend-inline">
+          <span><i class="legend-dot" style="background:#24c878"></i>Top 3 (Montée / Barrages)</span>
+          <span><i class="legend-dot" style="background:#e5484d"></i>3 derniers (Relégation)</span>
+        </div>
+      </div>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>Pos</th><th>Équipe</th><th>Pts</th><th>J</th><th>G</th><th>N</th><th>P</th><th>BP</th><th>BC</th><th>Diff</th></tr></thead>
+          <thead>
+            <tr>
+              <th>Pos</th><th>Équipe</th><th>Pts</th><th>J</th><th>G</th><th>N</th><th>P</th>
+              <th>BP</th><th>BC</th><th>Diff</th><th>5 derniers</th>
+            </tr>
+          </thead>
           <tbody id="standingsTbody"></tbody>
         </table>
+      </div>
+    </div>
+
+    <div class="grid-2-equal">
+      <div class="panel" style="margin:0">
+        <div class="panel-head">
+          <h3>Meilleure attaque</h3>
+          <small>Buts marqués (BP)</small>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>#</th><th>Équipe</th><th>BP</th><th>Moy.</th></tr></thead>
+            <tbody id="attackRankTbody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="panel" style="margin:0">
+        <div class="panel-head">
+          <h3>Meilleure défense</h3>
+          <small>Buts encaissés (BC)</small>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>#</th><th>Équipe</th><th>BC</th><th>Moy.</th></tr></thead>
+            <tbody id="defenseRankTbody"></tbody>
+          </table>
+        </div>
       </div>
     </div>
   </section>
@@ -740,17 +796,17 @@ function buildInitialState() {
           {id:'m_j2',journey:'Journée 2 · D5 Poule G',date:'20/09/2026',opponent:'VAREZE FC 4',venue:'Domicile',status:'played',goalsFor:3,goalsAgainst:4}
         ],
         standings: [
-          {name:'REVENTIN US 2',g:8,n:2,p:0,bp:35,bc:12,isUs:false},
-          {name:'SEYSSUELLOIS FO',g:5,n:4,p:1,bp:37,bc:16,isUs:false},
-          {name:'ST MAURICE EXIL AM.L 3',g:6,n:1,p:3,bp:32,bc:28,isUs:false},
-          {name:'CHEYSSIEU AM.S.',g:6,n:0,p:4,bp:28,bc:23,isUs:false},
-          {name:'ARTAS CHARANTONNAY 3',g:5,n:1,p:3,bp:26,bc:21,isUs:false},
-          {name:'MOS3R FC 5',g:3,n:4,p:3,bp:20,bc:23,isUs:true},
-          {name:'VAREZE FC 4',g:3,n:3,p:4,bp:18,bc:31,isUs:false},
-          {name:'BEAUVOIR ROYAS 2',g:2,n:3,p:5,bp:17,bc:25,isUs:false},
-          {name:'ESTRABLIN 4',g:2,n:2,p:6,bp:22,bc:31,isUs:false},
-          {name:'EYZIN ST SORLIN FC 2',g:2,n:1,p:7,bp:12,bc:28,isUs:false},
-          {name:"ASC - INTER D'AGNIN",g:1,n:3,p:6,bp:17,bc:26,isUs:false}
+          {name:'REVENTIN US 2',g:8,n:2,p:0,bp:35,bc:12,pen:0,isUs:false,form:['V','V','V','V','N']},
+          {name:'SEYSSUELLOIS FO',g:5,n:4,p:1,bp:37,bc:16,pen:0,isUs:false,form:['V','V','D','V','N']},
+          {name:'ST MAURICE EXIL AM.L 3',g:6,n:1,p:3,bp:32,bc:28,pen:0,isUs:false,form:['V','V','V','D','N']},
+          {name:'CHEYSSIEU AM.S.',g:6,n:0,p:4,bp:28,bc:23,pen:0,isUs:false,form:['V','D','D','V','V']},
+          {name:'ARTAS CHARANTONNAY 3',g:5,n:1,p:3,bp:26,bc:21,pen:1,isUs:false,form:['V','D','D','V','N']},
+          {name:'MOS3R FC 5',g:3,n:4,p:3,bp:20,bc:23,pen:0,isUs:true,form:['N','D','N','V','N']},
+          {name:'VAREZE FC 4',g:3,n:3,p:4,bp:18,bc:31,pen:0,isUs:false,form:['D','D','N','D','N']},
+          {name:'BEAUVOIR ROYAS 2',g:2,n:3,p:5,bp:17,bc:25,pen:0,isUs:false,form:['N','N','N','D','V']},
+          {name:'ESTRABLIN 4',g:2,n:2,p:6,bp:22,bc:31,pen:0,isUs:false,form:['D','V','N','D','D']},
+          {name:'EYZIN ST SORLIN FC 2',g:2,n:1,p:7,bp:12,bc:28,pen:0,isUs:false,form:['D','V','D','D','D']},
+          {name:"ASC - INTER D'AGNIN",g:1,n:3,p:6,bp:17,bc:26,pen:0,isUs:false,form:['D','N','N','D','D']}
         ],
         trainings: {
           '2026-11-19': {records:{noe:{status:'Absent',note:''},johanny:{status:'Absent',note:''},jerome:{status:'Absent',note:''},enzo_s:{status:'Absent',note:''},valentin:{status:'Absent',note:''},davy:{status:'Absent',note:''}}},
@@ -1251,10 +1307,64 @@ function renderContacts(){
   }).join('') : '<tr><td colspan="6" style="text-align:center;color:var(--muted)">Aucun joueur</td></tr>';
 }
 
+function renderFormPills(form) {
+  const arr = Array.isArray(form) && form.length ? form.slice(-5) : [];
+  if (!arr.length) return '<span class="form-pill form-X">—</span>';
+  return `<span class="form-pills">${arr.map(r => {
+    const code = ['V','N','D'].includes(r) ? r : 'X';
+    return `<span class="form-pill form-${code}">${esc(code)}</span>`;
+  }).join('')}</span>`;
+}
+
 function renderStandings(){
-  const list = [...getSeason().standings].sort((a,b)=>(b.g*3+b.n)-(a.g*3+a.n));
-  document.getElementById('standingsTbody').innerHTML = list.map((t,i)=>`
-    <tr class="${t.isUs?'highlight-us':''}"><td>${i+1}</td><td><div class="team-cell"><span class="club-badge" data-team="${esc(t.name)}"></span><span>${esc(t.name)}</span></div></td><td><strong>${t.g*3+t.n}</strong></td><td>${t.g+t.n+t.p}</td><td>${t.g}</td><td>${t.n}</td><td>${t.p}</td><td>${t.bp}</td><td>${t.bc}</td><td>${t.bp-t.bc}</td></tr>`).join('');
+  const raw = [...getSeason().standings];
+  const list = raw.sort((a,b)=>{
+    const ptsA = (a.g*3 + a.n) - (a.pen || 0);
+    const ptsB = (b.g*3 + b.n) - (b.pen || 0);
+    if (ptsB !== ptsA) return ptsB - ptsA;
+    const diffA = (a.bp||0) - (a.bc||0);
+    const diffB = (b.bp||0) - (b.bc||0);
+    if (diffB !== diffA) return diffB - diffA;
+    return (b.bp||0) - (a.bp||0);
+  });
+
+  const total = list.length;
+  document.getElementById('standingsTbody').innerHTML = list.map((t,i)=>{
+    const pts = (t.g*3 + t.n) - (t.pen || 0);
+    const j = (t.g||0) + (t.n||0) + (t.p||0);
+    const isTop = i < 3;
+    const isBot = total >= 6 && i >= total - 3;
+    const cls = [
+      isTop ? 'zone-top' : '',
+      i === 2 ? 'zone-top-end' : '',
+      isBot ? 'zone-bot' : '',
+      (total >= 6 && i === total - 3) ? 'zone-bot-start' : '',
+      t.isUs ? 'highlight-us' : ''
+    ].filter(Boolean).join(' ');
+    return `<tr class="${cls}">
+      <td>${i+1}</td>
+      <td><div class="team-cell"><span class="club-badge" data-team="${esc(t.name)}"></span><span>${esc(t.name)}</span></div></td>
+      <td><strong>${pts}</strong></td>
+      <td>${j}</td><td>${t.g||0}</td><td>${t.n||0}</td><td>${t.p||0}</td>
+      <td>${t.bp||0}</td><td>${t.bc||0}</td><td>${(t.bp||0)-(t.bc||0)}</td>
+      <td>${renderFormPills(t.form)}</td>
+    </tr>`;
+  }).join('');
+
+  const byAttack = [...raw].sort((a,b)=>(b.bp||0)-(a.bp||0) || ((a.bc||0)-(b.bc||0)));
+  document.getElementById('attackRankTbody').innerHTML = byAttack.map((t,i)=>{
+    const j = (t.g||0)+(t.n||0)+(t.p||0);
+    const avg = j ? ((t.bp||0)/j).toFixed(2) : '0.00';
+    return `<tr class="${t.isUs?'highlight-us':''}"><td>${i+1}</td><td><div class="team-cell"><span class="club-badge" data-team="${esc(t.name)}"></span><span>${esc(t.name)}</span></div></td><td><strong>${t.bp||0}</strong></td><td>${avg}</td></tr>`;
+  }).join('');
+
+  const byDefense = [...raw].sort((a,b)=>(a.bc||0)-(b.bc||0) || ((b.bp||0)-(a.bp||0)));
+  document.getElementById('defenseRankTbody').innerHTML = byDefense.map((t,i)=>{
+    const j = (t.g||0)+(t.n||0)+(t.p||0);
+    const avg = j ? ((t.bc||0)/j).toFixed(2) : '0.00';
+    return `<tr class="${t.isUs?'highlight-us':''}"><td>${i+1}</td><td><div class="team-cell"><span class="club-badge" data-team="${esc(t.name)}"></span><span>${esc(t.name)}</span></div></td><td><strong>${t.bc||0}</strong></td><td>${avg}</td></tr>`;
+  }).join('');
+
   window.__paintMos3rLogos?.();
 }
 
@@ -1443,7 +1553,7 @@ function bind(){
       archived: false,
       players: keptPlayers,
       matches: [{id:'m-'+Date.now(),journey:'J1',date:'',opponent:'À définir',venue:'Domicile',status:'upcoming',goalsFor:0,goalsAgainst:0}],
-      standings: cur.standings.map(t=>({...t,g:0,n:0,p:0,bp:0,bc:0})),
+      standings: cur.standings.map(t=>({...t,g:0,n:0,p:0,bp:0,bc:0,form:[]})),
       trainings: {},
       matchAvail: {},
       composByMatch: {}
@@ -1748,7 +1858,7 @@ renderAll();
   }
 
   function paint() {
-    document.querySelectorAll('#standingsTbody .club-badge').forEach(badge => {
+    document.querySelectorAll('#standingsTbody .club-badge, #attackRankTbody .club-badge, #defenseRankTbody .club-badge').forEach(badge => {
       const txt = (badge.dataset.team || badge.closest('tr')?.innerText || '').toUpperCase();
       const key = Object.keys(CANDIDATES).find(k => txt.includes(k));
       if (!key) return;
