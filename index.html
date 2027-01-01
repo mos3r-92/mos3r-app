@@ -69,7 +69,6 @@ main{max-width:1280px;margin:auto;padding:22px 16px 46px}
 .grid-2-equal{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:16px}
 .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:16px}
 
-/* Calendrier Entraînements */
 .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-bottom:14px}
 .cal-day{
   background:#0a1829;border:1px solid #223b58;border-radius:11px;padding:8px;min-height:84px;
@@ -84,7 +83,6 @@ main{max-width:1280px;margin:auto;padding:22px 16px 46px}
 .cal-tag.vendredi{background:rgba(36,200,120,.22);color:#86efac}
 .cal-tag.saved{background:rgba(243,200,75,.2);color:#fde68a}
 
-/* Codes couleurs statuts & pastilles triables */
 .status-sel,.status-chip{
   border-radius:8px;padding:5px 8px;font-weight:800;font-size:12px;border:1px solid transparent;
   display:inline-flex;align-items:center;gap:4px;cursor:pointer;
@@ -109,20 +107,24 @@ th.sortable:hover{color:#fff}
 th[data-order="asc"]::after{content:" ▲";color:#67b4ff}
 th[data-order="desc"]::after{content:" ▼";color:#67b4ff}
 tr:hover td{background:rgba(28,113,216,.08)}
-tr.zone-top td{background:rgba(36,200,120,.08);border-bottom-color:rgba(36,200,120,.25)}
-tr.zone-top-end td{border-bottom:2px solid rgba(36,200,120,.65)}
-tr.zone-bot-start td{border-top:2px solid rgba(229,72,77,.65)}
-tr.zone-bot td{background:rgba(229,72,77,.09);border-bottom-color:rgba(229,72,77,.25)}
+
+/* Zones Top 3 / 3 derniers */
+tr.zone-top td{background:rgba(36,200,120,.1);border-bottom-color:rgba(36,200,120,.28)}
+tr.zone-top td:first-child{box-shadow:inset 4px 0 0 #24c878}
+tr.zone-top-end td{border-bottom:2px solid rgba(36,200,120,.75)}
+tr.zone-bot-start td{border-top:2px solid rgba(229,72,77,.75)}
+tr.zone-bot td{background:rgba(229,72,77,.11);border-bottom-color:rgba(229,72,77,.28)}
+tr.zone-bot td:first-child{box-shadow:inset 4px 0 0 #e5484d}
 tr.highlight-us td{background:rgba(28,130,242,.22);font-weight:700;outline:1px solid rgba(103,180,255,.35)}
 
 .form-pills{display:inline-flex;gap:4px;align-items:center}
 .form-pill{
-  width:20px;height:20px;border-radius:6px;display:inline-grid;place-items:center;
+  width:21px;height:21px;border-radius:6px;display:inline-grid;place-items:center;
   font-size:10.5px;font-weight:900;line-height:1;
 }
-.form-V{background:rgba(36,200,120,.24);color:#86efac;border:1px solid rgba(36,200,120,.6)}
-.form-N{background:rgba(243,200,75,.24);color:#fde68a;border:1px solid rgba(243,200,75,.6)}
-.form-D{background:rgba(229,72,77,.24);color:#fca5a5;border:1px solid rgba(229,72,77,.6)}
+.form-V{background:rgba(36,200,120,.25);color:#86efac;border:1px solid rgba(36,200,120,.65)}
+.form-N{background:rgba(243,200,75,.25);color:#fde68a;border:1px solid rgba(243,200,75,.65)}
+.form-D{background:rgba(229,72,77,.25);color:#fca5a5;border:1px solid rgba(229,72,77,.65)}
 .form-X{background:rgba(159,180,205,.15);color:#cbd5e1;border:1px solid rgba(159,180,205,.35)}
 
 .legend-inline{display:flex;gap:12px;flex-wrap:wrap;align-items:center;font-size:12px;color:var(--muted)}
@@ -148,7 +150,6 @@ input,select,textarea{background:#0a1829;border:1px solid #2e4d70;color:#fff;bor
 }
 .dispatch-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 
-/* Compo */
 .tactic-layout{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;align-items:start}
 .pitch-wrap{position:relative;background:linear-gradient(180deg,#0f4c2f 0%,#145c39 50%,#0f4c2f 100%);border:2px solid rgba(255,255,255,.35);border-radius:16px;aspect-ratio:68/95;max-height:580px;width:100%;overflow:hidden}
 .pitch-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -172,7 +173,6 @@ input,select,textarea{background:#0a1829;border:1px solid #2e4d70;color:#fff;bor
 .chart-box{background:#0a1829;border:1px solid #223b58;border-radius:13px;padding:12px}
 .chart-svg{width:100%;height:180px;display:block}
 
-/* Modale Pré-saison */
 .ps-overlay{position:fixed;inset:0;background:rgba(4,12,24,.78);display:none;align-items:center;justify-content:center;z-index:9999;padding:16px}
 .ps-overlay.open{display:flex}
 .ps-modal{background:#0d1f35;border:1px solid #26486e;border-radius:14px;width:min(760px,100%);max-height:85vh;display:flex;flex-direction:column;color:#e6f0ff;box-shadow:0 20px 60px rgba(0,0,0,.55)}
@@ -480,7 +480,7 @@ input,select,textarea{background:#0a1829;border:1px solid #2e4d70;color:#fff;bor
     </div>
   </section>
 
-  <!-- INFOS JOUEURS (CONTACTS & TÉLÉPHONES) -->
+  <!-- INFOS JOUEURS -->
   <section class="view" id="view-contacts">
     <div class="panel">
       <div class="panel-head">
@@ -871,10 +871,38 @@ function buildDirectMessageUrl(player, text, channel = 'whatsapp') {
   return channel === 'sms' ? `sms:+${phone}?body=${enc}` : `https://wa.me/${phone}?text=${enc}`;
 }
 
+function getFallbackForm(team) {
+  if (Array.isArray(team?.form) && team.form.length) return team.form.slice(-5);
+  const g = team?.g || 0, n = team?.n || 0, p = team?.p || 0;
+  const arr = [];
+  for (let i = 0; i < g; i++) arr.push('V');
+  for (let i = 0; i < n; i++) arr.push('N');
+  for (let i = 0; i < p; i++) arr.push('D');
+  return arr.slice(-5);
+}
+
+function migrateState(parsed) {
+  if (!parsed?.seasons) return buildInitialState();
+  const seed = buildInitialState().seasons[DEFAULT_SEASON];
+  const seedFormByName = new Map(seed.standings.map(t => [String(t.name).toUpperCase(), t.form]));
+  Object.values(parsed.seasons).forEach(sec => {
+    (sec.standings || []).forEach(t => {
+      if (!Array.isArray(t.form) || !t.form.length) {
+        const key = String(t.name || '').toUpperCase();
+        t.form = seedFormByName.get(key) || getFallbackForm(t);
+      }
+    });
+  });
+  return parsed;
+}
+
 function loadState(){
   try{
     const raw = localStorage.getItem(STORAGE_KEY);
-    if(raw){ const parsed = JSON.parse(raw); if(parsed?.seasons) return parsed; }
+    if(raw){
+      const parsed = JSON.parse(raw);
+      if(parsed?.seasons) return migrateState(parsed);
+    }
   }catch(e){}
   return buildInitialState();
 }
@@ -1029,16 +1057,10 @@ function renderQueue(list, boxId, msgInputId, prefix) {
 }
 
 function openNextInQueue(list, boxId, msgInputId, prefix) {
-  if (!list.length) {
-    showToast('La file est vide.');
-    return;
-  }
+  if (!list.length) { showToast('La file est vide.'); return; }
   const msg = document.getElementById(msgInputId)?.value || '';
   const idx = list.findIndex(item => item.checked && !item.sent && normalizePhoneFr(item.phone));
-  if (idx === -1) {
-    showToast('Plus aucun joueur coché avec numéro à relancer.');
-    return;
-  }
+  if (idx === -1) { showToast('Plus aucun joueur coché avec numéro à relancer.'); return; }
   const item = list[idx];
   const url = buildDirectMessageUrl(item, msg, 'whatsapp');
   item.sent = true;
@@ -1307,12 +1329,12 @@ function renderContacts(){
   }).join('') : '<tr><td colspan="6" style="text-align:center;color:var(--muted)">Aucun joueur</td></tr>';
 }
 
-function renderFormPills(form) {
-  const arr = Array.isArray(form) && form.length ? form.slice(-5) : [];
+function renderFormPills(team) {
+  const arr = getFallbackForm(team);
   if (!arr.length) return '<span class="form-pill form-X">—</span>';
   return `<span class="form-pills">${arr.map(r => {
     const code = ['V','N','D'].includes(r) ? r : 'X';
-    return `<span class="form-pill form-${code}">${esc(code)}</span>`;
+    return `<span class="form-pill form-${code}">${code === 'X' ? '—' : esc(code)}</span>`;
   }).join('')}</span>`;
 }
 
@@ -1347,7 +1369,7 @@ function renderStandings(){
       <td><strong>${pts}</strong></td>
       <td>${j}</td><td>${t.g||0}</td><td>${t.n||0}</td><td>${t.p||0}</td>
       <td>${t.bp||0}</td><td>${t.bc||0}</td><td>${(t.bp||0)-(t.bc||0)}</td>
-      <td>${renderFormPills(t.form)}</td>
+      <td>${renderFormPills(t)}</td>
     </tr>`;
   }).join('');
 
@@ -1403,24 +1425,13 @@ function renderPsDispatch() {
   if (!msgEl.dataset.touched) {
     msgEl.value = `⚽ Pré-saison JMI (${label}) : peux-tu nous confirmer ta décision (conservé / départ) pour la reprise ?`;
   }
-
   const phones = uncertain.map(p => p.phone).filter(Boolean);
-  document.getElementById('psDispatchTitle').textContent =
-    `Relance Incertains (${uncertain.length} joueur(s) · ${phones.length} tél.)`;
+  document.getElementById('psDispatchTitle').textContent = `Relance Incertains (${uncertain.length} joueur(s) · ${phones.length} tél.)`;
   document.getElementById('psCopyPhonesBtn').dataset.phones = phones.join(', ');
-
   psQueue = uncertain.map(p => {
     const prev = psQueue.find(q => q.id === p.id);
-    return {
-      id: p.id,
-      name: p.name,
-      phone: p.phone || '',
-      status: 'Incertain',
-      checked: prev ? prev.checked : true,
-      sent: prev ? prev.sent : false
-    };
+    return { id: p.id, name: p.name, phone: p.phone || '', status: 'Incertain', checked: prev ? prev.checked : true, sent: prev ? prev.sent : false };
   });
-
   renderQueue(psQueue, 'psQueueList', 'psMsgOut', 'ps');
   box.style.display = 'grid';
 }
@@ -1430,34 +1441,24 @@ function renderPreseasonModal(){
   const listEl = document.getElementById('psList');
   document.getElementById('psTitle').textContent = `Pré-saison · ${s.label || state.activeSeasonId}${s.archived ? ' (Archivée)' : ''}`;
   document.getElementById('psSubtitle').textContent = `${s.players.length} joueur(s) · Filtre : ${preseasonFilter === 'all' ? 'Tous' : (PS_META[preseasonFilter]?.label || preseasonFilter)}`;
-
-  const filtered = s.players.filter(p => {
-    const st = p.preseasonStatus || 'conserve';
-    return preseasonFilter === 'all' || st === preseasonFilter;
-  });
-
+  const filtered = s.players.filter(p => (p.preseasonStatus || 'conserve') === preseasonFilter || preseasonFilter === 'all');
   if (!filtered.length) {
-    listEl.innerHTML = `<div style="color:#8fb2d9;font-size:13px;padding:12px">Aucun joueur dans ce filtre. Ajoutez-en dans Infos Joueurs ou importez votre JSON.</div>`;
+    listEl.innerHTML = `<div style="color:#8fb2d9;font-size:13px;padding:12px">Aucun joueur dans ce filtre.</div>`;
     return;
   }
-
   listEl.innerHTML = filtered.map(p => {
     const st = p.preseasonStatus || 'conserve';
     const meta = PS_META[st] || PS_META.conserve;
-    return `
-      <div class="ps-row">
-        <div>
-          <strong>${esc(p.name)}</strong>
-          <small>${esc(p.groupe || 'Groupe 5')} · ${esc(p.phone || 'Sans téléphone')}</small>
-        </div>
-        <span class="ps-badge ${meta.cls}">${meta.label}</span>
-        <select class="ps-select" data-pid="${esc(p.id)}" ${s.archived ? 'disabled' : ''}>
-          <option value="conserve"  ${st === 'conserve'  ? 'selected' : ''}>Conservé</option>
-          <option value="incertain" ${st === 'incertain' ? 'selected' : ''}>Incertain</option>
-          <option value="essai"     ${st === 'essai'     ? 'selected' : ''}>Essai</option>
-          <option value="depart"    ${st === 'depart'    ? 'selected' : ''}>Départ</option>
-        </select>
-      </div>`;
+    return `<div class="ps-row">
+      <div><strong>${esc(p.name)}</strong><small>${esc(p.groupe || 'Groupe 5')} · ${esc(p.phone || 'Sans téléphone')}</small></div>
+      <span class="ps-badge ${meta.cls}">${meta.label}</span>
+      <select class="ps-select" data-pid="${esc(p.id)}" ${s.archived ? 'disabled' : ''}>
+        <option value="conserve"  ${st === 'conserve'  ? 'selected' : ''}>Conservé</option>
+        <option value="incertain" ${st === 'incertain' ? 'selected' : ''}>Incertain</option>
+        <option value="essai"     ${st === 'essai'     ? 'selected' : ''}>Essai</option>
+        <option value="depart"    ${st === 'depart'    ? 'selected' : ''}>Départ</option>
+      </select>
+    </div>`;
   }).join('');
 }
 
@@ -1480,351 +1481,95 @@ function bind(){
   document.querySelectorAll('.sub-tab').forEach(b=>b.addEventListener('click',()=>switchSubView(b.dataset.subview)));
   document.getElementById('seasonSelect').addEventListener('change',e=>{state.activeSeasonId=e.target.value;selectedMatchId=null;saveState();renderAll();});
 
-  // Pré-saison, relance incertains & clonage multi-saisons
-  document.getElementById('openPreseasonBtn').addEventListener('click',()=>{
-    document.getElementById('psOverlay').classList.add('open');
-    renderPreseasonModal();
-  });
-  document.getElementById('psCloseBtn').addEventListener('click',()=>{
-    document.getElementById('psOverlay').classList.remove('open');
-  });
-  document.getElementById('psOverlay').addEventListener('click',e=>{
-    if(e.target.id==='psOverlay') e.currentTarget.classList.remove('open');
-  });
-  document.querySelectorAll('[data-ps-filter]').forEach(b=>b.addEventListener('click',()=>{
-    preseasonFilter = b.dataset.psFilter;
-    renderPreseasonModal();
-  }));
+  document.getElementById('openPreseasonBtn').addEventListener('click',()=>{document.getElementById('psOverlay').classList.add('open');renderPreseasonModal();});
+  document.getElementById('psCloseBtn').addEventListener('click',()=>document.getElementById('psOverlay').classList.remove('open'));
+  document.getElementById('psOverlay').addEventListener('click',e=>{if(e.target.id==='psOverlay')e.currentTarget.classList.remove('open');});
+  document.querySelectorAll('[data-ps-filter]').forEach(b=>b.addEventListener('click',()=>{preseasonFilter=b.dataset.psFilter;renderPreseasonModal();}));
   document.getElementById('psList').addEventListener('change',e=>{
-    const sel = e.target.closest('.ps-select'); if(!sel) return;
-    const p = getSeason().players.find(pl=>pl.id===sel.dataset.pid);
-    if(p){
-      p.preseasonStatus = sel.value;
-      saveState();
-      renderPreseasonModal();
-      if(document.getElementById('psDispatchBox').style.display !== 'none') renderPsDispatch();
-      showToast('Statut pré-saison mis à jour');
-    }
+    const sel=e.target.closest('.ps-select'); if(!sel) return;
+    const p=getSeason().players.find(pl=>pl.id===sel.dataset.pid);
+    if(p){p.preseasonStatus=sel.value;saveState();renderPreseasonModal();if(document.getElementById('psDispatchBox').style.display!=='none')renderPsDispatch();showToast('Statut pré-saison mis à jour');}
   });
-  document.getElementById('psRemindUncertainBtn').addEventListener('click',()=>{
-    document.getElementById('psMsgOut').dataset.touched = '';
-    renderPsDispatch();
-  });
-  document.getElementById('psHideDispatchBtn').addEventListener('click',()=>{
-    document.getElementById('psDispatchBox').style.display = 'none';
-  });
-  document.getElementById('psCopyPhonesBtn').addEventListener('click',async e=>{
-    const phones = e.currentTarget.dataset.phones || '';
-    if(!phones){showToast('Aucun numéro renseigné chez les incertains');return;}
-    await navigator.clipboard?.writeText(phones);
-    showToast('Numéros des incertains copiés');
-  });
-  document.getElementById('psNextQueueBtn').addEventListener('click',()=>{
-    openNextInQueue(psQueue,'psQueueList','psMsgOut','ps');
-  });
-  document.getElementById('psQueueList').addEventListener('click',e=>{
-    const sendBtn=e.target.closest('[data-send-q]'); if(!sendBtn) return;
-    const idx=+sendBtn.dataset.idx;
-    if(psQueue[idx]){psQueue[idx].sent=true;renderQueue(psQueue,'psQueueList','psMsgOut','ps');}
-  });
-  document.getElementById('psQueueList').addEventListener('change',e=>{
-    const cb=e.target.closest('[data-toggle-q]'); if(!cb) return;
-    const idx=+cb.dataset.idx;
-    if(psQueue[idx]) psQueue[idx].checked=cb.checked;
-  });
-  document.getElementById('psMsgOut').addEventListener('input',e=>{
-    e.currentTarget.dataset.touched='1';
-  });
+  document.getElementById('psRemindUncertainBtn').addEventListener('click',()=>{document.getElementById('psMsgOut').dataset.touched='';renderPsDispatch();});
+  document.getElementById('psHideDispatchBtn').addEventListener('click',()=>document.getElementById('psDispatchBox').style.display='none');
+  document.getElementById('psCopyPhonesBtn').addEventListener('click',async e=>{const phones=e.currentTarget.dataset.phones||'';if(!phones){showToast('Aucun numéro renseigné');return;}await navigator.clipboard?.writeText(phones);showToast('Numéros copiés');});
+  document.getElementById('psNextQueueBtn').addEventListener('click',()=>openNextInQueue(psQueue,'psQueueList','psMsgOut','ps'));
+  document.getElementById('psQueueList').addEventListener('click',e=>{const b=e.target.closest('[data-send-q]');if(!b)return;psQueue[+b.dataset.idx].sent=true;renderQueue(psQueue,'psQueueList','psMsgOut','ps');});
+  document.getElementById('psQueueList').addEventListener('change',e=>{const cb=e.target.closest('[data-toggle-q]');if(!cb)return;psQueue[+cb.dataset.idx].checked=cb.checked;});
+  document.getElementById('psMsgOut').addEventListener('input',e=>{e.currentTarget.dataset.touched='1';});
   document.getElementById('psCloneBtn').addEventListener('click',()=>{
-    const curKey = state.activeSeasonId;
-    const cur = getSeason();
-    const nextKey = (prompt('Nom de la nouvelle saison :', nextSeasonLabel(cur.label || curKey)) || '').trim();
-    if(!nextKey || !/^\d{4}-\d{4}$/.test(nextKey)) return;
-    if(state.seasons[nextKey] && !confirm(`La saison ${nextKey} existe déjà. La remplacer ?`)) return;
-
-    const keptPlayers = cur.players
-      .filter(p => (p.preseasonStatus || 'conserve') !== 'depart')
-      .map(p => ({ ...p, preseasonStatus: p.preseasonStatus === 'essai' ? 'essai' : 'conserve' }));
-
-    cur.archived = true;
-    state.seasons[nextKey] = {
-      label: nextKey,
-      division: cur.division || 'Senior D5 · Poule G',
-      archived: false,
-      players: keptPlayers,
-      matches: [{id:'m-'+Date.now(),journey:'J1',date:'',opponent:'À définir',venue:'Domicile',status:'upcoming',goalsFor:0,goalsAgainst:0}],
-      standings: cur.standings.map(t=>({...t,g:0,n:0,p:0,bp:0,bc:0,form:[]})),
-      trainings: {},
-      matchAvail: {},
-      composByMatch: {}
-    };
-    state.activeSeasonId = nextKey;
-    selectedMatchId = null;
-    psQueue = [];
-    document.getElementById('psDispatchBox').style.display = 'none';
-    saveState();
-    renderAll();
-    renderPreseasonModal();
-    showToast(`Saison ${nextKey} créée (${keptPlayers.length} joueurs)`);
+    const curKey=state.activeSeasonId, cur=getSeason();
+    const nextKey=(prompt('Nom de la nouvelle saison :',nextSeasonLabel(cur.label||curKey))||'').trim();
+    if(!nextKey||!/^\d{4}-\d{4}$/.test(nextKey))return;
+    if(state.seasons[nextKey]&&!confirm(`La saison ${nextKey} existe déjà. La remplacer ?`))return;
+    const keptPlayers=cur.players.filter(p=>(p.preseasonStatus||'conserve')!=='depart').map(p=>({...p,preseasonStatus:p.preseasonStatus==='essai'?'essai':'conserve'}));
+    cur.archived=true;
+    state.seasons[nextKey]={label:nextKey,division:cur.division||'Senior D5 · Poule G',archived:false,players:keptPlayers,matches:[{id:'m-'+Date.now(),journey:'J1',date:'',opponent:'À définir',venue:'Domicile',status:'upcoming',goalsFor:0,goalsAgainst:0}],standings:cur.standings.map(t=>({...t,g:0,n:0,p:0,bp:0,bc:0,form:[]})),trainings:{},matchAvail:{},composByMatch:{}};
+    state.activeSeasonId=nextKey;selectedMatchId=null;psQueue=[];document.getElementById('psDispatchBox').style.display='none';
+    saveState();renderAll();renderPreseasonModal();showToast(`Saison ${nextKey} créée`);
   });
 
-  // Calendrier & tri Entraînements
   document.getElementById('prevWeekBtn').addEventListener('click',()=>{weekOffset--;renderTraining();});
   document.getElementById('nextWeekBtn').addEventListener('click',()=>{weekOffset++;renderTraining();});
   document.getElementById('jumpNextTueBtn').addEventListener('click',()=>{weekOffset=0;selectedTrainDate=findNextTrainingDate(2);renderTraining();});
   document.getElementById('jumpNextFriBtn').addEventListener('click',()=>{weekOffset=0;selectedTrainDate=findNextTrainingDate(5);renderTraining();});
-  document.getElementById('trainingCalendar').addEventListener('click',e=>{
-    const card=e.target.closest('.cal-day'); if(!card) return;
-    selectedTrainDate=card.dataset.date; renderTraining();
-  });
-  document.querySelectorAll('.train-chip').forEach(chip=>chip.addEventListener('click',()=>{
-    const st = chip.dataset.status;
-    trainSort.chipFilter = trainSort.chipFilter === st ? '' : st;
-    trainSort.col = 'status';
-    renderTraining();
-  }));
+  document.getElementById('trainingCalendar').addEventListener('click',e=>{const c=e.target.closest('.cal-day');if(!c)return;selectedTrainDate=c.dataset.date;renderTraining();});
+  document.querySelectorAll('.train-chip').forEach(chip=>chip.addEventListener('click',()=>{const st=chip.dataset.status;trainSort.chipFilter=trainSort.chipFilter===st?'':st;trainSort.col='status';renderTraining();}));
   document.getElementById('clearTrainChipBtn').addEventListener('click',()=>{trainSort.chipFilter='';renderTraining();});
-  document.querySelectorAll('#trainTable th.sortable').forEach(th=>th.addEventListener('click',()=>{
-    const col = th.dataset.sort;
-    trainSort.dir = (trainSort.col===col && trainSort.dir==='asc') ? 'desc' : 'asc';
-    trainSort.col = col;
-    renderTraining();
-  }));
+  document.querySelectorAll('#trainTable th.sortable').forEach(th=>th.addEventListener('click',()=>{const col=th.dataset.sort;trainSort.dir=(trainSort.col===col&&trainSort.dir==='asc')?'desc':'asc';trainSort.col=col;renderTraining();}));
   document.getElementById('trainGroupFilter').addEventListener('change',renderTraining);
   document.getElementById('trainMsgTpl').addEventListener('change',renderTraining);
   document.getElementById('trainRecipientSelect').addEventListener('change',renderTraining);
-  document.getElementById('trainTbody').addEventListener('change',e=>{
-    if(e.target.classList.contains('tr-status')) e.target.className='status-sel '+statusClass(e.target.value)+' tr-status';
-  });
-  document.getElementById('trainTbody').addEventListener('click',e=>{
-    const btn = e.target.closest('[data-pick-train]'); if(!btn) return;
-    document.getElementById('trainRecipientSelect').value = btn.dataset.pickTrain;
-    renderTraining();
-    showToast('Destinataire sélectionné');
-  });
-  document.getElementById('saveTrainingBtn').addEventListener('click',()=>{
-    const s=getSeason(), records={};
-    document.querySelectorAll('#trainTbody tr[data-pid]').forEach(tr=>{
-      records[tr.dataset.pid]={status:tr.querySelector('.tr-status').value,note:tr.querySelector('.tr-note').value.trim()};
-    });
-    s.trainings[selectedTrainDate]={records};
-    saveState(); renderKPIs(); renderLeaders(); renderTraining(); showToast('Présences enregistrées');
-  });
-  document.getElementById('copyTrainMsgBtn').addEventListener('click',async()=>{
-    await navigator.clipboard?.writeText(document.getElementById('trainMsgOut').value);
-    showToast('Message groupe copié');
-  });
-  document.getElementById('copyTrainAbsPhonesBtn').addEventListener('click',async e=>{
-    const phones = e.currentTarget.dataset.phones || '';
-    if(!phones){showToast('Aucun numéro à copier');return;}
-    await navigator.clipboard?.writeText(phones);
-    showToast('Numéros absents/blessés copiés');
-  });
+  document.getElementById('trainTbody').addEventListener('change',e=>{if(e.target.classList.contains('tr-status'))e.target.className='status-sel '+statusClass(e.target.value)+' tr-status';});
+  document.getElementById('trainTbody').addEventListener('click',e=>{const btn=e.target.closest('[data-pick-train]');if(!btn)return;document.getElementById('trainRecipientSelect').value=btn.dataset.pickTrain;renderTraining();showToast('Destinataire sélectionné');});
+  document.getElementById('saveTrainingBtn').addEventListener('click',()=>{const s=getSeason(),records={};document.querySelectorAll('#trainTbody tr[data-pid]').forEach(tr=>{records[tr.dataset.pid]={status:tr.querySelector('.tr-status').value,note:tr.querySelector('.tr-note').value.trim()};});s.trainings[selectedTrainDate]={records};saveState();renderKPIs();renderLeaders();renderTraining();showToast('Présences enregistrées');});
+  document.getElementById('copyTrainMsgBtn').addEventListener('click',async()=>{await navigator.clipboard?.writeText(document.getElementById('trainMsgOut').value);showToast('Message groupe copié');});
+  document.getElementById('copyTrainAbsPhonesBtn').addEventListener('click',async e=>{const phones=e.currentTarget.dataset.phones||'';if(!phones){showToast('Aucun numéro à copier');return;}await navigator.clipboard?.writeText(phones);showToast('Numéros absents/blessés copiés');});
 
-  // Files de relance « Tout relancer » + « Ouvrir le suivant »
-  document.getElementById('queueAllTrainBtn').addEventListener('click',()=>{
-    const s=getSeason(), recs=s.trainings[selectedTrainDate]?.records||{};
-    trainQueue = s.players
-      .map(p=>({id:p.id,name:p.name,phone:p.phone||'',status:recs[p.id]?.status||'Présent',checked:true,sent:false}))
-      .filter(x=>['Absent','Blessé','Retard'].includes(x.status));
-    renderQueue(trainQueue,'trainQueueList','trainMsgOut','train');
-    showToast(`${trainQueue.length} joueur(s) ajouté(s) à la file`);
-  });
-  document.getElementById('nextTrainQueueBtn').addEventListener('click',()=>{
-    openNextInQueue(trainQueue,'trainQueueList','trainMsgOut','train');
-  });
-  document.getElementById('clearTrainQueueBtn').addEventListener('click',()=>{
-    trainQueue=[]; renderQueue(trainQueue,'trainQueueList','trainMsgOut','train');
-  });
-  document.getElementById('queueAllAvailBtn').addEventListener('click',()=>{
-    const s=getSeason(), m=getActiveMatch(), recs=s.matchAvail[m?.id]?.records||{};
-    availQueue = s.players
-      .map(p=>({id:p.id,name:p.name,phone:p.phone||'',status:recs[p.id]?.status||'Dispo',checked:true,sent:false}))
-      .filter(x=>['Incertain','Indispo'].includes(x.status));
-    renderQueue(availQueue,'availQueueList','availMsgOut','avail');
-    showToast(`${availQueue.length} joueur(s) ajouté(s) à la file`);
-  });
-  document.getElementById('nextAvailQueueBtn').addEventListener('click',()=>{
-    openNextInQueue(availQueue,'availQueueList','availMsgOut','avail');
-  });
-  document.getElementById('clearAvailQueueBtn').addEventListener('click',()=>{
-    availQueue=[]; renderQueue(availQueue,'availQueueList','availMsgOut','avail');
-  });
+  document.getElementById('queueAllTrainBtn').addEventListener('click',()=>{const s=getSeason(),recs=s.trainings[selectedTrainDate]?.records||{};trainQueue=s.players.map(p=>({id:p.id,name:p.name,phone:p.phone||'',status:recs[p.id]?.status||'Présent',checked:true,sent:false})).filter(x=>['Absent','Blessé','Retard'].includes(x.status));renderQueue(trainQueue,'trainQueueList','trainMsgOut','train');showToast(`${trainQueue.length} joueur(s) ajouté(s)`);});
+  document.getElementById('nextTrainQueueBtn').addEventListener('click',()=>openNextInQueue(trainQueue,'trainQueueList','trainMsgOut','train'));
+  document.getElementById('clearTrainQueueBtn').addEventListener('click',()=>{trainQueue=[];renderQueue(trainQueue,'trainQueueList','trainMsgOut','train');});
+  document.getElementById('queueAllAvailBtn').addEventListener('click',()=>{const s=getSeason(),m=getActiveMatch(),recs=s.matchAvail[m?.id]?.records||{};availQueue=s.players.map(p=>({id:p.id,name:p.name,phone:p.phone||'',status:recs[p.id]?.status||'Dispo',checked:true,sent:false})).filter(x=>['Incertain','Indispo'].includes(x.status));renderQueue(availQueue,'availQueueList','availMsgOut','avail');showToast(`${availQueue.length} joueur(s) ajouté(s)`);});
+  document.getElementById('nextAvailQueueBtn').addEventListener('click',()=>openNextInQueue(availQueue,'availQueueList','availMsgOut','avail'));
+  document.getElementById('clearAvailQueueBtn').addEventListener('click',()=>{availQueue=[];renderQueue(availQueue,'availQueueList','availMsgOut','avail');});
   ['trainQueueList','availQueueList'].forEach(boxId=>{
-    document.getElementById(boxId).addEventListener('click',e=>{
-      const sendBtn=e.target.closest('[data-send-q]'); if(!sendBtn) return;
-      const isTrain = sendBtn.dataset.sendQ==='train';
-      const list = isTrain ? trainQueue : availQueue;
-      list[+sendBtn.dataset.idx].sent = true;
-      renderQueue(list, boxId, isTrain?'trainMsgOut':'availMsgOut', sendBtn.dataset.sendQ);
-    });
-    document.getElementById(boxId).addEventListener('change',e=>{
-      const cb=e.target.closest('[data-toggle-q]'); if(!cb) return;
-      const list = cb.dataset.toggleQ==='train' ? trainQueue : availQueue;
-      list[+cb.dataset.idx].checked = cb.checked;
-    });
+    document.getElementById(boxId).addEventListener('click',e=>{const b=e.target.closest('[data-send-q]');if(!b)return;const isTrain=b.dataset.sendQ==='train';const list=isTrain?trainQueue:availQueue;list[+b.dataset.idx].sent=true;renderQueue(list,boxId,isTrain?'trainMsgOut':'availMsgOut',b.dataset.sendQ);});
+    document.getElementById(boxId).addEventListener('change',e=>{const cb=e.target.closest('[data-toggle-q]');if(!cb)return;const list=cb.dataset.toggleQ==='train'?trainQueue:availQueue;list[+cb.dataset.idx].checked=cb.checked;});
   });
 
-  // Matchs / Dispos / tri / Compo
   document.getElementById('weekendMatchSelect').addEventListener('change',e=>{selectedMatchId=e.target.value;renderMatchesTab();renderKPIs();});
-  document.querySelectorAll('.avail-chip').forEach(chip=>chip.addEventListener('click',()=>{
-    const st = chip.dataset.status;
-    availSort.chipFilter = availSort.chipFilter === st ? '' : st;
-    availSort.col = 'status';
-    renderAvail(getActiveMatch());
-  }));
+  document.querySelectorAll('.avail-chip').forEach(chip=>chip.addEventListener('click',()=>{const st=chip.dataset.status;availSort.chipFilter=availSort.chipFilter===st?'':st;availSort.col='status';renderAvail(getActiveMatch());}));
   document.getElementById('clearAvailChipBtn').addEventListener('click',()=>{availSort.chipFilter='';renderAvail(getActiveMatch());});
-  document.querySelectorAll('#availTable th.sortable').forEach(th=>th.addEventListener('click',()=>{
-    const col = th.dataset.sort;
-    availSort.dir = (availSort.col===col && availSort.dir==='asc') ? 'desc' : 'asc';
-    availSort.col = col;
-    renderAvail(getActiveMatch());
-  }));
+  document.querySelectorAll('#availTable th.sortable').forEach(th=>th.addEventListener('click',()=>{const col=th.dataset.sort;availSort.dir=(availSort.col===col&&availSort.dir==='asc')?'desc':'asc';availSort.col=col;renderAvail(getActiveMatch());}));
   document.getElementById('availGroupFilter').addEventListener('change',()=>renderAvail(getActiveMatch()));
   document.getElementById('availMsgTpl').addEventListener('change',()=>renderAvail(getActiveMatch()));
   document.getElementById('availRecipientSelect').addEventListener('change',()=>renderAvail(getActiveMatch()));
-  document.getElementById('availTbody').addEventListener('change',e=>{
-    if(e.target.classList.contains('av-status')) e.target.className='status-sel '+statusClass(e.target.value)+' av-status';
-  });
-  document.getElementById('availTbody').addEventListener('click',e=>{
-    const btn = e.target.closest('[data-pick-avail]'); if(!btn) return;
-    document.getElementById('availRecipientSelect').value = btn.dataset.pickAvail;
-    renderAvail(getActiveMatch());
-    showToast('Destinataire sélectionné');
-  });
-  document.getElementById('saveAvailBtn').addEventListener('click',()=>{
-    const s=getSeason(), m=getActiveMatch(); if(!m) return;
-    const records={};
-    document.querySelectorAll('#availTbody tr[data-pid]').forEach(tr=>{
-      records[tr.dataset.pid]={status:tr.querySelector('.av-status').value,note:tr.querySelector('.av-note').value.trim()};
-    });
-    s.matchAvail[m.id]={records};
-    saveState(); renderKPIs(); renderAvail(m); renderCompo(m); showToast('Dispos week-end enregistrées');
-  });
-  document.getElementById('copyAvailMsgBtn').addEventListener('click',async()=>{
-    await navigator.clipboard?.writeText(document.getElementById('availMsgOut').value);
-    showToast('Message groupe copié');
-  });
-  document.getElementById('copyAvailPhonesBtn').addEventListener('click',async e=>{
-    const phones = e.currentTarget.dataset.phones || '';
-    if(!phones){showToast('Aucun numéro à copier');return;}
-    await navigator.clipboard?.writeText(phones);
-    showToast('Numéros dispos copiés');
-  });
-  document.getElementById('fullMatchList').addEventListener('click',e=>{
-    const btn=e.target.closest('[data-open-avail]'); if(!btn) return;
-    selectedMatchId=btn.dataset.openAvail; renderMatchesTab(); switchSubView('avail');
-  });
+  document.getElementById('availTbody').addEventListener('change',e=>{if(e.target.classList.contains('av-status'))e.target.className='status-sel '+statusClass(e.target.value)+' av-status';});
+  document.getElementById('availTbody').addEventListener('click',e=>{const btn=e.target.closest('[data-pick-avail]');if(!btn)return;document.getElementById('availRecipientSelect').value=btn.dataset.pickAvail;renderAvail(getActiveMatch());showToast('Destinataire sélectionné');});
+  document.getElementById('saveAvailBtn').addEventListener('click',()=>{const s=getSeason(),m=getActiveMatch();if(!m)return;const records={};document.querySelectorAll('#availTbody tr[data-pid]').forEach(tr=>{records[tr.dataset.pid]={status:tr.querySelector('.av-status').value,note:tr.querySelector('.av-note').value.trim()};});s.matchAvail[m.id]={records};saveState();renderKPIs();renderAvail(m);renderCompo(m);showToast('Dispos week-end enregistrées');});
+  document.getElementById('copyAvailMsgBtn').addEventListener('click',async()=>{await navigator.clipboard?.writeText(document.getElementById('availMsgOut').value);showToast('Message groupe copié');});
+  document.getElementById('copyAvailPhonesBtn').addEventListener('click',async e=>{const phones=e.currentTarget.dataset.phones||'';if(!phones){showToast('Aucun numéro à copier');return;}await navigator.clipboard?.writeText(phones);showToast('Numéros dispos copiés');});
+  document.getElementById('fullMatchList').addEventListener('click',e=>{const btn=e.target.closest('[data-open-avail]');if(!btn)return;selectedMatchId=btn.dataset.openAvail;renderMatchesTab();switchSubView('avail');});
   document.getElementById('onlyAvailableCompo').addEventListener('change',()=>renderCompo(getActiveMatch()));
-  document.getElementById('compoSystemSelect').addEventListener('change',e=>{
-    const s=getSeason(), m=getActiveMatch(); if(!m) return;
-    s.composByMatch[m.id]=s.composByMatch[m.id]||{system:'4-2-3-1',slots:{}};
-    s.composByMatch[m.id].system=e.target.value; saveState(); renderCompo(m);
-  });
-  document.querySelectorAll('.phase-btn').forEach(b=>b.addEventListener('click',()=>{
-    currentCompoPhase=b.dataset.phase;
-    document.querySelectorAll('.phase-btn').forEach(x=>x.classList.toggle('primary',x===b));
-    renderCompo(getActiveMatch());
-  }));
-  document.getElementById('compoSelectors').addEventListener('change',e=>{
-    const slot=e.target.dataset.slot; if(slot===undefined) return;
-    const s=getSeason(), m=getActiveMatch(); if(!m) return;
-    s.composByMatch[m.id]=s.composByMatch[m.id]||{system:'4-2-3-1',slots:{}};
-    s.composByMatch[m.id].slots[slot]=e.target.value; saveState(); renderCompo(m);
-  });
-  document.getElementById('clearCompoBtn').addEventListener('click',()=>{
-    const s=getSeason(), m=getActiveMatch(); if(!m) return;
-    s.composByMatch[m.id].slots={}; saveState(); renderCompo(m);
-  });
+  document.getElementById('compoSystemSelect').addEventListener('change',e=>{const s=getSeason(),m=getActiveMatch();if(!m)return;s.composByMatch[m.id]=s.composByMatch[m.id]||{system:'4-2-3-1',slots:{}};s.composByMatch[m.id].system=e.target.value;saveState();renderCompo(m);});
+  document.querySelectorAll('.phase-btn').forEach(b=>b.addEventListener('click',()=>{currentCompoPhase=b.dataset.phase;document.querySelectorAll('.phase-btn').forEach(x=>x.classList.toggle('primary',x===b));renderCompo(getActiveMatch());}));
+  document.getElementById('compoSelectors').addEventListener('change',e=>{const slot=e.target.dataset.slot;if(slot===undefined)return;const s=getSeason(),m=getActiveMatch();if(!m)return;s.composByMatch[m.id]=s.composByMatch[m.id]||{system:'4-2-3-1',slots:{}};s.composByMatch[m.id].slots[slot]=e.target.value;saveState();renderCompo(m);});
+  document.getElementById('clearCompoBtn').addEventListener('click',()=>{const s=getSeason(),m=getActiveMatch();if(!m)return;s.composByMatch[m.id].slots={};saveState();renderCompo(m);});
 
-  // Infos Joueurs (Contacts)
   document.getElementById('contactSearch').addEventListener('input',renderContacts);
   document.getElementById('contactGroupFilter').addEventListener('change',renderContacts);
-  document.getElementById('addContactBtn').addEventListener('click',()=>{
-    const last = document.getElementById('newContactLast').value.trim();
-    const first = document.getElementById('newContactFirst').value.trim();
-    const phone = document.getElementById('newContactPhone').value.trim();
-    const groupe = document.getElementById('newContactGroup').value;
-    const channel = document.getElementById('newContactChannel').value;
-    if(!last && !first){showToast('Renseignez au moins un nom ou prénom');return;}
-    const s = getSeason();
-    s.players.push({
-      id: 'p-' + Date.now(),
-      name: `${last} ${first}`.trim(),
-      lastName: last,
-      firstName: first,
-      phone,
-      groupe,
-      channel,
-      preseasonStatus: 'conserve',
-      poste1: '—',
-      obs: ''
-    });
-    document.getElementById('newContactLast').value='';
-    document.getElementById('newContactFirst').value='';
-    document.getElementById('newContactPhone').value='';
-    saveState(); renderAll(); showToast('Joueur ajouté');
-  });
-  document.getElementById('saveContactsBtn').addEventListener('click',()=>{
-    const s = getSeason();
-    const map = Object.fromEntries(s.players.map(p=>[p.id,p]));
-    document.querySelectorAll('#contactsTbody tr[data-pid]').forEach(tr=>{
-      const p = map[tr.dataset.pid]; if(!p) return;
-      p.lastName = tr.querySelector('.ct-last').value.trim();
-      p.firstName = tr.querySelector('.ct-first').value.trim();
-      p.name = `${p.lastName} ${p.firstName}`.trim() || p.name;
-      p.phone = tr.querySelector('.ct-phone').value.trim();
-      p.groupe = tr.querySelector('.ct-group').value;
-      p.channel = tr.querySelector('.ct-channel').value;
-    });
-    saveState(); renderAll(); showToast('Contacts enregistrés');
-  });
+  document.getElementById('addContactBtn').addEventListener('click',()=>{const last=document.getElementById('newContactLast').value.trim(),first=document.getElementById('newContactFirst').value.trim(),phone=document.getElementById('newContactPhone').value.trim(),groupe=document.getElementById('newContactGroup').value,channel=document.getElementById('newContactChannel').value;if(!last&&!first){showToast('Renseignez au moins un nom ou prénom');return;}const s=getSeason();s.players.push({id:'p-'+Date.now(),name:`${last} ${first}`.trim(),lastName:last,firstName:first,phone,groupe,channel,preseasonStatus:'conserve',poste1:'—',obs:''});document.getElementById('newContactLast').value='';document.getElementById('newContactFirst').value='';document.getElementById('newContactPhone').value='';saveState();renderAll();showToast('Joueur ajouté');});
+  document.getElementById('saveContactsBtn').addEventListener('click',()=>{const s=getSeason(),map=Object.fromEntries(s.players.map(p=>[p.id,p]));document.querySelectorAll('#contactsTbody tr[data-pid]').forEach(tr=>{const p=map[tr.dataset.pid];if(!p)return;p.lastName=tr.querySelector('.ct-last').value.trim();p.firstName=tr.querySelector('.ct-first').value.trim();p.name=`${p.lastName} ${p.firstName}`.trim()||p.name;p.phone=tr.querySelector('.ct-phone').value.trim();p.groupe=tr.querySelector('.ct-group').value;p.channel=tr.querySelector('.ct-channel').value;});saveState();renderAll();showToast('Contacts enregistrés');});
 
-  // Éditeur match
   document.getElementById('openNewMatchBtn').addEventListener('click',()=>switchView('editor'));
-  document.getElementById('saveMatchBtn').addEventListener('click',()=>{
-    const s=getSeason();
-    const m={
-      id:'m-'+Date.now(),
-      journey:document.getElementById('edJourney').value.trim()||'Match',
-      date:document.getElementById('edDate').value.trim()||toIsoDate(new Date()),
-      opponent:document.getElementById('edOpponent').value.trim()||'Adversaire',
-      venue:document.getElementById('edVenue').value,
-      status:document.getElementById('edStatus').value,
-      goalsFor:+document.getElementById('edGoalsFor').value||0,
-      goalsAgainst:+document.getElementById('edGoalsAgainst').value||0
-    };
-    s.matches.unshift(m); selectedMatchId=m.id; saveState(); renderAll(); switchView('matches'); showToast('Match ajouté');
-  });
+  document.getElementById('saveMatchBtn').addEventListener('click',()=>{const s=getSeason();const m={id:'m-'+Date.now(),journey:document.getElementById('edJourney').value.trim()||'Match',date:document.getElementById('edDate').value.trim()||toIsoDate(new Date()),opponent:document.getElementById('edOpponent').value.trim()||'Adversaire',venue:document.getElementById('edVenue').value,status:document.getElementById('edStatus').value,goalsFor:+document.getElementById('edGoalsFor').value||0,goalsAgainst:+document.getElementById('edGoalsAgainst').value||0};s.matches.unshift(m);selectedMatchId=m.id;saveState();renderAll();switchView('matches');showToast('Match ajouté');});
 
-  // JSON & Reset
   document.getElementById('playerSearch').addEventListener('input',renderPlayers);
   document.getElementById('groupFilter').addEventListener('change',renderPlayers);
-  document.getElementById('exportJsonBtn').addEventListener('click',()=>{
-    const a=document.createElement('a');
-    a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));
-    a.download=`jmi-suivi-${toIsoDate(new Date())}.json`; a.click();
-  });
+  document.getElementById('exportJsonBtn').addEventListener('click',()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));a.download=`jmi-suivi-${toIsoDate(new Date())}.json`;a.click();});
   document.getElementById('importJsonBtn').addEventListener('click',()=>document.getElementById('importJsonInput').click());
-  document.getElementById('importJsonInput').addEventListener('change',e=>{
-    const f=e.target.files?.[0]; if(!f) return;
-    const r=new FileReader(); r.onload=()=>{
-      try{
-        const d=JSON.parse(r.result);
-        if(d?.seasons){
-          Object.values(d.seasons).forEach(sec=>{
-            sec.players = (sec.players||[]).map(p=>({...p,phone:p.phone||'',channel:p.channel||'whatsapp',preseasonStatus:p.preseasonStatus||'conserve',obs:p.obs||'',...splitPlayerName(p)}));
-          });
-          state=d;
-        }
-        saveState(); renderAll(); showToast('JSON importé');
-      }catch{showToast('JSON invalide');}
-    }; r.readAsText(f);
-  });
-  document.getElementById('resetDemoBtn').addEventListener('click',()=>{
-    if(!confirm('Réinitialiser avec les données de base JMI 2026-2027 ?')) return;
-    state=buildInitialState(); saveState(); renderAll(); showToast('Réinitialisé');
-  });
+  document.getElementById('importJsonInput').addEventListener('change',e=>{const f=e.target.files?.[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(d?.seasons){Object.values(d.seasons).forEach(sec=>{sec.players=(sec.players||[]).map(p=>({...p,phone:p.phone||'',channel:p.channel||'whatsapp',preseasonStatus:p.preseasonStatus||'conserve',obs:p.obs||'',...splitPlayerName(p)}));});state=migrateState(d);}saveState();renderAll();showToast('JSON importé');}catch{showToast('JSON invalide');}};r.readAsText(f);});
+  document.getElementById('resetDemoBtn').addEventListener('click',()=>{if(!confirm('Réinitialiser avec les données de base JMI 2026-2027 ?'))return;localStorage.removeItem(STORAGE_KEY);state=buildInitialState();saveState();renderAll();showToast('Réinitialisé');});
 }
 
 bind();
