@@ -25,19 +25,20 @@ body{
   margin:0;background:radial-gradient(ellipse at top,#172d47,#081321 65%);
   color:var(--ink);font:14.5px/1.45 'Inter',system-ui,-apple-system,sans-serif;min-height:100vh;
 }
-main{max-width:1280px;margin:auto;padding:22px 16px 46px}
+main{max-width:1280px;margin:auto;padding:22px 16px 56px}
 .topbar{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
 .title-group h1{margin:0 0 5px;font-size:clamp(22px,3.5vw,34px);letter-spacing:-.03em;line-height:1.08}
 .title-group p{margin:0;color:var(--muted);font-size:13.5px}
 .top-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .btn{
   border:1px solid #36577b;background:#152c46;color:#eaf4ff;padding:9px 13px;border-radius:10px;
-  font:inherit;font-size:13px;font-weight:700;cursor:pointer;transition:.18s ease;display:inline-flex;align-items:center;gap:6px;
-  text-decoration:none;
+  font:inherit;font-size:13px;font-weight:700;cursor:pointer;transition:.18s ease;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  text-decoration:none;touch-action:manipulation;
 }
 .btn:hover{border-color:#74b9ff;transform:translateY(-1px)}
 .btn.primary{background:linear-gradient(135deg,#2188ff,#0759c5);border-color:#5ba8ff;color:#fff}
 .btn.success{background:linear-gradient(135deg,#1fa968,#127547);border-color:#49d893;color:#fff}
+.btn.warn{background:rgba(243,200,75,.16);border-color:rgba(243,200,75,.55);color:#fde68a}
 .btn.danger{background:#3a1922;border-color:#78333e;color:#ffc4c8}
 .btn.sm{padding:6px 10px;font-size:12px;border-radius:8px}
 
@@ -52,7 +53,7 @@ main{max-width:1280px;margin:auto;padding:22px 16px 46px}
 .sub-tabs{margin-bottom:14px;padding-bottom:10px;border-bottom-style:dashed}
 .nav-tab,.sub-tab{
   background:#102237;border:1px solid #294566;color:#b6cbe2;padding:9px 14px;border-radius:11px;
-  font:inherit;font-size:13px;font-weight:750;cursor:pointer;transition:.18s;
+  font:inherit;font-size:13px;font-weight:750;cursor:pointer;transition:.18s;touch-action:manipulation;
 }
 .sub-tab{padding:7px 12px;font-size:12.5px}
 .nav-tab[aria-selected="true"],.sub-tab[aria-selected="true"]{
@@ -85,7 +86,7 @@ main{max-width:1280px;margin:auto;padding:22px 16px 46px}
 
 .status-sel,.status-chip{
   border-radius:8px;padding:5px 8px;font-weight:800;font-size:12px;border:1px solid transparent;
-  display:inline-flex;align-items:center;gap:4px;cursor:pointer;
+  display:inline-flex;align-items:center;gap:4px;cursor:pointer;touch-action:manipulation;
 }
 .status-chip.active-filter{outline:2px solid #fff}
 .st-present,.st-dispo{background:rgba(36,200,120,.2);color:#86efac;border-color:rgba(36,200,120,.5)}
@@ -98,7 +99,7 @@ main{max-width:1280px;margin:auto;padding:22px 16px 46px}
 .grp-g5{background:rgba(28,130,242,.22);color:#93c5fd;border:1px solid rgba(59,130,246,.5)}
 .grp-hors{background:rgba(243,200,75,.18);color:#fde68a;border:1px solid rgba(243,200,75,.45)}
 
-.table-wrap{overflow-x:auto;border-radius:12px;border:1px solid #253f5e}
+.table-wrap{overflow-x:auto;border-radius:12px;border:1px solid #253f5e;-webkit-overflow-scrolling:touch}
 table{width:100%;border-collapse:collapse;background:#0a1829;font-size:13px}
 th,td{padding:9px 10px;text-align:left;border-bottom:1px solid #1b314b;white-space:nowrap}
 th{background:#10233a;color:#9fc7f3;font-size:11px;font-weight:800;text-transform:uppercase;user-select:none}
@@ -153,6 +154,7 @@ input,select,textarea{background:#0a1829;border:1px solid #2e4d70;color:#fff;bor
 .compo-row{display:grid;grid-template-columns:82px 44px 1fr;gap:8px;align-items:center;padding:6px 8px;border-bottom:1px solid #1b314b}
 
 .match-card{background:#0b1b2e;border:1px solid #264160;border-radius:14px;padding:13px 16px;display:grid;grid-template-columns:165px 1fr auto;gap:14px;align-items:center;margin-bottom:10px}
+.match-card-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 .score-pill{padding:4px 12px;border-radius:9px;font-weight:900;background:#172e49;border:1px solid #355880}
 .res-V{background:rgba(36,200,120,.18);border-color:#24c878;color:#7ff2b5}
 .res-N{background:rgba(243,200,75,.18);border-color:#f3c84b;color:#ffe28a}
@@ -184,7 +186,18 @@ input,select,textarea{background:#0a1829;border:1px solid #2e4d70;color:#fff;bor
 .ps-depart{background:#4a1a22;color:#ff8ea1;border:1px solid #8c2e3d}
 
 @media(max-width:1024px){.kpi-grid{grid-template-columns:repeat(3,1fr)}.grid-2,.grid-2-equal,.grid-3,.tactic-layout{grid-template-columns:1fr}.cal-grid{grid-template-columns:repeat(2,1fr)}.ps-summary{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:640px){.kpi-grid{grid-template-columns:repeat(2,1fr)}.form-grid{grid-template-columns:1fr}.match-card{grid-template-columns:1fr}.ps-row{grid-template-columns:1fr}}
+@media(max-width:640px){
+  main{padding:14px 10px 76px}
+  .kpi-grid{grid-template-columns:repeat(2,1fr)}
+  .form-grid{grid-template-columns:1fr}
+  .match-card{grid-template-columns:1fr}
+  .match-card-actions{justify-content:flex-start}
+  .ps-row{grid-template-columns:1fr}
+  .top-actions .btn,.dispatch-actions .btn{flex:1 1 calc(50% - 6px);min-height:40px}
+  .nav-tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:8px;-webkit-overflow-scrolling:touch}
+  .nav-tab{flex:0 0 auto;white-space:nowrap}
+  .toast{left:10px;right:10px;bottom:12px;text-align:center}
+}
 @media print{
   body{background:#fff;color:#000}
   .top-actions,.nav-tabs,.sub-tabs,.toast,.ps-overlay,#view-editor{display:none!important}
@@ -382,6 +395,7 @@ input,select,textarea{background:#0a1829;border:1px solid #2e4d70;color:#fff;bor
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
             <select id="availGroupFilter"></select>
+            <button class="btn warn sm" id="quickQueueUncertainBtn">Relancer incertains</button>
             <button class="btn success sm" id="saveAvailBtn">Enregistrer les dispos</button>
           </div>
         </div>
@@ -529,10 +543,16 @@ input,select,textarea{background:#0a1829;border:1px solid #2e4d70;color:#fff;bor
   <section class="view" id="view-standings">
     <div class="panel">
       <div class="panel-head">
-        <h2>Classement JMI</h2>
-        <div class="legend-inline">
-          <span><i class="legend-dot" style="background:#24c878"></i>Top 3 (Montée / Barrages)</span>
-          <span><i class="legend-dot" style="background:#e5484d"></i>3 derniers (Relégation)</span>
+        <div>
+          <h2>Classement JMI</h2>
+          <small id="standingsSyncInfo">Synchronisé avec les matchs joués marqués « Class. MAJ »</small>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+          <div class="legend-inline">
+            <span><i class="legend-dot" style="background:#24c878"></i>Top 3 (Montée / Barrages)</span>
+            <span><i class="legend-dot" style="background:#e5484d"></i>3 derniers (Relégation)</span>
+          </div>
+          <button type="button" class="btn sm" id="reconcileStandingsBtn">Re-synchroniser matchs</button>
         </div>
       </div>
       <div class="table-wrap">
@@ -583,11 +603,17 @@ input,select,textarea{background:#0a1829;border:1px solid #2e4d70;color:#fff;bor
   <section class="view" id="view-editor">
     <div class="panel">
       <div class="panel-head">
-        <h2>Saisir / Modifier un match</h2>
+        <div>
+          <h2 id="editorTitle">Saisir un match</h2>
+          <small>Modification sécurisée : l'ancien impact classement est annulé avant réapplication</small>
+        </div>
         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <select id="edMatchSelect" style="min-width:220px"></select>
+          <button class="btn sm" id="newMatchFormBtn">Nouveau</button>
           <label style="font-size:12.5px;display:flex;align-items:center;gap:6px;cursor:pointer">
             <input type="checkbox" id="edSyncStandings" checked> Mettre à jour le classement JMI (si joué)
           </label>
+          <button class="btn danger sm" id="deleteMatchBtn" style="display:none">Supprimer</button>
           <button class="btn success sm" id="saveMatchBtn">Enregistrer le match</button>
         </div>
       </div>
@@ -784,23 +810,23 @@ function buildInitialState() {
           {id:'sylvain',name:'Sylvain',groupe:'Hors Groupe 5',poste1:'MDC',poste2:'',obs:'Poste à confirmer',lastName:'Sylvain',firstName:'',phone:'',channel:'whatsapp',preseasonStatus:'conserve'}
         ],
         matches: [
-          {id:'m_j12',journey:'Journée 12 · D5 Poule G',date:'24/01/2027 14h30',opponent:'VAREZE FC 4',venue:'Extérieur',status:'upcoming',goalsFor:0,goalsAgainst:0,standingsSynced:false,playerStats:{}},
-          {id:'m_j13',journey:'Journée 13 · D5 Poule G',date:'31/01/2027 14h30',opponent:'ARTAS CHARANTONNAY 3',venue:'Domicile',status:'upcoming',goalsFor:0,goalsAgainst:0,standingsSynced:false,playerStats:{}},
-          {id:'m_j14',journey:'Journée 14 · D5 Poule G',date:'07/02/2027 12h30',opponent:'BEAUVOIR ROYAS 2',venue:'Extérieur',status:'upcoming',goalsFor:0,goalsAgainst:0,standingsSynced:false,playerStats:{}},
-          {id:'m_j15',journey:'Journée 15 · D5 Poule G',date:'28/02/2027 13h00',opponent:'CHEYSSIEU AM.S.',venue:'Domicile',status:'upcoming',goalsFor:0,goalsAgainst:0,standingsSynced:false,playerStats:{}},
-          {id:'m_j16',journey:'Journée 16 · D5 Poule G',date:'07/03/2027 13h00',opponent:'SEYSSUELLOIS FO',venue:'Domicile',status:'upcoming',goalsFor:0,goalsAgainst:0,standingsSynced:false,playerStats:{}},
-          {id:'m_j17',journey:'Journée 17 · D5 Poule G',date:'21/03/2027 15h00',opponent:'EYZIN ST SORLIN FC 2',venue:'Extérieur',status:'upcoming',goalsFor:0,goalsAgainst:0,standingsSynced:false,playerStats:{}},
-          {id:'m_j19',journey:'Journée 19 · D5 Poule G',date:'11/04/2027 15h00',opponent:"ASC - INTER D'AGNIN",venue:'Extérieur',status:'upcoming',goalsFor:0,goalsAgainst:0,standingsSynced:false,playerStats:{}},
-          {id:'m_j20',journey:'Journée 20 · D5 Poule G',date:'25/04/2027 13h00',opponent:'ST MAURICE EXIL AM.L 3',venue:'Domicile',status:'upcoming',goalsFor:0,goalsAgainst:0,standingsSynced:false,playerStats:{}},
-          {id:'m_j21',journey:'Journée 21 · D5 Poule G',date:'02/05/2027 15h00',opponent:'REVENTIN US 2',venue:'Extérieur',status:'upcoming',goalsFor:0,goalsAgainst:0,standingsSynced:false,playerStats:{}},
-          {id:'m_j22',journey:'Journée 22 · D5 Poule G',date:'23/05/2027 11h00',opponent:'ESTRABLIN 4',venue:'Domicile',status:'upcoming',goalsFor:0,goalsAgainst:0,standingsSynced:false,playerStats:{}},
-          {id:'m_j11',journey:'Journée 11 · D5 Poule G',date:'13/12/2026',opponent:'REVENTIN US 2',venue:'Domicile',status:'played',goalsFor:2,goalsAgainst:2,standingsSynced:true,playerStats:{}},
-          {id:'m_j10',journey:'Journée 10 · D5 Poule G',date:'06/12/2026',opponent:'ST MAURICE EXIL AM.L 3',venue:'Extérieur',status:'played',goalsFor:4,goalsAgainst:3,standingsSynced:true,playerStats:{}},
-          {id:'m_j6',journey:'Journée 6 · D5 Poule G',date:'25/10/2026',opponent:'SEYSSUELLOIS FO',venue:'Extérieur',status:'played',goalsFor:1,goalsAgainst:1,standingsSynced:true,playerStats:{}},
-          {id:'m_j5',journey:'Journée 5 · D5 Poule G',date:'18/10/2026',opponent:'CHEYSSIEU AM.S.',venue:'Extérieur',status:'played',goalsFor:3,goalsAgainst:2,standingsSynced:true,playerStats:{}},
-          {id:'m_j4',journey:'Journée 4 · D5 Poule G',date:'04/10/2026',opponent:'BEAUVOIR ROYAS 2',venue:'Domicile',status:'played',goalsFor:4,goalsAgainst:2,standingsSynced:true,playerStats:{}},
-          {id:'m_j3',journey:'Journée 3 · D5 Poule G',date:'27/09/2026',opponent:'ARTAS CHARANTONNAY 3',venue:'Extérieur',status:'played',goalsFor:1,goalsAgainst:6,standingsSynced:true,playerStats:{}},
-          {id:'m_j2',journey:'Journée 2 · D5 Poule G',date:'20/09/2026',opponent:'VAREZE FC 4',venue:'Domicile',status:'played',goalsFor:3,goalsAgainst:4,standingsSynced:true,playerStats:{}}
+          {id:'m_j12',journey:'Journée 12 · D5 Poule G',date:'24/01/2027 14h30',opponent:'VAREZE FC 4',venue:'Extérieur',status:'upcoming',goalsFor:0,goalsAgainst:0,standingsSynced:false,syncedSnapshot:null,playerStats:{}},
+          {id:'m_j13',journey:'Journée 13 · D5 Poule G',date:'31/01/2027 14h30',opponent:'ARTAS CHARANTONNAY 3',venue:'Domicile',status:'upcoming',goalsFor:0,goalsAgainst:0,standingsSynced:false,syncedSnapshot:null,playerStats:{}},
+          {id:'m_j14',journey:'Journée 14 · D5 Poule G',date:'07/02/2027 12h30',opponent:'BEAUVOIR ROYAS 2',venue:'Extérieur',status:'upcoming',goalsFor:0,goalsAgainst:0,standingsSynced:false,syncedSnapshot:null,playerStats:{}},
+          {id:'m_j15',journey:'Journée 15 · D5 Poule G',date:'28/02/2027 13h00',opponent:'CHEYSSIEU AM.S.',venue:'Domicile',status:'upcoming',goalsFor:0,goalsAgainst:0,standingsSynced:false,syncedSnapshot:null,playerStats:{}},
+          {id:'m_j16',journey:'Journée 16 · D5 Poule G',date:'07/03/2027 13h00',opponent:'SEYSSUELLOIS FO',venue:'Domicile',status:'upcoming',goalsFor:0,goalsAgainst:0,standingsSynced:false,syncedSnapshot:null,playerStats:{}},
+          {id:'m_j17',journey:'Journée 17 · D5 Poule G',date:'21/03/2027 15h00',opponent:'EYZIN ST SORLIN FC 2',venue:'Extérieur',status:'upcoming',goalsFor:0,goalsAgainst:0,standingsSynced:false,syncedSnapshot:null,playerStats:{}},
+          {id:'m_j19',journey:'Journée 19 · D5 Poule G',date:'11/04/2027 15h00',opponent:"ASC - INTER D'AGNIN",venue:'Extérieur',status:'upcoming',goalsFor:0,goalsAgainst:0,standingsSynced:false,syncedSnapshot:null,playerStats:{}},
+          {id:'m_j20',journey:'Journée 20 · D5 Poule G',date:'25/04/2027 13h00',opponent:'ST MAURICE EXIL AM.L 3',venue:'Domicile',status:'upcoming',goalsFor:0,goalsAgainst:0,standingsSynced:false,syncedSnapshot:null,playerStats:{}},
+          {id:'m_j21',journey:'Journée 21 · D5 Poule G',date:'02/05/2027 15h00',opponent:'REVENTIN US 2',venue:'Extérieur',status:'upcoming',goalsFor:0,goalsAgainst:0,standingsSynced:false,syncedSnapshot:null,playerStats:{}},
+          {id:'m_j22',journey:'Journée 22 · D5 Poule G',date:'23/05/2027 11h00',opponent:'ESTRABLIN 4',venue:'Domicile',status:'upcoming',goalsFor:0,goalsAgainst:0,standingsSynced:false,syncedSnapshot:null,playerStats:{}},
+          {id:'m_j11',journey:'Journée 11 · D5 Poule G',date:'13/12/2026',opponent:'REVENTIN US 2',venue:'Domicile',status:'played',goalsFor:2,goalsAgainst:2,standingsSynced:true,syncedSnapshot:null,playerStats:{}},
+          {id:'m_j10',journey:'Journée 10 · D5 Poule G',date:'06/12/2026',opponent:'ST MAURICE EXIL AM.L 3',venue:'Extérieur',status:'played',goalsFor:4,goalsAgainst:3,standingsSynced:true,syncedSnapshot:null,playerStats:{}},
+          {id:'m_j6',journey:'Journée 6 · D5 Poule G',date:'25/10/2026',opponent:'SEYSSUELLOIS FO',venue:'Extérieur',status:'played',goalsFor:1,goalsAgainst:1,standingsSynced:true,syncedSnapshot:null,playerStats:{}},
+          {id:'m_j5',journey:'Journée 5 · D5 Poule G',date:'18/10/2026',opponent:'CHEYSSIEU AM.S.',venue:'Extérieur',status:'played',goalsFor:3,goalsAgainst:2,standingsSynced:true,syncedSnapshot:null,playerStats:{}},
+          {id:'m_j4',journey:'Journée 4 · D5 Poule G',date:'04/10/2026',opponent:'BEAUVOIR ROYAS 2',venue:'Domicile',status:'played',goalsFor:4,goalsAgainst:2,standingsSynced:true,syncedSnapshot:null,playerStats:{}},
+          {id:'m_j3',journey:'Journée 3 · D5 Poule G',date:'27/09/2026',opponent:'ARTAS CHARANTONNAY 3',venue:'Extérieur',status:'played',goalsFor:1,goalsAgainst:6,standingsSynced:true,syncedSnapshot:null,playerStats:{}},
+          {id:'m_j2',journey:'Journée 2 · D5 Poule G',date:'20/09/2026',opponent:'VAREZE FC 4',venue:'Domicile',status:'played',goalsFor:3,goalsAgainst:4,standingsSynced:true,syncedSnapshot:null,playerStats:{}}
         ],
         standings: [
           {name:'REVENTIN US 2',g:8,n:2,p:0,bp:35,bc:12,pen:0,isUs:false,form:['V','V','V','V','N']},
@@ -835,6 +861,7 @@ let state = loadState();
 let weekOffset = 0;
 let selectedTrainDate = null;
 let selectedMatchId = 'm_j12';
+let editingMatchId = null;
 let currentCompoPhase = 'neutral';
 let trainSort = { col: 'name', dir: 'asc', chipFilter: '' };
 let availSort = { col: 'name', dir: 'asc', chipFilter: '' };
@@ -867,7 +894,11 @@ function migrateState(parsed){
         t.form = seedFormByName.get(String(t.name||'').toUpperCase()) || getFallbackForm(t);
       }
     });
-    (sec.matches||[]).forEach(m=>{m.playerStats ||= {};});
+    (sec.matches||[]).forEach(m=>{
+      m.playerStats ||= {};
+      if(typeof m.standingsSynced !== 'boolean') m.standingsSynced = m.status === 'played';
+      if(!('syncedSnapshot' in m)) m.syncedSnapshot = null;
+    });
   });
   return parsed;
 }
@@ -919,11 +950,14 @@ function computePlayerMatchStats(){
     if(m.status!=='played') return;
     Object.entries(m.playerStats||{}).forEach(([pid,st])=>{
       if(!map[pid]) return;
-      if(st.played || (+st.goals||0)>0 || (+st.assists||0)>0 || st.note) map[pid].apps++;
-      map[pid].goals += +st.goals || 0;
-      map[pid].assists += +st.assists || 0;
+      const g = Math.max(0, +st.goals || 0);
+      const a = Math.max(0, +st.assists || 0);
       const n = parseFloat(st.note);
-      if(!Number.isNaN(n) && n>0){ map[pid].noteSum += n; map[pid].noteCnt++; }
+      const validNote = !Number.isNaN(n) && n >= 0 && n <= 10;
+      if(st.played || g > 0 || a > 0 || validNote) map[pid].apps++;
+      map[pid].goals += g;
+      map[pid].assists += a;
+      if(validNote){ map[pid].noteSum += n; map[pid].noteCnt++; }
     });
   });
   return map;
@@ -1001,7 +1035,7 @@ function renderQueue(list,boxId,msgInputId,prefix){
   const msg=document.getElementById(msgInputId)?.value||'';
   box.innerHTML=list.map((item,idx)=>{
     const wa=buildDirectMessageUrl(item,msg,'whatsapp'),sms=buildDirectMessageUrl(item,msg,'sms');
-    return `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 10px;border-radius:8px;background:${item.sent?'rgba(36,200,120,.14)':'#102237'};border:1px solid ${item.sent?'#24c878':'#294566'}">
+    return `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:7px 10px;border-radius:8px;background:${item.sent?'rgba(36,200,120,.14)':'#102237'};border:1px solid ${item.sent?'#24c878':'#294566'}">
       <label style="display:flex;align-items:center;gap:8px;cursor:pointer"><input type="checkbox" ${item.checked?'checked':''} data-toggle-q="${prefix}" data-idx="${idx}"><span><strong>${esc(item.name)}</strong> <small style="color:var(--muted)">(${esc(item.status)} · ${esc(item.phone||'sans tél.')})</small></span></label>
       <div style="display:flex;gap:6px;align-items:center">${wa?`<a class="btn success sm" href="${esc(wa)}" target="_blank" rel="noopener noreferrer" data-send-q="${prefix}" data-idx="${idx}">WhatsApp</a>`:''}${sms?`<a class="btn sm" href="${esc(sms)}" data-send-q="${prefix}" data-idx="${idx}">SMS</a>`:''}${item.sent?'<small style="color:#86efac;font-weight:700">Ouvert</small>':''}</div>
     </div>`;
@@ -1077,7 +1111,7 @@ function renderMatchesTab(){
   const active=getActiveMatch();if(active)sel.value=active.id;
   document.getElementById('fullMatchList').innerHTML=s.matches.map(m=>{
     const cls=m.status!=='played'?'res-A':(m.goalsFor>m.goalsAgainst?'res-V':(m.goalsFor===m.goalsAgainst?'res-N':'res-D'));
-    return `<div class="match-card"><div><strong>${esc(m.journey||'Match')}</strong><br><small style="color:var(--muted)">${esc(m.date||'')} · ${esc(m.venue||'')}</small></div><div><span class="score-pill ${cls}">${m.status==='played'?m.goalsFor+' - '+m.goalsAgainst:'À venir'}</span> <strong style="margin-left:8px">vs ${esc(m.opponent||'')}</strong>${m.standingsSynced?' <small style="color:#86efac">· Class. MAJ</small>':''}</div><button class="btn sm" data-open-avail="${esc(m.id)}">Dispos &amp; Compo</button></div>`;
+    return `<div class="match-card"><div><strong>${esc(m.journey||'Match')}</strong><br><small style="color:var(--muted)">${esc(m.date||'')} · ${esc(m.venue||'')}</small></div><div><span class="score-pill ${cls}">${m.status==='played'?m.goalsFor+' - '+m.goalsAgainst:'À venir'}</span> <strong style="margin-left:8px">vs ${esc(m.opponent||'')}</strong>${m.standingsSynced?' <small style="color:#86efac">· Class. MAJ</small>':''}</div><div class="match-card-actions"><button class="btn sm" data-open-avail="${esc(m.id)}">Dispos &amp; Compo</button><button class="btn sm" data-edit-match="${esc(m.id)}">Modifier</button></div></div>`;
   }).join('');
   renderAvail(active);renderCompo(active);
 }
@@ -1131,7 +1165,9 @@ function renderContacts(){
 function renderFormPills(team){const arr=getFallbackForm(team);if(!arr.length)return'<span class="form-pill form-X">—</span>';return`<span class="form-pills">${arr.map(r=>{const code=['V','N','D'].includes(r)?r:'X';return`<span class="form-pill form-${code}">${code==='X'?'—':esc(code)}</span>`;}).join('')}</span>`;}
 
 function renderStandings(){
-  const raw=[...getSeason().standings];
+  const s=getSeason(),raw=[...s.standings];
+  const syncedCount=s.matches.filter(m=>m.status==='played'&&m.standingsSynced).length;
+  document.getElementById('standingsSyncInfo').textContent=`${syncedCount} match(s) joué(s) synchronisé(s) sur le classement`;
   if(!raw.length){document.getElementById('standingsTbody').innerHTML='<tr><td colspan="11" style="text-align:center;color:var(--muted)">Saison vierge : classement à renseigner dès publication de la poule.</td></tr>';document.getElementById('attackRankTbody').innerHTML='<tr><td colspan="4" style="text-align:center;color:var(--muted)">—</td></tr>';document.getElementById('defenseRankTbody').innerHTML='<tr><td colspan="4" style="text-align:center;color:var(--muted)">—</td></tr>';return;}
   const list=raw.sort((a,b)=>((b.g*3+b.n)-(b.pen||0))-((a.g*3+a.n)-(a.pen||0))||((b.bp||0)-(b.bc||0))-((a.bp||0)-(a.bc||0))||((b.bp||0)-(a.bp||0)));
   const total=list.length;
@@ -1158,9 +1194,49 @@ function renderPlayers(){
   }).join(''):'<tr><td colspan="8" style="text-align:center;color:var(--muted)">Aucun joueur dans cette saison.</td></tr>';
 }
 
-function renderEditorStatsRows(){
+function renderEditorStatsRows(matchStats={}){
   const s=getSeason();
-  document.getElementById('edPlayerStatsTbody').innerHTML=s.players.map(p=>`<tr data-pid="${esc(p.id)}"><td><strong>${esc(p.name)}</strong></td><td><input type="checkbox" class="st-played"></td><td><input type="number" class="st-goals" min="0" value="0" style="width:70px"></td><td><input type="number" class="st-assists" min="0" value="0" style="width:70px"></td><td><input type="number" class="st-note" min="0" max="10" step="0.5" placeholder="—" style="width:80px"></td></tr>`).join('');
+  document.getElementById('edPlayerStatsTbody').innerHTML=s.players.map(p=>{
+    const st=matchStats[p.id]||{};
+    return `<tr data-pid="${esc(p.id)}"><td><strong>${esc(p.name)}</strong></td><td><input type="checkbox" class="st-played" ${st.played?'checked':''}></td><td><input type="number" class="st-goals" min="0" value="${+st.goals||0}" style="width:70px"></td><td><input type="number" class="st-assists" min="0" value="${+st.assists||0}" style="width:70px"></td><td><input type="number" class="st-note" min="0" max="10" step="0.5" value="${esc(st.note??'')}" placeholder="—" style="width:80px"></td></tr>`;
+  }).join('');
+}
+
+function populateEditorMatchSelect(){
+  const s=getSeason(),sel=document.getElementById('edMatchSelect');
+  sel.innerHTML='<option value="">— Nouveau match —</option>' + s.matches.map(m=>`<option value="${esc(m.id)}">${esc(m.journey||'Match')} vs ${esc(m.opponent||'')} (${m.status==='played'?m.goalsFor+'-'+m.goalsAgainst:'À venir'})</option>`).join('');
+  sel.value=editingMatchId||'';
+  document.getElementById('deleteMatchBtn').style.display=editingMatchId?'inline-flex':'none';
+  document.getElementById('editorTitle').textContent=editingMatchId?'Modifier un match':'Saisir un match';
+}
+
+function loadMatchIntoEditor(matchId){
+  const s=getSeason(),m=s.matches.find(x=>x.id===matchId);
+  editingMatchId=m?m.id:null;
+  populateEditorMatchSelect();
+  if(!m){
+    document.getElementById('edJourney').value='J12';
+    document.getElementById('edDate').value='';
+    document.getElementById('edOpponent').value='';
+    document.getElementById('edVenue').value='Domicile';
+    document.getElementById('edStatus').value='upcoming';
+    document.getElementById('edGoalsFor').value=0;
+    document.getElementById('edGoalsAgainst').value=0;
+    document.getElementById('edNotes').value='';
+    document.getElementById('edSyncStandings').checked=true;
+    renderEditorStatsRows({});
+    return;
+  }
+  document.getElementById('edJourney').value=m.journey||'';
+  document.getElementById('edDate').value=m.date||'';
+  document.getElementById('edOpponent').value=m.opponent||'';
+  document.getElementById('edVenue').value=m.venue||'Domicile';
+  document.getElementById('edStatus').value=m.status||'upcoming';
+  document.getElementById('edGoalsFor').value=+m.goalsFor||0;
+  document.getElementById('edGoalsAgainst').value=+m.goalsAgainst||0;
+  document.getElementById('edNotes').value=m.notes||'';
+  document.getElementById('edSyncStandings').checked=Boolean(m.standingsSynced);
+  renderEditorStatsRows(m.playerStats||{});
 }
 
 function renderLeaders(){
@@ -1210,26 +1286,67 @@ function renderPreseasonModal(){
   listEl.innerHTML=filtered.length?filtered.map(p=>{const st=p.preseasonStatus||'conserve',meta=PS_META[st]||PS_META.conserve;return`<div class="ps-row"><div><strong>${esc(p.name)}</strong><small>${esc(p.groupe||s.groups[0])} · ${esc(p.phone||'Sans téléphone')}</small></div><span class="ps-badge ${meta.cls}">${meta.label}</span><select class="ps-select" data-pid="${esc(p.id)}" ${s.archived?'disabled':''}><option value="conserve" ${st==='conserve'?'selected':''}>Conservé</option><option value="incertain" ${st==='incertain'?'selected':''}>Incertain</option><option value="essai" ${st==='essai'?'selected':''}>Essai</option><option value="depart" ${st==='depart'?'selected':''}>Départ</option></select></div>`;}).join(''):'<div style="color:#8fb2d9;font-size:13px;padding:12px">Aucun joueur dans ce filtre.</div>';
 }
 
-function syncStandingsFromMatch(match){
+function findStandingsTeam(opponentName){
+  const s=getSeason();
+  const target=String(opponentName||'').trim().toUpperCase();
+  if(!target)return null;
+  return s.standings.find(t=>String(t.name).trim().toUpperCase()===target)
+    || s.standings.find(t=>String(t.name).toUpperCase().includes(target) || target.includes(String(t.name).toUpperCase()));
+}
+
+function applyStandingsDelta(snap, sign){
+  if(!snap)return;
   const s=getSeason();
   const us=s.standings.find(t=>t.isUs)||s.standings.find(t=>String(t.name).toUpperCase().includes('MOS3R'));
-  const opp=s.standings.find(t=>String(t.name).trim().toUpperCase()===String(match.opponent||'').trim().toUpperCase());
-  const gf=+match.goalsFor||0,ga=+match.goalsAgainst||0;
+  const opp=findStandingsTeam(snap.opponent);
+  const gf=+snap.goalsFor||0,ga=+snap.goalsAgainst||0;
   const resUs=gf>ga?'V':(gf===ga?'N':'D'),resOpp=ga>gf?'V':(ga===gf?'N':'D');
   if(us){
-    if(resUs==='V')us.g=(us.g||0)+1;else if(resUs==='N')us.n=(us.n||0)+1;else us.p=(us.p||0)+1;
-    us.bp=(us.bp||0)+gf;us.bc=(us.bc||0)+ga;us.form=[...(us.form||[]),resUs].slice(-5);
+    if(resUs==='V')us.g=Math.max(0,(us.g||0)+sign);
+    else if(resUs==='N')us.n=Math.max(0,(us.n||0)+sign);
+    else us.p=Math.max(0,(us.p||0)+sign);
+    us.bp=Math.max(0,(us.bp||0)+sign*gf);
+    us.bc=Math.max(0,(us.bc||0)+sign*ga);
+    if(sign>0)us.form=[...(us.form||[]),resUs].slice(-5);
   }
   if(opp){
-    if(resOpp==='V')opp.g=(opp.g||0)+1;else if(resOpp==='N')opp.n=(opp.n||0)+1;else opp.p=(opp.p||0)+1;
-    opp.bp=(opp.bp||0)+ga;opp.bc=(opp.bc||0)+gf;opp.form=[...(opp.form||[]),resOpp].slice(-5);
+    if(resOpp==='V')opp.g=Math.max(0,(opp.g||0)+sign);
+    else if(resOpp==='N')opp.n=Math.max(0,(opp.n||0)+sign);
+    else opp.p=Math.max(0,(opp.p||0)+sign);
+    opp.bp=Math.max(0,(opp.bp||0)+sign*ga);
+    opp.bc=Math.max(0,(opp.bc||0)+sign*gf);
+    if(sign>0)opp.form=[...(opp.form||[]),resOpp].slice(-5);
   }
-  match.standingsSynced=true;
+}
+
+function syncStandingsFromMatch(match){
+  if(match.standingsSynced && match.syncedSnapshot){
+    applyStandingsDelta(match.syncedSnapshot, -1);
+  }
+  if(match.status !== 'played'){
+    match.standingsSynced = false;
+    match.syncedSnapshot = null;
+    return;
+  }
+  const snap = {opponent:match.opponent||'',goalsFor:+match.goalsFor||0,goalsAgainst:+match.goalsAgainst||0};
+  applyStandingsDelta(snap, 1);
+  match.standingsSynced = true;
+  match.syncedSnapshot = snap;
+}
+
+function unsyncStandingsFromMatch(match){
+  if(match.standingsSynced && match.syncedSnapshot){
+    applyStandingsDelta(match.syncedSnapshot, -1);
+  }
+  match.standingsSynced = false;
+  match.syncedSnapshot = null;
 }
 
 function renderAll(){
   populateGroupSelects(); renderSeasonSelect(); renderKPIs(); renderCharts(); renderLeaders();
-  renderTraining(); renderMatchesTab(); renderContacts(); renderStandings(); renderPlayers(); renderEditorStatsRows();
+  renderTraining(); renderMatchesTab(); renderContacts(); renderStandings(); renderPlayers();
+  populateEditorMatchSelect();
+  if(!editingMatchId) renderEditorStatsRows({});
 }
 
 function switchView(v){document.querySelectorAll('.nav-tab').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.view===v)));document.querySelectorAll('.view').forEach(sec=>sec.classList.toggle('active',sec.id==='view-'+v));}
@@ -1238,7 +1355,7 @@ function switchSubView(sv){document.querySelectorAll('.sub-tab').forEach(b=>b.se
 function bind(){
   document.querySelectorAll('.nav-tab').forEach(b=>b.addEventListener('click',()=>switchView(b.dataset.view)));
   document.querySelectorAll('.sub-tab').forEach(b=>b.addEventListener('click',()=>switchSubView(b.dataset.subview)));
-  document.getElementById('seasonSelect').addEventListener('change',e=>{state.activeSeasonId=e.target.value;selectedMatchId=null;saveState();renderAll();});
+  document.getElementById('seasonSelect').addEventListener('change',e=>{state.activeSeasonId=e.target.value;selectedMatchId=null;editingMatchId=null;saveState();renderAll();});
 
   document.getElementById('openPreseasonBtn').addEventListener('click',()=>{document.getElementById('psOverlay').classList.add('open');renderPreseasonModal();});
   document.getElementById('psCloseBtn').addEventListener('click',()=>document.getElementById('psOverlay').classList.remove('open'));
@@ -1260,7 +1377,7 @@ function bind(){
   document.getElementById('deleteSeasonBtn').addEventListener('click',()=>{
     const keys=Object.keys(state.seasons);if(keys.length<=1){showToast('Impossible de supprimer la dernière saison');return;}
     const curKey=state.activeSeasonId;if(!confirm(`Supprimer définitivement la saison ${curKey} ?`))return;
-    delete state.seasons[curKey];state.activeSeasonId=Object.keys(state.seasons)[0];selectedMatchId=null;saveState();renderAll();renderPreseasonModal();showToast('Saison supprimée');
+    delete state.seasons[curKey];state.activeSeasonId=Object.keys(state.seasons)[0];selectedMatchId=null;editingMatchId=null;saveState();renderAll();renderPreseasonModal();showToast('Saison supprimée');
   });
 
   document.querySelectorAll('[data-ps-filter]').forEach(b=>b.addEventListener('click',()=>{preseasonFilter=b.dataset.psFilter;renderPreseasonModal();}));
@@ -1282,7 +1399,7 @@ function bind(){
     const nextPlayers=keepDraftRoster?cur.players.filter(p=>(p.preseasonStatus||'conserve')!=='depart').map(p=>({...p,groupe:cur.groups[0]||'Groupe 5',obs:'',preseasonStatus:p.preseasonStatus==='essai'?'essai':'incertain'})):[];
     cur.archived=true;
     state.seasons[nextKey]={label:nextKey,division:'À définir avec JMI',groups:[...cur.groups],notes:'',archived:false,draftReady:true,players:nextPlayers,matches:[],standings:[],trainings:{},matchAvail:{},composByMatch:{}};
-    state.activeSeasonId=nextKey;selectedMatchId=null;psQueue=[];document.getElementById('psDispatchBox').style.display='none';
+    state.activeSeasonId=nextKey;selectedMatchId=null;editingMatchId=null;psQueue=[];document.getElementById('psDispatchBox').style.display='none';
     saveState();renderAll();renderPreseasonModal();showToast(`Saison vierge ${nextKey} prête`);
   });
 
@@ -1308,6 +1425,7 @@ function bind(){
   document.getElementById('nextTrainQueueBtn').addEventListener('click',()=>openNextInQueue(trainQueue,'trainQueueList','trainMsgOut','train'));
   document.getElementById('clearTrainQueueBtn').addEventListener('click',()=>{trainQueue=[];renderQueue(trainQueue,'trainQueueList','trainMsgOut','train');});
   document.getElementById('queueAllAvailBtn').addEventListener('click',()=>{const s=getSeason(),m=getActiveMatch(),recs=s.matchAvail[m?.id]?.records||{};availQueue=s.players.map(p=>({id:p.id,name:p.name,phone:p.phone||'',status:recs[p.id]?.status||'Dispo',checked:true,sent:false})).filter(x=>['Incertain','Indispo'].includes(x.status));renderQueue(availQueue,'availQueueList','availMsgOut','avail');showToast(`${availQueue.length} joueur(s) ajouté(s)`);});
+  document.getElementById('quickQueueUncertainBtn').addEventListener('click',()=>{document.getElementById('queueAllAvailBtn').click();document.getElementById('availQueueList').scrollIntoView({behavior:'smooth',block:'nearest'});});
   document.getElementById('nextAvailQueueBtn').addEventListener('click',()=>openNextInQueue(availQueue,'availQueueList','availMsgOut','avail'));
   document.getElementById('clearAvailQueueBtn').addEventListener('click',()=>{availQueue=[];renderQueue(availQueue,'availQueueList','availMsgOut','avail');});
   ['trainQueueList','availQueueList'].forEach(boxId=>{
@@ -1327,7 +1445,12 @@ function bind(){
   document.getElementById('saveAvailBtn').addEventListener('click',()=>{const s=getSeason(),m=getActiveMatch();if(!m)return;const records={};document.querySelectorAll('#availTbody tr[data-pid]').forEach(tr=>{records[tr.dataset.pid]={status:tr.querySelector('.av-status').value,note:tr.querySelector('.av-note').value.trim()};});s.matchAvail[m.id]={records};saveState();renderKPIs();renderAvail(m);renderCompo(m);showToast('Dispos week-end enregistrées');});
   document.getElementById('copyAvailMsgBtn').addEventListener('click',async()=>{await navigator.clipboard?.writeText(document.getElementById('availMsgOut').value);showToast('Message groupe copié');});
   document.getElementById('copyAvailPhonesBtn').addEventListener('click',async e=>{const phones=e.currentTarget.dataset.phones||'';if(!phones){showToast('Aucun numéro');return;}await navigator.clipboard?.writeText(phones);showToast('Numéros copiés');});
-  document.getElementById('fullMatchList').addEventListener('click',e=>{const btn=e.target.closest('[data-open-avail]');if(!btn)return;selectedMatchId=btn.dataset.openAvail;renderMatchesTab();switchSubView('avail');});
+  document.getElementById('fullMatchList').addEventListener('click',e=>{
+    const availBtn=e.target.closest('[data-open-avail]');
+    if(availBtn){selectedMatchId=availBtn.dataset.openAvail;renderMatchesTab();switchSubView('avail');return;}
+    const editBtn=e.target.closest('[data-edit-match]');
+    if(editBtn){loadMatchIntoEditor(editBtn.dataset.editMatch);switchView('editor');}
+  });
   document.getElementById('onlyAvailableCompo').addEventListener('change',()=>renderCompo(getActiveMatch()));
   document.getElementById('compoSystemSelect').addEventListener('change',e=>{const s=getSeason(),m=getActiveMatch();if(!m)return;s.composByMatch[m.id]=s.composByMatch[m.id]||{system:'4-2-3-1',slots:{}};s.composByMatch[m.id].system=e.target.value;saveState();renderCompo(m);});
   document.querySelectorAll('.phase-btn').forEach(b=>b.addEventListener('click',()=>{currentCompoPhase=b.dataset.phase;document.querySelectorAll('.phase-btn').forEach(x=>x.classList.toggle('primary',x===b));renderCompo(getActiveMatch());}));
@@ -1339,24 +1462,72 @@ function bind(){
   document.getElementById('addContactBtn').addEventListener('click',()=>{const s=getSeason(),last=document.getElementById('newContactLast').value.trim(),first=document.getElementById('newContactFirst').value.trim(),phone=document.getElementById('newContactPhone').value.trim(),groupe=document.getElementById('newContactGroup').value||s.groups[0],channel=document.getElementById('newContactChannel').value;if(!last&&!first){showToast('Renseignez au moins un nom ou prénom');return;}s.players.push({id:'p-'+Date.now(),name:`${last} ${first}`.trim(),lastName:last,firstName:first,phone,groupe,channel,preseasonStatus:'conserve',poste1:'—',obs:''});document.getElementById('newContactLast').value='';document.getElementById('newContactFirst').value='';document.getElementById('newContactPhone').value='';saveState();renderAll();showToast('Joueur ajouté');});
   document.getElementById('saveContactsBtn').addEventListener('click',()=>{const s=getSeason(),map=Object.fromEntries(s.players.map(p=>[p.id,p]));document.querySelectorAll('#contactsTbody tr[data-pid]').forEach(tr=>{const p=map[tr.dataset.pid];if(!p)return;p.lastName=tr.querySelector('.ct-last').value.trim();p.firstName=tr.querySelector('.ct-first').value.trim();p.name=`${p.lastName} ${p.firstName}`.trim()||p.name;p.phone=tr.querySelector('.ct-phone').value.trim();p.groupe=tr.querySelector('.ct-group').value;p.channel=tr.querySelector('.ct-channel').value;});saveState();renderAll();showToast('Contacts enregistrés');});
 
-  document.getElementById('openNewMatchBtn').addEventListener('click',()=>switchView('editor'));
+  document.getElementById('openNewMatchBtn').addEventListener('click',()=>{loadMatchIntoEditor(null);switchView('editor');});
+  document.getElementById('newMatchFormBtn').addEventListener('click',()=>loadMatchIntoEditor(null));
+  document.getElementById('edMatchSelect').addEventListener('change',e=>loadMatchIntoEditor(e.target.value||null));
+  document.getElementById('deleteMatchBtn').addEventListener('click',()=>{
+    if(!editingMatchId)return;
+    const s=getSeason(),idx=s.matches.findIndex(m=>m.id===editingMatchId);
+    if(idx===-1)return;
+    if(!confirm('Supprimer ce match et annuler son impact classement ?'))return;
+    unsyncStandingsFromMatch(s.matches[idx]);
+    s.matches.splice(idx,1);
+    editingMatchId=null;
+    selectedMatchId=s.matches[0]?.id||null;
+    saveState();renderAll();switchView('matches');showToast('Match supprimé');
+  });
   document.getElementById('saveMatchBtn').addEventListener('click',()=>{
     const s=getSeason(),playerStats={};
     document.querySelectorAll('#edPlayerStatsTbody tr[data-pid]').forEach(tr=>{
-      const played=tr.querySelector('.st-played').checked,goals=+tr.querySelector('.st-goals').value||0,assists=+tr.querySelector('.st-assists').value||0,note=tr.querySelector('.st-note').value.trim();
+      const played=tr.querySelector('.st-played').checked,goals=Math.max(0,+tr.querySelector('.st-goals').value||0),assists=Math.max(0,+tr.querySelector('.st-assists').value||0),note=tr.querySelector('.st-note').value.trim();
       if(played||goals||assists||note)playerStats[tr.dataset.pid]={played,goals,assists,note};
     });
-    const m={id:'m-'+Date.now(),journey:document.getElementById('edJourney').value.trim()||'Match',date:document.getElementById('edDate').value.trim()||toIsoDate(new Date()),opponent:document.getElementById('edOpponent').value.trim()||'Adversaire',venue:document.getElementById('edVenue').value,status:document.getElementById('edStatus').value,goalsFor:+document.getElementById('edGoalsFor').value||0,goalsAgainst:+document.getElementById('edGoalsAgainst').value||0,notes:document.getElementById('edNotes').value.trim(),standingsSynced:false,playerStats};
-    if(m.status==='played'&&document.getElementById('edSyncStandings').checked)syncStandingsFromMatch(m);
-    s.matches.unshift(m);selectedMatchId=m.id;saveState();renderAll();switchView('matches');showToast('Match enregistré');
+    const existingIdx=editingMatchId?s.matches.findIndex(x=>x.id===editingMatchId):-1;
+    const existing=existingIdx!==-1?s.matches[existingIdx]:null;
+    const m={
+      id:existing?existing.id:('m-'+Date.now()),
+      journey:document.getElementById('edJourney').value.trim()||'Match',
+      date:document.getElementById('edDate').value.trim()||toIsoDate(new Date()),
+      opponent:document.getElementById('edOpponent').value.trim()||'Adversaire',
+      venue:document.getElementById('edVenue').value,
+      status:document.getElementById('edStatus').value,
+      goalsFor:Math.max(0,+document.getElementById('edGoalsFor').value||0),
+      goalsAgainst:Math.max(0,+document.getElementById('edGoalsAgainst').value||0),
+      notes:document.getElementById('edNotes').value.trim(),
+      standingsSynced:existing?existing.standingsSynced:false,
+      syncedSnapshot:existing?existing.syncedSnapshot:null,
+      playerStats
+    };
+    if(document.getElementById('edSyncStandings').checked && m.status==='played'){
+      syncStandingsFromMatch(m);
+    }else if(existing){
+      unsyncStandingsFromMatch(m);
+    }
+    if(existingIdx!==-1)s.matches[existingIdx]=m;else s.matches.unshift(m);
+    editingMatchId=m.id;selectedMatchId=m.id;
+    saveState();renderAll();switchView('matches');showToast(existing?'Match mis à jour':'Match enregistré');
+  });
+
+  document.getElementById('reconcileStandingsBtn').addEventListener('click',()=>{
+    const s=getSeason();
+    if(!s.standings.length){showToast('Aucun classement dans cette saison');return;}
+    let applied=0;
+    s.matches.forEach(m=>{
+      if(m.status==='played' && m.standingsSynced && !m.syncedSnapshot){
+        syncStandingsFromMatch(m);
+        applied++;
+      }
+    });
+    saveState();renderStandings();
+    showToast(applied?`${applied} snapshot(s) de match initialisé(s)`:'Classement déjà cohérent');
   });
 
   document.getElementById('playerSearch').addEventListener('input',renderPlayers);
   document.getElementById('groupFilter').addEventListener('change',renderPlayers);
   document.getElementById('exportJsonBtn').addEventListener('click',()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));a.download=`jmi-suivi-${toIsoDate(new Date())}.json`;a.click();});
   document.getElementById('importJsonBtn').addEventListener('click',()=>document.getElementById('importJsonInput').click());
-  document.getElementById('importJsonInput').addEventListener('change',e=>{const f=e.target.files?.[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d||typeof d!=='object'||!d.seasons||typeof d.seasons!=='object'){showToast('Structure JSON invalide');return;}Object.values(d.seasons).forEach(sec=>{sec.players=(sec.players||[]).map(p=>({...p,phone:p.phone||'',channel:p.channel||'whatsapp',preseasonStatus:p.preseasonStatus||'conserve',obs:p.obs||'',...splitPlayerName(p)}));});state=migrateState(d);saveState();renderAll();showToast('JSON importé');}catch{showToast('JSON invalide');}};r.readAsText(f);});
-  document.getElementById('resetDemoBtn').addEventListener('click',()=>{if(!confirm('Réinitialiser avec les données de base JMI 2026-2027 ?'))return;localStorage.removeItem(STORAGE_KEY);state=buildInitialState();saveState();renderAll();showToast('Réinitialisé');});
+  document.getElementById('importJsonInput').addEventListener('change',e=>{const f=e.target.files?.[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d||typeof d!=='object'||!d.seasons||typeof d.seasons!=='object'){showToast('Structure JSON invalide');return;}Object.values(d.seasons).forEach(sec=>{sec.players=(sec.players||[]).map(p=>({...p,phone:p.phone||'',channel:p.channel||'whatsapp',preseasonStatus:p.preseasonStatus||'conserve',obs:p.obs||'',...splitPlayerName(p)}));});state=migrateState(d);editingMatchId=null;saveState();renderAll();showToast('JSON importé');}catch{showToast('JSON invalide');}};r.readAsText(f);});
+  document.getElementById('resetDemoBtn').addEventListener('click',()=>{if(!confirm('Réinitialiser avec les données de base JMI 2026-2027 ?'))return;localStorage.removeItem(STORAGE_KEY);state=buildInitialState();editingMatchId=null;saveState();renderAll();showToast('Réinitialisé');});
 }
 
 bind();
